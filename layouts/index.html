@@ -1,6 +1,9 @@
 {{ define "main" }}
 
 <style>
+  .studio-entry { margin: 1.25rem auto 2rem; text-align: center; }
+  .studio-entry a { text-decoration: underline; text-underline-offset: .2em; }
+
   /* ── Hala Spotlight ── */
   .hala-spotlight {
     display: grid;
@@ -310,6 +313,8 @@
     <div class="product-name">Daimio — Sheep</div>
   </div>
 </div>
+
+<p class="studio-entry"><a href="{{ "plush-studio/" | relURL }}" hreflang="zh-CN">{{ if eq .Lang "ar" }}استوديو دمى Space Patrol (بالصينية){{ else }}Space Patrol plush studio (Chinese){{ end }}</a></p>
 
 <!-- About / CTA Banner -->
 <div class="about-banner">
