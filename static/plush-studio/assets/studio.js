@@ -1487,6 +1487,117 @@ globalThis.PatternImport=(()=>{
 
 
 ;
+// Lay out the actual curved panels in the camera plane. All panels share one scale.
+globalThis.PatternExplodedLayout = (() => {
+  function prepare(geometry, outward) {
+    const vertices = geometry.getAttribute('position'), indices = geometry.index;
+    const a = new THREE.Vector3(), b = new THREE.Vector3(), c = new THREE.Vector3();
+    const normal = new THREE.Vector3(), largest = new THREE.Vector3();
+    for (let i = 0; i < indices.count; i += 3) {
+      a.fromBufferAttribute(vertices, indices.getX(i));
+      b.fromBufferAttribute(vertices, indices.getX(i + 1)).sub(a);
+      c.fromBufferAttribute(vertices, indices.getX(i + 2)).sub(a);
+      b.cross(c);
+      normal.add(b);
+      if (b.lengthSq() > largest.lengthSq()) largest.copy(b);
+    }
+    if (normal.lengthSq() < largest.lengthSq() * .01) normal.copy(largest);
+    if (normal.dot(outward) < 0) normal.negate();
+    normal.normalize();
+    // Turn the outer face towards the viewer while preserving the vertical grain.
+    const horizontal = Math.hypot(normal.x, normal.z);
+    const rotation = new THREE.Quaternion().setFromEuler(new THREE.Euler(
+      Math.atan2(normal.y, horizontal), horizontal > .04 ? -Math.atan2(normal.x, normal.z) : 0, 0, 'XYZ'
+    ));
+    const box = new THREE.Box3();
+    for (let i = 0; i < vertices.count; i++) {
+      box.expandByPoint(a.fromBufferAttribute(vertices, i).applyQuaternion(rotation));
+    }
+    return {rotation, center:box.getCenter(new THREE.Vector3()), size:box.getSize(new THREE.Vector3())};
+  }
+
+  function partition(items, columns, space) {
+    const rows = [];
+    for (let i = 0; i < items.length; i += columns) rows.push(items.slice(i, i + columns));
+    const heights = rows.map(row => Math.max(...row.map(item => item.height)));
+    const sumHeights = heights.reduce((sum, value) => sum + value, 0);
+    const roomY = space.height - rows.length * space.caption - (rows.length - 1) * space.gap;
+    if (roomY <= 0) return null;
+    let scale = roomY / sumHeights;
+    for (const row of rows) {
+      const roomX = space.width - (row.length - 1) * space.gap;
+      if (roomX < row.length * space.minWidth) return null;
+      const widthAt = s => row.reduce((sum, item) => sum + Math.max(item.width * s, space.minWidth), 0);
+      scale = Math.min(scale, roomX / row.reduce((sum, item) => sum + item.width, 0));
+      if (widthAt(scale) > roomX) {
+        let low = 0, high = scale;
+        for (let pass = 0; pass < 14; pass++) {
+          const mid = (low + high) / 2;
+          if (widthAt(mid) <= roomX) low = mid;
+          else high = mid;
+        }
+        scale = low;
+      }
+    }
+    return {rows, heights, scale, height:sumHeights * scale + space.height - roomY};
+  }
+
+  function arrange(meshes, width, height, spread, zoom, right, up) {
+    const w = width * zoom, h = height * zoom;
+    const cell = Math.sqrt(w * h / meshes.length);
+    const gap = Math.min(6 + 24 * spread, cell * .19);
+    const caption = cell >= 36 ? 18 : 0;
+    const margin = Math.min(10, cell * .06, w * .1, h * .1);
+    const space = {width:w - 2 * margin, height:h - 2 * margin, gap, caption, minWidth:caption ? 29 : 0};
+    const items = meshes.map(mesh => {
+      const {size} = mesh.userData.pose;
+      return {mesh, width:Math.max(.001, size.x), height:Math.max(.001, size.y)};
+    });
+    // Choose row breaks in the front view. Dragging rotates the pieces without
+    // changing their reading order or moving them into a different row.
+    let best = null, columns = 1;
+    for (let n = 1; n <= items.length; n++) {
+      if (n * space.minWidth + (n - 1) * space.gap > space.width) break;
+      const candidate = partition(items, n, space);
+      if (candidate && (!best || candidate.scale > best.scale)) {
+        best = candidate; columns = n;
+      }
+    }
+    if (!best) {
+      // Dense custom meshes and exceptionally small viewports still get clear cells.
+      space.gap = Math.min(gap, Math.min(w,h) / (2 * meshes.length));
+      space.caption = 0; space.minWidth = 0;
+      columns = Math.max(1, Math.min(items.length, Math.round(Math.sqrt(items.length * w / h))));
+    }
+    const extent = (s, axis) => Math.abs(axis.x)*s.x + Math.abs(axis.y)*s.y + Math.abs(axis.z)*s.z;
+    for (const item of items) {
+      const {size} = item.mesh.userData.pose;
+      item.width = Math.max(.001, size.x * .65, extent(size,right));
+      item.height = Math.max(.001, size.y * .65, extent(size,up));
+    }
+    const plan = partition(items, columns, space);
+    const cells = [];
+    let y = (height - plan.height) / 2;
+    plan.rows.forEach((row, index) => {
+      const widths = row.map(item => Math.max(space.minWidth, item.width * plan.scale));
+      const rowWidth = widths.reduce((sum, value) => sum + value, (row.length - 1) * space.gap);
+      const rowHeight = plan.heights[index] * plan.scale;
+      const extraGap = Math.max(0, space.width - rowWidth) / row.length;
+      let x = (width - rowWidth - extraGap * (row.length - 1)) / 2;
+      for (const [j,item] of row.entries()) {
+        const cy = y + rowHeight / 2;
+        cells.push({mesh:item.mesh, x:x + widths[j]/2, y:cy, width:widths[j],
+          labelY:cy + item.height * plan.scale / 2 + 2});
+        x += widths[j] + space.gap + extraGap;
+      }
+      y += rowHeight + space.caption + space.gap;
+    });
+    return {cells, scale:plan.scale, captions:space.caption > 0};
+  }
+  return {prepare, arrange};
+})();
+
+;
 globalThis.PatternViewer=class {
   constructor(host,onPick){
     this.host=host;this.onPick=onPick;this.yaw=-.09;this.pitch=.04;this.zoom=1;this.spread=0;
@@ -1504,6 +1615,7 @@ globalThis.PatternViewer=class {
     this.clothBump.magFilter=THREE.LinearFilter;this.clothBump.minFilter=THREE.LinearFilter;this.clothBump.repeat.set(20,20);this.clothBump.needsUpdate=true;
     this.renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:false});
     this.renderer.setClearColor(0x000000,0);this.renderer.setPixelRatio(Math.min(2,window.devicePixelRatio||1));host.appendChild(this.renderer.domElement);
+    this.labels=document.createElement('div');this.labels.className='piece-labels';this.labels.hidden=true;host.appendChild(this.labels);
     const canvas=this.renderer.domElement;canvas.setAttribute('aria-label','可旋转的三维裁片。方向键旋转，加减键缩放，Home 复位。');canvas.tabIndex=0;
     let drag=null;canvas.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY,0];canvas.setPointerCapture(e.pointerId)});
     canvas.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag[0],dy=e.clientY-drag[1];drag=[e.clientX,e.clientY,drag[2]+Math.abs(dx)+Math.abs(dy)];this.yaw-=dx*.012;this.pitch=Math.max(-1.35,Math.min(1.35,this.pitch+dy*.009));this.draw()});
@@ -1513,10 +1625,10 @@ globalThis.PatternViewer=class {
     canvas.addEventListener('keydown',e=>{const dir={ArrowLeft:[-.14,0],ArrowRight:[.14,0],ArrowUp:[0,.14],ArrowDown:[0,-.14]}[e.key];if(dir){e.preventDefault();this.yaw+=dir[0];this.pitch=Math.max(-1.35,Math.min(1.35,this.pitch+dir[1]));this.draw()}if(e.key==='+'||e.key==='=')this.scale(1.12);if(e.key==='-')this.scale(.89);if(e.key==='Home')this.reset()});
     this.observer=new ResizeObserver(()=>this.draw());this.observer.observe(host);
   }
-  set(job,sections=[]){
+  set(job){
     this.job=job;this.content.traverse(o=>{o.geometry?.dispose();o.material?.dispose()});this.content.clear();this.textures.forEach(t=>t.dispose());
-    this.nodes=[];this.lines=[];this.textures=[];this.selected=null;this.peel=false;this.isolate=false;this.focusGroups=null;
-    this.exploding=false;this.spread=0;this.sections=sections;const tex={};
+    this.nodes=[];this.lines=[];this.textures=[];this.labels.replaceChildren();this.selected=null;this.peel=false;this.isolate=false;this.focusGroups=null;
+    this.exploding=false;this.spread=0;const tex={};
     for(const key of ['front','back'])if(job.model.images?.[key]){
       tex[key]=new THREE.TextureLoader().load(job.model.textures?.[key]||job.model.images[key],()=>this.draw());tex[key].colorSpace=THREE.SRGBColorSpace;
       this.textures.push(tex[key]);
@@ -1533,6 +1645,13 @@ globalThis.PatternViewer=class {
       const map=(p.cloth?tex.cloth:tex[p.tex])||null;
       const mat=new THREE.MeshStandardMaterial({color:map&&!p.cloth?'#ffffff':p.color,map,bumpMap:this.clothBump,bumpScale:.08,roughness:1,metalness:0,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:1});
       const obj=new THREE.Mesh(geom,mat);obj.userData={id:p.id,piece:p,map};this.content.add(obj);this.nodes.push(obj);
+      const outward=new THREE.Vector3(...p.center).sub(new THREE.Vector3(...job.groups[p.group].center));
+      if(outward.lengthSq()<1e-8)outward.set(0,0,p.tex==='back'?-1:1);
+      obj.userData.pose=PatternExplodedLayout.prepare(geom,outward);
+      const tag=document.createElement('button');tag.type='button';tag.className='piece-tag';tag.dataset.piece=p.id;
+      tag.setAttribute('aria-label',p.id+' '+p.name);tag.title=p.id+' · '+p.name;tag.append(document.createTextNode(p.id));
+      const name=document.createElement('span');name.textContent=' '+p.name.split('·').pop().trim();tag.append(name);
+      tag.onclick=()=>this.onPick(p.id);this.labels.append(tag);obj.userData.tag=tag;
       const pos=[];for(const ring of p.rings)for(const [k,j] of ring.entries())pos.push(...p.xyz[j],...p.xyz[ring[(k+1)%ring.length]]);
       const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));
       const l=new THREE.LineSegments(g,new THREE.LineBasicMaterial({color:'#31504c',transparent:true,opacity:.5}));obj.add(l);this.lines.push(l);
@@ -1546,67 +1665,73 @@ globalThis.PatternViewer=class {
       markPath(p.open?.xyz,'#c6531e');
     }
     this.H=job.params.height;
-    this.groupBounds=job.groups.map(()=>new THREE.Box3());
-    this.nodes.forEach(n=>this.groupBounds[n.userData.piece.group].union(n.geometry.boundingBox));
-    this.assemblyOffsets=this.assemblyDirections();this.refresh();
-  }
-  assemblyDirections(){
-    const centerOf=b=>b.getCenter(new THREE.Vector3());
-    const whole=centerOf(this.groupBounds.reduce((a,b)=>a.union(b),new THREE.Box3()));
-    const directions=this.groupBounds.map(b=>centerOf(b).sub(whole));
-    for(const s of this.sections){
-      const combined=new THREE.Box3();s.groups.forEach(i=>combined.union(this.groupBounds[i]));
-      const direction=centerOf(combined).sub(whole);
-      for(const i of s.groups){
-        const old=directions[i];
-        directions[i]=direction.clone().multiplyScalar(.75).addScaledVector(old,.25);
-      }
-    }
-    return directions;
+    this.refresh();
   }
   scale(f){this.zoom=Math.max(.45,Math.min(3.5,this.zoom*f));this.draw()}
   reset(){this.yaw=-.09;this.pitch=.04;this.zoom=1;this.draw()}
   refresh(){
     if(!this.job)return;
-    const e=this.spread,H=this.H,scope=this.focusGroups;
+    const scope=this.focusGroups;
     const bounds=new THREE.Box3();
     this.nodes.forEach((mesh,i)=>{
       const p=mesh.userData.piece,g=this.job.groups[p.group];
-      const local=new THREE.Vector3(...p.center).sub(new THREE.Vector3(...g.center));
-      if(!local.lengthSq())local.set(0,0,p.tex==='back'?-1:1);
-      local.normalize();mesh.position.set(0,0,0);
-      if(this.exploding){
-        if(scope){
-          const size=this.groupBounds[p.group].getSize(new THREE.Vector3());
-          mesh.position.addScaledVector(local,e*Math.max(size.x,size.y,size.z)*.44);
-          mesh.position.addScaledVector(this.assemblyOffsets[p.group],scope.length>1?e*.36:0);
-        } else {mesh.position.addScaledVector(this.assemblyOffsets[p.group],e*1.2)}
-      }
-      if(this.peel&&this.selected===p.id)mesh.position.addScaledVector(local,H*.29);
       const active=!this.selected||this.selected===p.id;
       mesh.visible=(!scope||scope.includes(p.group))&&(!this.isolate||active);
-      if(mesh.visible)bounds.union(mesh.geometry.boundingBox.clone().translate(mesh.position));
+      if(!this.exploding){
+        mesh.position.set(0,0,0);mesh.quaternion.identity();mesh.scale.setScalar(1);
+        if(this.peel&&this.selected===p.id){
+          const local=new THREE.Vector3(...p.center).sub(new THREE.Vector3(...g.center));
+          if(!local.lengthSq())local.set(0,0,p.tex==='back'?-1:1);
+          mesh.position.addScaledVector(local.normalize(),this.H*.29);
+        }
+        if(mesh.visible)bounds.union(mesh.geometry.boundingBox.clone().translate(mesh.position));
+      }
+      mesh.userData.tag.hidden=!mesh.visible;mesh.userData.tag.setAttribute('aria-pressed',String(this.selected===p.id));
       const map=this.fabricOnly?null:mesh.userData.map;
       if(mesh.material.map!==map){mesh.material.map=map;mesh.material.needsUpdate=true}
       mesh.material.color.set(map&&!p.cloth?'#ffffff':p.color);
       mesh.material.emissive.set(this.selected===p.id?'#80551b':'#000000');mesh.material.emissiveIntensity=.27;
-      this.lines[i].visible=this.showSeams||this.selected===p.id||(this.exploding&&!!scope);
+      this.lines[i].visible=this.showSeams||this.selected===p.id||this.exploding;
       mesh.userData.guides.visible=!!this.showSeams;
     });
+    this.visibleMeshes=this.nodes.filter(mesh=>mesh.visible);this.labels.hidden=!this.exploding;
     this.bounds=bounds.isEmpty()?null:bounds;this.draw();
+  }
+  drawExploded(w,h){
+    const sy=Math.sin(this.yaw),cy=Math.cos(this.yaw),sp=Math.sin(this.pitch),cp=Math.cos(this.pitch);
+    const right=new THREE.Vector3(cy,0,-sy),up=new THREE.Vector3(-sy*sp,cp,-cy*sp);
+    const forward=new THREE.Vector3(sy*cp,sp,cy*cp);
+    const layout=PatternExplodedLayout.arrange(this.visibleMeshes,w,h,this.spread,this.zoom,right,up);
+    this.labels.hidden=!layout.captions;
+    let depth=0;
+    for(const cell of layout.cells){
+      const mesh=cell.mesh,{pose,tag}=mesh.userData;
+      mesh.quaternion.copy(pose.rotation);mesh.scale.setScalar(layout.scale);
+      mesh.position.copy(right).multiplyScalar(cell.x-w/2).addScaledVector(up,h/2-cell.y).addScaledVector(pose.center,-layout.scale);
+      depth=Math.max(depth,pose.size.length()*layout.scale);
+      if(layout.captions){
+        tag.style.left=cell.x+'px';tag.style.top=cell.labelY+'px';tag.style.maxWidth=cell.width+'px';
+        tag.firstElementChild.hidden=layout.cells.length>10||cell.width<86;
+      }
+    }
+    const c=this.camera,distance=Math.max(w,h,depth,1)*2;
+    c.left=-w/2;c.right=w/2;c.top=h/2;c.bottom=-h/2;c.near=.01;c.far=distance*3;
+    c.position.copy(forward).multiplyScalar(distance);c.lookAt(0,0,0);c.updateProjectionMatrix();
   }
   draw(){
     if(!this.job||!this.host.clientWidth||!this.host.clientHeight)return;
     const w=this.host.clientWidth,h=this.host.clientHeight,r=w/h,H=this.H;
+    if(!this.visibleMeshes?.length)return;
+    if(this.width!==w||this.height!==h){this.renderer.setSize(w,h,false);this.width=w;this.height=h}
+    if(this.exploding){this.drawExploded(w,h);this.renderer.render(this.scene,this.camera);return}
     if(!this.bounds)return;
     const center=this.bounds.getCenter(new THREE.Vector3()),size=this.bounds.getSize(new THREE.Vector3());
     const horizontal=size.x*Math.abs(Math.cos(this.yaw))+size.z*Math.abs(Math.sin(this.yaw));
     const vertical=size.y*Math.abs(Math.cos(this.pitch))+Math.abs(Math.sin(this.pitch))*(size.x*Math.abs(Math.sin(this.yaw))+size.z*Math.abs(Math.cos(this.yaw)));
     const span=Math.max(vertical,horizontal/r,1)*1.21/this.zoom;
-    const c=this.camera;c.left=-span*r/2;c.right=span*r/2;c.top=span/2;c.bottom=-span/2;
+    const c=this.camera;c.left=-span*r/2;c.right=span*r/2;c.top=span/2;c.bottom=-span/2;c.near=.01;c.far=40000;
     c.position.set(H*3*Math.sin(this.yaw)*Math.cos(this.pitch),H*3*Math.sin(this.pitch),H*3*Math.cos(this.yaw)*Math.cos(this.pitch)).add(center);
     c.lookAt(center);c.updateProjectionMatrix();
-    if(this.width!==w||this.height!==h){this.renderer.setSize(w,h,false);this.width=w;this.height=h}
     this.renderer.render(this.scene,c);
   }
 };
@@ -1653,7 +1778,7 @@ globalThis.PatternViewer=class {
     const groups=filteredGroups();$('drillBack').hidden=!groups;
     $('drillParts').replaceChildren(...sections.map(s=>{const b=document.createElement('button');b.type='button';b.dataset.section=s.id;
       b.textContent=s.name;b.setAttribute('aria-pressed',String(section?.id===s.id));b.onclick=()=>focusSection(s.id);return b}));
-    $('drillDescription').textContent=section?.join||(mode==='explode'?'整只视图按部件分开。选择部件查看里面的裁片。':'选择部件可筛出对应裁片。');
+    $('drillDescription').textContent=section?.join||(mode==='explode'?'点击裁片或片号可放大对应部件。':'选择部件可筛出对应裁片。');
   }
   function focusSection(id){
     section=sections.find(s=>s.id===id)||null;selected='';flatFocus=false;$('group').value='';
@@ -1691,7 +1816,7 @@ globalThis.PatternViewer=class {
     $('group').value=prev!==''&&Number(prev)<job.groups.length?prev:'';
     selected=job.pieces.some(p=>p.id===selected)?selected:'';
     sections=getSections();section=sections.find(s=>s.id===section?.id)||null;
-    if(viewer){viewer.set(job,sections);viewer.selected=selected||null;syncViewer()}else renderFallback();
+    if(viewer){viewer.set(job);viewer.selected=selected||null;syncViewer()}else renderFallback();
     listPieces();panels();updateInfo();drawParts();
   }
   function generate(){
@@ -1736,7 +1861,9 @@ globalThis.PatternViewer=class {
     for(const p of job.pieces.filter(p=>focus?p.id===selected:!groups||groups.includes(p.group))){const b=document.createElement('button');b.className='tile';b.dataset.id=p.id;b.title=p.name;b.setAttribute('aria-label',p.id+' '+p.name);b.innerHTML=PatternFiles.svg(job,p)+'<span>'+html(p.id+' · '+p.name)+'</span>';b.onclick=()=>{pick(p.id,false);flatFocus=!focus;panels();updateInfo()};$('flat').append(b)}
   }
   function setMode(next){
+    if(viewer&&mode!==next){viewer.isolate=false;viewer.peel=false;viewer.zoom=1}
     mode=next;const isFlat=next==='flat';$('flat').hidden=!isFlat;$('render3d').hidden=isFlat;$('viewTools').hidden=isFlat;$('fallback').hidden=isFlat||!!viewer;$('explodeTools').hidden=next!=='explode';
+    $('stage').classList.toggle('is-exploded',next==='explode'&&!!viewer);
     $('stageCaption').textContent={assembly:'三维组装',explode:'部件拆解',flat:'原尺寸纸样索引'}[next];$('gesture').textContent=isFlat?'选择单片查看编号与缝线':'拖动旋转 · 滚轮缩放';
     $('seamLegend').hidden=isFlat||!viewer?.showSeams;
     for(const b of document.querySelectorAll('[data-mode]')){b.classList.toggle('on',b.dataset.mode===next);b.setAttribute('aria-pressed',String(b.dataset.mode===next))}
@@ -1787,10 +1914,10 @@ globalThis.PatternViewer=class {
   document.addEventListener('dragover',e=>e.preventDefault());
   document.addEventListener('drop',e=>{e.preventDefault();if(e.dataTransfer.files.length){if(!$('importDialog').open)$('importDialog').showModal();loadFiles(Array.from(e.dataTransfer.files))}});
   $('group').onchange=()=>{section=null;flatFocus=false;pick('',false);panels();syncViewer();drawParts()};$('piece').onchange=()=>pick($('piece').value,false);
-  $('explode').oninput=()=>{$('expVal').value=$('explode').value+'%';if(viewer){viewer.spread=+$('explode').value/100;viewer.refresh()}};
+  $('explode').oninput=()=>{$('expVal').value=$('explode').value+'%';if(viewer){viewer.spread=+$('explode').value/100;viewer.draw()}};
   $('reset').onclick=()=>viewer?.reset();$('textureBtn').onclick=()=>{if(viewer){viewer.fabricOnly=!viewer.fabricOnly;$('textureBtn').setAttribute('aria-pressed',!!viewer.fabricOnly);viewer.refresh()}};
   $('seamBtn').onclick=()=>{if(viewer){viewer.showSeams=!viewer.showSeams;$('seamBtn').setAttribute('aria-pressed',!!viewer.showSeams);$('seamLegend').hidden=!viewer.showSeams;viewer.refresh()}};
-  $('solo').onclick=()=>{if(mode==='flat'){flatFocus=!flatFocus;panels();updateInfo()}else if(viewer){setMode('assembly');viewer.isolate=!viewer.isolate;viewer.refresh();updateInfo()}};
+  $('solo').onclick=()=>{if(mode==='flat'){flatFocus=!flatFocus;panels();updateInfo()}else if(viewer){viewer.isolate=!viewer.isolate;viewer.zoom=1;viewer.refresh();updateInfo()}};
   $('peel').onclick=()=>{if(viewer){setMode('assembly');viewer.peel=!viewer.peel;viewer.refresh();updateInfo()}};
   for(const id of ['height','sa','density','depth','warp','weft'])$(id).onchange=generate;
   $('editPart').onclick=showEdit;$('editSel').onchange=editFields;
@@ -1806,7 +1933,7 @@ globalThis.PatternViewer=class {
   $('knowledge').innerHTML=PatternKnowledge.map(k=>'<section><h3>'+html(k.title)+'</h3><p>'+html(k.lede)+'</p>'+k.entries.map(([x,y])=>'<p><b>'+html(x)+'</b>　'+html(y)+'</p>').join('')+'<p>'+k.sources.map(([x,y])=>'<a href="'+html(y)+'" target="_blank" rel="noreferrer">'+html(x)+'</a>').join(' · ')+'</p></section>').join('');
   $('knowledgeBtn').onclick=()=>$('knowledgeDialog').showModal();
   try{viewer=new PatternViewer($('render3d'),id=>{
-    if(mode==='explode'&&!filteredGroups()){const p=job.pieces.find(x=>x.id===id),s=sections.find(x=>x.groups.includes(p?.group));if(s){focusSection(s.id);return}}
+    if(mode==='explode'&&!filteredGroups()){const p=job.pieces.find(x=>x.id===id),s=sections.find(x=>x.groups.includes(p?.group));if(s)focusSection(s.id)}
     pick(id,mode!=='explode');
   })}catch(e){viewer=null;console.info('WebGL unavailable:',e.message)}
   function routePreset(url=new URL(location.href)){
