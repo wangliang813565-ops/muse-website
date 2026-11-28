@@ -1,103 +1,37 @@
-<!DOCTYPE html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>毛绒打版工作室 · MUSE Pattern Studio</title><link rel="canonical" href="https://toys.aimuse.ae/plush-studio/"><meta name="description" content="从公仔三视图生成可拆解的三维裁片和原尺寸缝制纸样。"><link rel="icon" href="./assets/mark.png"><link rel="stylesheet" href="./assets/studio.css?v=372ce7b74c3c"></head>
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>毛绒设计工作室 · MUSE Plush Studio</title>
+  <meta name="description" content="探索 MUSE 的毛绒设计项目。查看 Space Patrol 与 SOCO 坐姿系列的造型、设计原图和可下载资源。">
+  <link rel="canonical" href="https://toys.aimuse.ae/plush-studio/">
+  <link rel="icon" href="./assets/mark.png">
+  <script>
+    const old = new URLSearchParams(location.search);
+    if (old.has('model') || /^soco-(01|02|05|08)$/.test(old.get('source') || '') || ['#studio','#resources','#finished'].includes(location.hash)) {
+      const series = new URL(/^soco-(01|02|05|08)$/.test(old.get('source') || '')?'./workbench/':'./space-patrol/', location.href);
+      series.search = location.search;
+      series.hash = location.hash;
+      location.replace(series.href);
+    }
+  </script>
+  <link rel="stylesheet" href="./assets/project-home.css?v=0ffc22fb7a5b">
+</head>
 <body>
-<header class="bar"><div class="brand"><a href="https://toys.aimuse.ae/" aria-label="返回 MUSE 玩具官网"><img src="./assets/mark.png" alt="MUSE"></a><span>Pattern Studio</span><i></i><b>毛绒打版工作室</b></div><nav class="site-nav" aria-label="主导航"><a href="#finished" data-lineup>成品图册</a><a href="#resources">资源下载</a><a id="navStudio" href="?model=zipp#studio" data-studio-action="model">3D 打版工作台</a></nav>
-<div class="actions"><button id="loadBtn" class="plain">导入设计</button></div></header>
-<section class="lookbook" id="finished" aria-labelledby="seriesTitle" data-character="ZIPP" data-overview="true">
-  <div id="seriesScene" class="series-scene">
-    <div class="series-head"><div><p class="collection-label">MUSE × MAGIC PLANET</p><h1 id="seriesTitle" tabindex="-1">Space Patrol</h1><p class="series-intro">MAF 四款毛绒公仔 · 成品设计效果</p></div><div class="resource-actions"><a class="under-link" href="./downloads/space-patrol-construction.pdf" target="_blank" rel="noopener">查看工艺图解</a><a class="dark-link" href="./downloads/maf-space-patrol.zip" download>下载四款合集</a></div></div>
-    <div class="series-portraits" aria-label="四款成品，选择款式可打开三视图与裁片">
-      <a href="?model=zipp#finished" data-look-model="ZIPP"><div><img src="./assets/products/zipp-06-front.webp" alt="青柠色斜头折耳公仔" fetchpriority="high"></div><h2>ZIPP <span>06</span></h2></a>
-      <a href="?model=bolt#finished" data-look-model="BOLT"><div><img src="./assets/products/bolt-03-front.webp" alt="青色筒形机器人与钳手"></div><h2>BOLT <span>03</span></h2></a>
-      <a href="?model=luna#finished" data-look-model="LUNA"><div><img src="./assets/products/luna-06-front.webp" alt="奶油色月牙头盔宇航员"></div><h2>LUNA <span>06</span></h2></a>
-      <a href="?model=moki#finished" data-look-model="MOKI"><div><img src="./assets/products/moki-06-front.webp" alt="坐姿卷尾毛绒猴子"></div><h2>MOKI <span>06</span></h2></a>
+  <header class="top"><a class="identity" href="https://toys.aimuse.ae/" aria-label="MUSE 玩具官网"><img src="./assets/mark.png" alt="MUSE" width="54" height="48"></a><span class="site-name">Plush Studio</span><a class="site-home" href="https://toys.aimuse.ae/">玩具官网 <span aria-hidden="true">↗</span></a></header>
+  <main>
+    <div class="intro"><h1>毛绒设计工作室</h1><p>从角色造型到缝制裁片。<br>选择系列，查看设计并下载文件。</p></div>
+    <div class="projects" aria-label="毛绒设计项目">
+      <a class="project patrol" data-project="space-patrol" href="./space-patrol/">
+        <div class="art"><img class="cover" src="./assets/space-patrol-cover.webp" alt="从左至右为 ZIPP、BOLT、LUNA、MOKI 四款太空巡逻队公仔。" width="1280" height="700" fetchpriority="high"></div>
+        <div class="card-copy"><div><p class="collection">MAF × Magic Planet</p><h2>Space Patrol</h2><p class="summary">四款太空巡逻队公仔的三视图、可旋转的 3D 裁片与原尺寸纸样。</p></div><span class="arrow" aria-hidden="true">↗</span></div>
+      </a>
+      <a class="project soco" data-project="soco" href="./soco/">
+        <div class="art"><img class="cover" src="./soco/media/cover.webp" alt="坐着的 SOCO 考拉，一款抱着麦克风，另一款捧着汉堡。" width="1280" height="700"></div>
+        <div class="card-copy"><div><p class="collection">10 英寸坐姿毛绒</p><h2>SOCO</h2><p class="summary">四种表情和动作。对照坐姿毛绒与角色动作稿，打开 3D 模型或下载首样裁片。</p></div><span class="arrow" aria-hidden="true">↗</span></div>
+      </a>
     </div>
-  </div>
-  <div class="look-layout" id="singleScene" hidden>
-    <div class="look-intro">
-      <p class="collection-label"><a href="#finished" data-lineup>四款同看</a> <span>/</span> SPACE PATROL</p>
-      <h1 id="lookName" tabindex="-1">ZIPP <span>06</span></h1>
-      <p id="lookLead" class="look-lead">斜豆形绿脑袋配一大一小的折耳，紫色领圈托住头壳。</p>
-      <div class="look-spec"><div><strong>250 <small>mm</small></strong><span>首样高度</span></div><div><strong>6 <small>mm</small></strong><span>单边缝份</span></div></div>
-      <div class="look-actions"><a class="dark-link" id="lookStudioLink" href="?model=zipp#studio" data-studio-action="model">打开 3D 模型</a><a class="light-link" id="lookDownload" href="./downloads/zipp-06.zip" download>下载本款资源包</a></div>
-    </div>
-    <div class="look-stage" id="lookStage">
-      <div class="look-modes" aria-label="图示模式"><button type="button" data-look-mode="finished" aria-pressed="true">成品效果</button><button type="button" data-look-mode="seams" aria-pressed="false">缝线与部件</button></div>
-      <div class="plate-area" id="plateArea"><div class="plate-frame" id="plateFrame"><img id="lookImage" src="./assets/products/zipp-06-front.webp" width="590" height="719" fetchpriority="high" alt="ZIPP 06 正面成品效果图"><svg id="seamMap" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true"></svg><div id="partPins"></div></div></div>
-      <div class="stage-bottom"><span id="lookImageKind">设计效果图</span><div id="lookViews" aria-label="成品视角"><button type="button" data-view="front" aria-pressed="true">正面</button><button type="button" data-view="side" aria-pressed="false">侧面</button><button type="button" data-view="back" aria-pressed="false">背面</button></div></div>
-    </div>
-    <nav class="look-switcher" aria-label="选择四款公仔"><h2>系列款式</h2>
-      <a href="?model=zipp#finished" data-look-model="ZIPP" aria-current="true"><img src="./assets/products/zipp-06.webp" alt=""><span>ZIPP <small>06</small></span></a>
-      <a href="?model=bolt#finished" data-look-model="BOLT"><img src="./assets/products/bolt-03.webp" alt=""><span>BOLT <small>03</small></span></a>
-      <a href="?model=luna#finished" data-look-model="LUNA"><img src="./assets/products/luna-06.webp" alt=""><span>LUNA <small>06</small></span></a>
-      <a href="?model=moki#finished" data-look-model="MOKI"><img src="./assets/products/moki-06.webp" alt=""><span>MOKI <small>06</small></span></a>
-    </nav>
-  </div>
-  <section id="lookGuide" class="look-guide" aria-labelledby="guideTitle" hidden>
-    <div class="guide-control"><h2 id="guideTitle">部件拆版</h2><div id="guideParts" aria-label="选择缝制部件"></div><p id="lookStageNote">图中标示首样拟缝位置。填充后的厚度与弧度待实物试缝。</p></div>
-    <div class="guide-notes"><h3 id="guidePartName"></h3><dl><div><dt>裁布</dt><dd id="guideCut"></dd></div><div><dt>合缝与翻口</dt><dd id="guideJoin"></dd></div><div><dt>试缝观察</dt><dd id="guideCheck"></dd></div></dl>
-      <a id="guidePattern" class="under-link" href="?model=zipp#studio" data-studio-action="pattern">查看这一部件的纸样</a><a id="guideExplode" class="under-link" href="?model=zipp#studio" data-studio-action="part">在 3D 中拆开</a>
-    </div>
-    <div class="guide-sequence"><h3>装配顺序</h3><ol id="guideOrder"></ol></div>
-  </section>
-</section>
-<section id="resources" class="product-library" aria-labelledby="collection-title">
-  <div class="catalog-heading"><div><h2 id="collection-title">四款资源包</h2><p>250 mm 首样，含三视图、3D 裁片、1:1 纸样、配缝表和部件工艺图。</p></div>
-  <div class="resource-actions"><a class="under-link" href="./downloads/space-patrol-construction.pdf" target="_blank" rel="noopener">四款工艺图解 PDF</a><a class="bundle-link dark-link" href="./downloads/maf-space-patrol.zip" download="MAF-Space-Patrol-250mm.zip">下载四款合集 <span>ZIP · 18.1 MB</span></a></div></div>
-  <div class="product-grid"><article class="product-card" data-product="ZIPP">
-  <a class="product-photo" href="?model=zipp#finished" data-look-model="ZIPP" aria-label="查看 ZIPP 06 成品效果"><img loading="lazy" src="./assets/products/zipp-06.webp" alt="ZIPP 06，不对称双耳与双触角" width="336" height="410"></a>
-  <div class="product-copy"><h3>ZIPP 06</h3><p>不对称双耳与双触角</p><small>31 张裁片</small><div class="product-links"><a class="view-link" href="?model=zipp#studio" data-view-product="ZIPP">打开 3D</a><a class="spec-link" href="./downloads/zipp-06-construction.pdf" target="_blank" rel="noopener">工艺图</a><a class="zip-link" href="./downloads/zipp-06.zip" download="MAF-zipp-06-250mm.zip" aria-label="下载 ZIPP 06 资源包，4.4 MB">下载 ZIP</a></div></div>
-</article>
-
-<article class="product-card" data-product="BOLT">
-  <a class="product-photo" href="?model=bolt#finished" data-look-model="BOLT" aria-label="查看 BOLT 03 成品效果"><img loading="lazy" src="./assets/products/bolt-03.webp" alt="BOLT 03，筒形机身与 C 形手" width="258" height="410"></a>
-  <div class="product-copy"><h3>BOLT 03</h3><p>筒形机身与 C 形手</p><small>27 张裁片</small><div class="product-links"><a class="view-link" href="?model=bolt#studio" data-view-product="BOLT">打开 3D</a><a class="spec-link" href="./downloads/bolt-03-construction.pdf" target="_blank" rel="noopener">工艺图</a><a class="zip-link" href="./downloads/bolt-03.zip" download="MAF-bolt-03-250mm.zip" aria-label="下载 BOLT 03 资源包，4.5 MB">下载 ZIP</a></div></div>
-</article>
-
-<article class="product-card" data-product="LUNA">
-  <a class="product-photo" href="?model=luna#finished" data-look-model="LUNA" aria-label="查看 LUNA 06 成品效果"><img loading="lazy" src="./assets/products/luna-06.webp" alt="LUNA 06，月牙头盔与敬礼手势" width="288" height="410"></a>
-  <div class="product-copy"><h3>LUNA 06</h3><p>月牙头盔与敬礼手势</p><small>30 张裁片</small><div class="product-links"><a class="view-link" href="?model=luna#studio" data-view-product="LUNA">打开 3D</a><a class="spec-link" href="./downloads/luna-06-construction.pdf" target="_blank" rel="noopener">工艺图</a><a class="zip-link" href="./downloads/luna-06.zip" download="MAF-luna-06-250mm.zip" aria-label="下载 LUNA 06 资源包，4.3 MB">下载 ZIP</a></div></div>
-</article>
-
-<article class="product-card" data-product="MOKI">
-  <a class="product-photo" href="?model=moki#finished" data-look-model="MOKI" aria-label="查看 MOKI 06 成品效果"><img loading="lazy" src="./assets/products/moki-06.webp" alt="MOKI 06，坐姿与独立卷尾" width="426" height="410"></a>
-  <div class="product-copy"><h3>MOKI 06</h3><p>坐姿与独立卷尾</p><small>30 张裁片</small><div class="product-links"><a class="view-link" href="?model=moki#studio" data-view-product="MOKI">打开 3D</a><a class="spec-link" href="./downloads/moki-06-construction.pdf" target="_blank" rel="noopener">工艺图</a><a class="zip-link" href="./downloads/moki-06.zip" download="MAF-moki-06-250mm.zip" aria-label="下载 MOKI 06 资源包，4.9 MB">下载 ZIP</a></div></div>
-</article>
-</div>
-</section>
-
-<main id="studio"><section class="work"><div class="heading"><div><div class="context-bar"><div id="family" class="eyebrow">MAF &nbsp;/&nbsp; SPACE PATROL</div><a id="catalogReturn" class="catalog-return" href="?model=zipp#finished" data-look-model="ZIPP">看成品效果</a></div><h2 id="title" tabindex="-1">ZIPP 06</h2></div><div class="tabs" aria-label="观看模式"><button data-mode="assembly" class="on">3D 组装</button><button data-mode="explode">部件拆解</button><button data-mode="flat">纸样</button></div></div>
-<div class="stage" id="stage"><div class="stageLabel"><i></i><span id="stageCaption">三维组装</span></div><div id="render3d"></div><div id="flat" hidden></div><div id="fallback" hidden></div>
-<div id="viewTools"><button id="seamBtn" aria-pressed="false" title="显示缝线">缝线</button><button id="textureBtn" aria-pressed="false">工艺色</button><button id="reset" title="回到正视角">复位</button></div>
-<div id="seamLegend" hidden><span>配缝</span><span>装配段</span><span>返口</span></div>
-<div class="canvasFoot"><span id="gesture">拖动旋转 · 滚轮缩放</span><div id="explodeTools" hidden><label for="explode">片间距</label><input id="explode" type="range" min="0" max="100" value="65"><output id="expVal">65%</output></div></div></div>
-<div id="drillControls" hidden><div class="drill-heading"><h3>选择部件</h3><button id="drillBack" type="button" hidden>返回整只</button></div><div id="drillParts" aria-label="选择拆解部件"></div><p id="drillDescription"></p></div>
-<div class="variantsHead"><h2>设计款式</h2><div><button class="textbtn" id="batchDownload">导出四款</button>　<span id="seriesCount">04 款</span></div></div><div class="variants" id="variants"></div>
-<div class="status" id="status" role="status" aria-live="polite"></div></section>
-<aside><div class="asideHead"><span class="eyebrow">PATTERN SPECIFICATION</span><h2>首样规格</h2></div>
-<div class="stats"><div><strong id="partCount">—</strong><span>部件</span></div><div><strong id="pieceCount">—</strong><span>裁片</span></div><div><strong id="seamCount">—</strong><span>配缝</span></div></div>
-<div class="fields"><label>成品高度 <span>mm</span><input id="height" type="number" min="60" max="1000" step=".1" value="250"></label><label>缝份 <span>mm</span><input id="sa" type="number" min="0" max="25" step=".5" value="6"></label></div>
-<div class="sectionTitle"><h3>裁片定位</h3><button id="editPart" class="textbtn">编辑部件</button></div>
-<label for="group" class="sr">选择部件</label><select id="group"></select><label for="piece" class="sr">选择裁片</label><select id="piece"></select>
-<div class="pieceInfo" id="pieceInfo"></div><div class="actionRow"><button id="peel">拆出所选片</button><button id="solo">单片查看</button></div>
-<details><summary>装配段与对位尺寸</summary><div id="mountInspect"></div></details>
-<details id="trialIssues" hidden><summary id="trialSummary">本款试缝要点</summary><ul id="trialList"></ul></details>
-<details id="specs"><summary>材料与填充</summary><div class="fields"><label>厚度倍率 <span>×</span><input id="depth" type="number" min=".25" max="2.5" step=".05" value="1"></label><label>填充密度 <span>g/L</span><input id="density" type="number" min=".1" max="1000" step=".1" placeholder="实样标定"></label></div><p id="fillResult"></p><label class="full">纵 / 横向可用伸长（实测 %）</label><div class="fields"><input aria-label="纵向可用伸长百分比" id="warp" type="number" min="0" max="500" step=".1" placeholder="纵向"><input aria-label="横向可用伸长百分比" id="weft" type="number" min="0" max="500" step=".1" placeholder="横向"></div><p id="strain"></p></details>
-<details><summary>原稿与缝制说明</summary><div id="views" class="refs"></div><p id="construction"></p><p id="notes"></p><button class="linkbtn" id="knowledgeBtn">查看制造知识</button></details>
-<div class="formats"><button data-dl="glb">3D 裁片 GLB</button><button data-dl="svg">原尺寸 SVG</button><button data-dl="pdf">A4 纸样 PDF</button></div><button id="download" class="primary">导出当前裁片包</button>
-</aside></main>
-<dialog id="importDialog"><form method="dialog" class="dialogHead"><h2>导入形象设计</h2><button aria-label="关闭">×</button></form>
-<label for="inputMode">图片布局</label><select id="inputMode"><option value="one">单张正面图</option><option value="three">横排正面、侧面、背面</option></select>
-<label for="structureMode">新图分件</label><select id="structureMode"><option value="auto">按收窄处和分叉自动分件</option><option value="single">保持单个填充腔</option></select>
-<label for="threshold">背景色差阈值</label><input id="threshold" type="number" min="4" max="140" value="35">
-<label class="drop" id="drop"><strong>选择设计文件，或拖入这里</strong><span>PNG、JPG、WebP、PDF、设计图 ZIP、本站资源包或 .plush.json 工程</span><input id="upload" type="file" accept="image/png,image/jpeg,image/webp,.pdf,.zip,.json" multiple></label>
-<p>设计文件在当前浏览器内处理。新图请使用透明底或纯色底。三视图按横向三等分读取，可在部件编辑中补画遮挡区域。</p><p id="importMsg" role="status"></p></dialog>
-<dialog id="editDialog"><form method="dialog" class="dialogHead"><h2>部件与轮廓</h2><button aria-label="关闭">×</button></form>
-<div class="editgrid"><div><div id="traceWrap"><img id="traceArt" alt="轮廓编辑底图"><svg id="traceOverlay" viewBox="0 0 100 100" preserveAspectRatio="none" aria-label="轮廓描点"></svg></div><p id="traceHint">可在原稿上点选新轮廓。沿同一方向依次描点。</p></div>
-<div><label for="editSel">当前部件</label><select id="editSel"></select><label for="editName">名称</label><input id="editName" maxlength="32"><label for="editMat">面料</label><input id="editMat" maxlength="32"><div class="fields"><label>部件厚度 mm<input id="editD" type="number" min="1" step=".1"></label><label>前后位置 mm<input id="editZ" type="number" step=".1"></label></div>
-<label for="editParent">连接到</label><select id="editParent"></select><button class="plain" id="savePart">应用当前部件</button><hr>
-<label for="traceKind">描点轮廓结构</label><select id="traceKind"><option value="band">正反面＋围条</option><option value="flat">双层薄片</option></select><div class="actionRow"><button id="undoPoint">撤销点</button><button id="newPart">添加为新部件</button></div><button class="linkbtn" id="replaceLoop">用描点替换当前外缘</button>　<button class="linkbtn" id="removePart">移除当前部件</button><p role="status" id="editMsg"></p></div></div></dialog>
-<dialog id="knowledgeDialog"><form method="dialog" class="dialogHead"><h2>毛绒制造知识</h2><button aria-label="关闭">×</button></form><div id="knowledge"></div></dialog>
-<script defer src="./assets/lookbook.js?v=7b30dac781e9"></script>
-<script defer src="./assets/workbench-launch.js?v=14f093c8cc38"></script></body></html>
-
+  </main>
+</body></html>

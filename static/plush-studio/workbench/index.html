@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>SOCO 3D 裁片 · MUSE 毛绒设计工作室</title><link rel="canonical" href="https://toys.aimuse.ae/plush-studio/workbench/"><link rel="icon" href="../assets/mark.png"><link rel="stylesheet" href="../assets/studio.css?v=d8d564f833e0"></head>
+<body data-series="soco">
+<header class="bar"><div class="brand"><a href="../" aria-label="返回项目首页"><img src="../assets/mark.png" alt="MUSE"></a><span>Pattern Studio</span><i></i><b>毛绒打版工作室</b></div><nav class="site-nav" aria-label="主导航"><a href="../">项目首页</a><a href="../soco/">SOCO 项目</a><a href="../soco/downloads/soco-patterns.zip" download>四款首样包</a></nav>
+<div class="actions"><button id="loadBtn" class="plain">导入设计</button></div></header>
+
+<main id="studio" inert><section class="work"><div class="heading"><div><div class="context-bar"><div id="family" class="eyebrow">SOCO &nbsp;/&nbsp; 10 英寸坐姿毛绒</div><a id="catalogReturn" class="catalog-return" href="../soco/">返回 SOCO 项目</a></div><h1 id="title" tabindex="-1">SOCO</h1></div><div class="tabs" aria-label="观看模式"><button data-mode="assembly" class="on">3D 组装</button><button data-mode="explode">部件拆解</button><button data-mode="flat">纸样</button></div></div>
+<div class="stage" id="stage"><div class="stageLabel"><i></i><span id="stageCaption">三维组装</span></div><div id="render3d"></div><div id="flat" hidden></div><div id="fallback" hidden></div>
+<figure id="referencePlate" hidden><img id="referenceArt" alt=""><figcaption id="referenceCaption"></figcaption></figure>
+<div id="viewTools"><select id="cameraView" aria-label="三维视角"><option value="orbit">立体透视</option><option value="front">正面</option><option value="right">角色右侧</option><option value="back">背面</option><option value="left">角色左侧</option></select><button id="refBtn" aria-pressed="false">对照原图</button><button id="seamBtn" aria-pressed="false" title="显示缝线">缝线</button><button id="textureBtn" aria-pressed="false">工艺色</button><button id="reset" title="回到默认立体视角">复位</button></div>
+<div id="seamLegend" hidden><span>配缝</span><span>装配段</span><span>返口</span></div>
+<div class="canvasFoot"><span id="gesture">拖动旋转 · 滚轮缩放</span><div id="explodeTools" hidden><button type="button" id="pathBtn" aria-pressed="true" title="显示装配方向线">路径</button><label for="explode">拆解进度</label><input id="explode" type="range" min="0" max="100" value="100"><output id="expVal" for="explode">100%</output><button type="button" id="assemblyMotion">合回原位</button></div></div></div>
+<div id="drillControls" hidden><div class="drill-heading"><h3>选择部件</h3><button id="drillBack" type="button" hidden>返回整只</button></div><div id="drillParts" aria-label="选择拆解部件"></div><p id="drillDescription"></p></div>
+<div class="variantsHead"><h2>设计款式</h2><div><button class="textbtn" id="batchDownload">导出四款</button>　<span id="seriesCount">04 款</span></div></div><div class="variants" id="variants"></div>
+<div class="status" id="status" role="status" aria-live="polite"></div></section>
+<aside><div class="asideHead"><span class="eyebrow">PATTERN SPECIFICATION</span><h2>首样规格</h2></div>
+<div class="stats"><div><strong id="partCount">—</strong><span>部件</span></div><div><strong id="pieceCount">—</strong><span>裁片</span></div><div><strong id="seamCount">—</strong><span>配缝</span></div></div>
+<div class="fields"><label>成品高度 <span>mm</span><input id="height" type="number" min="60" max="1000" step=".1" value="254"></label><label>缝份 <span>mm</span><input id="sa" type="number" min="0" max="25" step=".5" value="6"></label></div>
+<div class="sectionTitle"><h3>裁片定位</h3><button id="editPart" class="textbtn">编辑部件</button></div>
+<label for="group" class="sr">选择部件</label><select id="group"></select><label for="piece" class="sr">选择裁片</label><select id="piece"></select>
+<div class="pieceInfo" id="pieceInfo"></div><div class="actionRow"><button id="peel">拆出所选片</button><button id="solo">单片查看</button></div>
+<details><summary>装配段与对位尺寸</summary><div id="mountInspect"></div></details>
+<details id="trialIssues" hidden><summary id="trialSummary">本款试缝要点</summary><ul id="trialList"></ul></details>
+<details id="specs"><summary>材料与填充</summary><div class="fields"><label>厚度倍率 <span>×</span><input id="depth" type="number" min=".25" max="2.5" step=".05" value="1"></label><label>填充密度 <span>g/L</span><input id="density" type="number" min=".1" max="1000" step=".1" placeholder="实样标定"></label></div><p id="fillResult"></p><label class="full">纵 / 横向可用伸长（实测 %）</label><div class="fields"><input aria-label="纵向可用伸长百分比" id="warp" type="number" min="0" max="500" step=".1" placeholder="纵向"><input aria-label="横向可用伸长百分比" id="weft" type="number" min="0" max="500" step=".1" placeholder="横向"></div><p id="strain"></p></details>
+<details><summary>原稿与缝制说明</summary><div id="views" class="refs"></div><p id="construction"></p><p id="notes"></p><button class="linkbtn" id="knowledgeBtn">查看制造知识</button></details>
+<div class="formats"><button data-dl="glb">3D 裁片 GLB</button><button data-dl="svg">原尺寸 SVG</button><button data-dl="pdf">A4 纸样 PDF</button></div><button id="download" class="primary">导出当前裁片包</button>
+</aside></main>
+<dialog id="importDialog"><form method="dialog" class="dialogHead"><h2>导入形象设计</h2><button aria-label="关闭">×</button></form>
+<label for="inputMode">图片布局</label><select id="inputMode"><option value="one">单张正面图</option><option value="three">横排正面、侧面、背面</option></select>
+<label for="structureMode">新图分件</label><select id="structureMode"><option value="auto">按收窄处和分叉自动分件</option><option value="single">保持单个填充腔</option></select>
+<label for="threshold">背景色差阈值</label><input id="threshold" type="number" min="4" max="140" value="35">
+<label class="drop" id="drop"><strong>选择设计文件，或拖入这里</strong><span>PNG、JPG、WebP、PDF、设计图 ZIP、本站资源包或 .plush.json 工程</span><input id="upload" type="file" accept="image/png,image/jpeg,image/webp,.pdf,.zip,.json" multiple></label>
+<p>设计文件在当前浏览器内处理。新图请使用透明底或纯色底。三视图按横向三等分读取，可在部件编辑中补画遮挡区域。</p><p id="importMsg" role="status"></p></dialog>
+<dialog id="editDialog"><form method="dialog" class="dialogHead"><h2>部件与轮廓</h2><button aria-label="关闭">×</button></form>
+<div class="editgrid"><div><div id="traceWrap"><img id="traceArt" alt="轮廓编辑底图"><svg id="traceOverlay" viewBox="0 0 100 100" preserveAspectRatio="none" aria-label="轮廓描点"></svg></div><p id="traceHint">可在原稿上点选新轮廓。沿同一方向依次描点。</p></div>
+<div><label for="editSel">当前部件</label><select id="editSel"></select><label for="editName">名称</label><input id="editName" maxlength="32"><label for="editMat">面料</label><input id="editMat" maxlength="32"><div class="fields"><label>部件厚度 mm<input id="editD" type="number" min="1" step=".1"></label><label>前后位置 mm<input id="editZ" type="number" step=".1"></label></div>
+<label for="editParent">连接到</label><select id="editParent"></select><button class="plain" id="savePart">应用当前部件</button><hr>
+<label for="traceKind">描点轮廓结构</label><select id="traceKind"><option value="band">正反面＋围条</option><option value="flat">双层薄片</option></select><div class="actionRow"><button id="undoPoint">撤销点</button><button id="newPart">添加为新部件</button></div><button class="linkbtn" id="replaceLoop">用描点替换当前外缘</button>　<button class="linkbtn" id="removePart">移除当前部件</button><p role="status" id="editMsg"></p></div></div></dialog>
+<dialog id="knowledgeDialog"><form method="dialog" class="dialogHead"><h2>毛绒制造知识</h2><button aria-label="关闭">×</button></form><div id="knowledge"></div></dialog>
+<script defer src="../assets/workbench-launch.js?v=25e69407634f"></script></body></html>
