@@ -1,4 +1,4 @@
-globalThis.PatternStudioScripts=["../assets/runtime.js?v=7f938e3366d8","../assets/designs.js?v=2eb2548d8e0f","../assets/studio.js?v=e003418212ed"];
+globalThis.PatternStudioScripts=["../assets/runtime.js?v=7f938e3366d8","../assets/designs.js?v=07b367fe9dbb","../assets/studio.js?v=d5991b2a5f97"];
 (() => {
   'use strict';
   let pending=null, intent=0;

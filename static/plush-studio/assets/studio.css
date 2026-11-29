@@ -9,10 +9,10 @@
 .stage:has(#seamLegend:not([hidden])) #render3d {top:73px}
 #viewTools select {width:auto;min-height:31px;margin:0;padding:4px 5px;border:1px solid #c0c9bc;border-radius:5px;background:#fbfcf7;color:#29463b;font-size:12px}
 #viewTools #refBtn[aria-pressed=true]{background:#234c43;color:white}
-#referencePlate{position:absolute;left:9px;top:47px;bottom:40px;width:34%;margin:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;border-right:1px solid #c9d1c3;padding:8px}
+#referencePlate{position:absolute;left:9px;top:47px;bottom:40px;width:calc(50% - 14px);margin:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;border-right:1px solid #c9d1c3;padding:8px}
 #referencePlate img{display:block;width:100%;height:calc(100% - 31px);object-fit:contain;mix-blend-mode:multiply}#referencePlate figcaption{font-size:12px;color:#3c5149}
-.stage.is-comparing #render3d{left:calc(34% + 11px)}
-@media(max-width:620px){.stage.is-comparing:has(#render3d:not([hidden])){height:clamp(610px,86svh,790px)}#referencePlate{top:43px;left:8px;right:8px;bottom:auto;width:auto;height:154px;border:0;border-bottom:1px solid #c9d1c3;padding:5px}.stage.is-comparing #render3d,.stage.is-comparing:has(#seamLegend:not([hidden])) #render3d{top:199px;left:7px}#referencePlate img{height:calc(100% - 19px)}#referencePlate figcaption{font-size:11px}}
+.stage.is-comparing #render3d{left:calc(50% + 4px)}
+@media(max-width:620px){.stage.is-comparing:has(#render3d:not([hidden])){height:clamp(610px,86svh,790px)}#referencePlate{top:43px;left:8px;right:8px;bottom:auto;width:auto;height:calc(46% - 43px);border:0;border-bottom:1px solid #c9d1c3;padding:5px}.stage.is-comparing #render3d,.stage.is-comparing:has(#seamLegend:not([hidden])) #render3d{top:46%;left:7px}#referencePlate img{height:calc(100% - 19px)}#referencePlate figcaption{font-size:11px}}
 @media(max-width:440px){.stage:has(#render3d:not([hidden])) .stageLabel{display:none}#viewTools>button{padding-inline:5px}#viewTools{right:5px}}
 #explodeTools {pointer-events:auto;padding:2px 4px}
 #explodeTools button {min-height:29px;padding:3px 7px;font-size:12px}

@@ -199,6 +199,56 @@ globalThis.PatternModels = (() => {
   MOKI[2].depth=.230;
   MOKI[2].shapePose={spine:[[0,-.237],[.19,-.249],[.42,-.233],[.63,-.205],[.79,-.163],[.93,-.102]]};
   MOKI[0].shapePose={zFromY:-.10,anchor:[.59,.64]};
+  ZIPP[0].frontRelief=[[.398,.376,.118,.032,.033,.26],[.762,.522,.028,.031,.036,0],[.68,.579,.104,.032,.018,-.18]];
+  // Each profile acts in the final registered side plane. v, depth scale, depth shift / H.
+  ZIPP[0].depthProfile=[[.205,.64,-.047],[.23,.64,-.042],[.27,.73,-.017],[.32,.79,-.005],
+    [.38,.85,.006],[.44,.89,.009],[.51,.94,.005],[.58,1,.004],[.63,.97,.009],[.68,.79,0],[.71,.9,0]];
+  ZIPP[0].rows=ZIPP[0].rows.map(([y,l,r])=>[y-.014*Math.max(0,(y-.621)/.09),l,r]);
+  ZIPP[1].rows=rows('.653,.51,.51 .67,.45,.57 .691,.42,.603 .716,.395,.634 .751,.347,.675 .787,.315,.703 .827,.296,.714 .854,.296,.717 .885,.320,.689 .909,.363,.661 .929,.416,.61 .941,.51,.51');
+  ZIPP[1].sectionResolution=2;ZIPP[1].frontDepthShare=.47;ZIPP[1].z=-.004;
+  ZIPP[2].z=.041;ZIPP[2].depth=.213;
+  for(const k of [9,10])ZIPP[k].roundLobes=true;
+  BOLT[0].sectionResolution=3;BOLT[0].seamAngle=.37;BOLT[0].backStitch=.0035;
+  BOLT[0].frontRelief=[[.512,.496,.173,.304,.010],[.434,.286,.052,.047,.009]];
+  BOLT[0].depthProfile=[[.111,.91,0],[.32,.94,-.002],[.48,.91,0],[.80,.92,0],[.915,.94,.002]];
+  BOLT[1].roundLobes=true;BOLT[2].roundLobes=true;
+  BOLT[5].depth=.051;BOLT[5].shapePose={yaw:-48,depth:.132,z:.004};
+  BOLT[6].roundLobes=true;BOLT[10].roundLobes=true;
+  LUNA[0].rows=rows('.502,.48,.48 .527,.379,.586 .559,.34,.639 .62,.302,.681 .69,.282,.705 .751,.267,.731 .781,.277,.724 .808,.304,.706 .836,.35,.67 .857,.399,.618 .871,.455,.553 .878,.505,.505');
+  LUNA[0].rows=LUNA[0].rows.map(([y,l,r])=>[y+.042*Math.max(0,(.615-y)/.113),l,r]);
+  LUNA[0].sectionResolution=2;LUNA[0].frontDepthShare=.44;LUNA[0].z=.007;
+  LUNA[1].sectionResolution=3;
+  LUNA[1].frontRelief=[[.587,.289,.203,.053,.026,-.15],[.696,.345,.102,.042,.018,.24],[.68,.428,.049,.028,.009],
+    [.568,.487,.052,.040,.012],[.606,.512,.115,.030,.009]];
+  LUNA[1].rows=LUNA[1].rows.map(([v,l,r])=>{
+    const brim=Math.exp(-Math.pow((v-.303)/.053,2));return [v,l-.014*brim,r+.052*brim];
+  });
+  LUNA[1].rows[0]=[.246,.54,.54];
+  LUNA[1].rows=LUNA[1].rows.map(([y,l,r])=>[y-.013*Math.max(0,(y-.47)/.09),l,r]);
+  LUNA[1].forelock=true;
+  LUNA[1].backDome=.004;LUNA[2].backDome=-.012;LUNA[2].rearHem=true;
+  LUNA[2].sweep={ends:[[.127,.516],[.986,.088]],inside:[.405,.309],stations:36,aperture:.066,seamForm:.55};
+  LUNA[2].depthProfile=[[.015,.64,.042],[.06,.72,.033],[.10,.81,.026],[.15,.93,.017],[.20,.97,.013],
+    [.25,.85,-.015],[.30,.78,-.025],[.35,.76,-.021],[.40,.73,-.026],[.45,.69,-.034],[.5,.75,-.032],[.525,.95,-.009]];
+  LUNA[3].facingSet=.032;
+  for(const k of [5,6,7,8])LUNA[k].roundLobes=true;
+  LUNA[4].z=.041;LUNA[5].z=.078;
+  LUNA[9].heelSet=.40;LUNA[10].heelSet=.40;
+  MOKI[0].sectionResolution=2;MOKI[1].sectionResolution=3;
+  MOKI[1].cheek[4]=.016;
+  MOKI[1].frontRelief=[[.575,.526,.113,.074,.015,-.12],[.709,.551,.115,.075,.020,.05],
+    [.619,.511,.040,.035,.008,.12],[.554,.371,.057,.025,.011,-.10],[.72,.424,.069,.024,.010,.19]];
+  MOKI[2].sweep={ends:[[.334,.914],[.713,.119]],inside:[.245,.443],stations:54};
+  MOKI[2].depthProfile=[[.012,.56,-.104],[.03,.62,-.09],[.06,.63,-.097],[.10,.63,-.108],[.15,.79,-.067],
+    [.20,.94,-.016],[.28,.98,-.004],[.38,1,.008],[.50,.98,-.006],[.63,.97,-.014],[.74,1,-.009],[.82,1.06,.016],[.90,1.16,.012]];
+  for(const [k,yaw] of [[3,-53],[4,64]]){
+    MOKI[k].roundLobes=true;MOKI[k].shapePose={yaw,depth:.190,z:-.060};
+    MOKI[k].inset.intrinsicRing=4;
+  }
+  for(const k of [5,6])MOKI[k].roundLobes=true;
+  MOKI[9].roundRim=true;MOKI[9].shapePose={yaw:-30,depth:.125,z:-.037};
+  MOKI[7].seatLean=-.15;MOKI[8].seatLean=.15;
+  for(const parts of [ZIPP,BOLT,LUNA])for(const p of parts)if(p.construction==='sole-upper')p.softHeel=true;
   // v, x scale, x translation / H, depth scale, depth translation / H. These fixed
   // sections apply equally to the panels on either side of every sewn junction.
   const registration={
@@ -207,7 +257,8 @@ globalThis.PatternModels = (() => {
     LUNA:rows('0.01025,1.04384,-0.00753,1.83968,-0.14199 0.03525,1.03196,-0.00586,1.71895,-0.12402 0.06025,1.02111,-0.00428,1.56998,-0.10467 0.08525,1.01404,-0.00327,1.41827,-0.08874 0.11025,1.00977,-0.00289,1.27796,-0.07678 0.13525,1.00807,-0.00262,1.16424,-0.06806 0.16025,1.01381,-0.00078,1.09232,-0.06205 0.18525,1.03367,0.00484,1.06999,-0.05663 0.21025,1.06376,0.01347,1.10281,-0.0485 0.23525,1.08867,0.02088,1.18578,-0.03647 0.26025,1.09882,0.02415,1.28561,-0.02338 0.28525,1.0956,0.02399,1.35344,-0.01444 0.31025,1.08325,0.02208,1.36365,-0.01245 0.33525,1.06556,0.01922,1.33153,-0.01521 0.36025,1.04635,0.01567,1.28916,-0.01865 0.38525,1.02942,0.01192,1.25646,-0.02042 0.41025,1.01744,0.00811,1.23422,-0.02058 0.43525,1.01044,0.00367,1.21412,-0.02098 0.46025,1.00683,-0.00087,1.18912,-0.02327 0.48525,1.005,-0.00362,1.15324,-0.02483 0.51025,1.0038,-0.00402,1.09632,-0.0192 0.53525,1.00327,-0.00333,1.01282,-0.00444 0.56025,1.00326,-0.00286,0.91915,0.01343 0.58525,1.00183,-0.0033,0.84685,0.02765 0.61025,0.9983,-0.00458,0.81882,0.03688 0.63525,0.99638,-0.00577,0.8317,0.04366 0.66025,0.99907,-0.00591,0.85993,0.04935 0.68525,1.00322,-0.00448,0.87827,0.05312 0.71025,1.00508,-0.00154,0.87764,0.0547 0.73525,1.00758,0.00188,0.86092,0.05479 0.76025,1.0173,0.00493,0.83581,0.05372 0.78525,1.0364,0.00721,0.82013,0.051 0.81025,1.05661,0.00749,0.8505,0.04534 0.83525,1.06946,0.00531,0.96507,0.03501 0.86025,1.07836,0.00266,1.15086,0.01979 0.88525,1.08531,0.00133,1.33499,0.00201 0.91025,1.08279,0.00116,1.44765,-0.01379 0.93525,1.06655,0.00143,1.46332,-0.02276 0.96025,1.04213,0.00174,1.4058,-0.02397 0.98525,1.01962,0.00194,1.33057,-0.02128'),
     MOKI:rows('0.013,0.9891,-0.01349,1.63149,0.16007 0.038,0.98937,-0.01352,1.48489,0.13141 0.063,0.99056,-0.01346,1.42432,0.13102 0.088,0.99363,-0.01295,1.47107,0.15949 0.113,0.99926,-0.01135,1.514,0.1784 0.138,1.00658,-0.00839,1.45974,0.15892 0.163,1.01301,-0.00482,1.33479,0.1137 0.188,1.01627,-0.00181,1.22914,0.0757 0.213,1.01658,0.00027,1.17887,0.05799 0.238,1.01555,0.00176,1.15321,0.04976 0.263,1.01412,0.00279,1.1206,0.03925 0.288,1.0118,0.00299,1.08007,0.02546 0.313,1.00825,0.00224,1.04725,0.01365 0.338,1.0047,0.00123,1.02883,0.0063 0.363,1.00292,0.00088,1.0194,0.00184 0.388,1.0033,0.00137,1.01342,-0.00135 0.413,1.00438,0.00204,1.01069,-0.00326 0.438,1.00467,0.00219,1.01321,-0.0034 0.463,1.00417,0.00179,1.01956,-0.00258 0.488,1.00362,0.00126,1.02486,-0.00264 0.513,1.00324,0.00088,1.0266,-0.00416 0.538,1.00284,0.00074,1.0254,-0.00648 0.563,1.00243,0.00093,1.02197,-0.00914 0.588,1.00268,0.00166,1.01889,-0.01158 0.613,1.00397,0.00306,1.02326,-0.01207 0.638,1.0051,0.00442,1.03974,-0.00939 0.663,1.00472,0.00502,1.06161,-0.00553 0.688,1.00365,0.00523,1.07903,-0.00318 0.713,1.00303,0.00559,1.09181,-0.00217 0.738,1.00234,0.00592,1.10584,-0.001 0.763,1.0004,0.00567,1.12513,0.00056 0.788,0.99704,0.0048,1.15035,0.00157 0.813,0.9934,0.00371,1.17768,0.00129 0.838,0.9906,0.00273,1.19896,0.00037 0.863,0.98899,0.00175,1.2073,0.00016 0.888,0.98844,0.00066,1.20332,0.00077 0.913,0.989,-0.00052,1.19387,0.00076 0.938,0.99208,-0.00231,1.18617,-0.00123 0.963,0.99928,-0.00552,1.18285,-0.0047 0.988,1.0085,-0.00952,1.18227,-0.00781'),
   };
-  const mk=(id,label,parts,marks,details)=>({id,label,parts,marks,details,provenance:'MAF 三视图 · 车缝结构样，待实物试缝',constructionRevision:2,geometryRevision:3,registration:registration[id], defaultHeight:250});
+  const lunaFinish=rows('0.01245,1.0266,-0.00431,1.01964,-0.00148 0.06245,1.01166,-0.00184,0.95947,0.01243 0.11245,1.01019,-0.00016,0.98284,0.01953 0.16245,1.02625,0.00365,1.05921,0.02269 0.21245,1.04063,0.00736,1.09207,0.01814 0.26245,1.0033,-0.0011,1.06038,0.00214 0.31245,0.9864,-0.00436,1.02308,-0.01332 0.36245,0.9865,-0.00317,1.04096,-0.01497 0.41245,0.98655,-0.00285,1.06296,-0.01138 0.46245,0.99704,-0.00368,1.04617,-0.00921 0.51245,1.00404,-0.00234,1.02067,-0.0029 0.56245,1.00685,-0.00066,1.00499,0.00201 0.61245,1.00066,-0.00322,1.01293,-0.01101 0.66245,0.9969,-0.00451,1.04162,-0.02196 0.71245,1.00181,0.00032,1.01968,-0.02538 0.76245,1.02236,0.00476,0.95993,-0.02296 0.81245,1.05036,0.00555,0.90265,-0.01363 0.86245,1.04289,0.00084,1.06935,0.00212 0.91245,1.03196,0.00025,1.17465,0.01634 0.96245,1.00794,0.00107,1.05493,0.0111');
+  const mk=(id,label,parts,marks,details)=>({id,label,parts,marks,details,provenance:'MAF 三视图 · 车缝结构样，待实物试缝',constructionRevision:2,geometryRevision:4,mafVolume:4,registration:registration[id],finishProfile:id==='LUNA'?lunaFinish:undefined,defaultHeight:250});
   return {
     ZIPP:mk('ZIPP','ZIPP 06',ZIPP,[['眼位',.379,.409],['嘴部',.638,.554],['鼻位',.762,.522],['胸前星球',.526,.800]],'斜豆形头部采用一片连续绣面和两片后脑，大小耳分别折根，头身沿颈圈试装。'),
     BOLT:mk('BOLT','BOLT 03',BOLT,[['眼位',.432,.289],['面部线条',.511,.418],['胸前星球',.515,.557]],'正脸与胸标共用连续青色前片，两片藏蓝后壳沿后中缝合。筒臂从肩口翻出，钳手保留开口内弧。'),
@@ -487,11 +538,18 @@ globalThis.PatternEngine = (() => {
         const [cx,cy,rx,ry,amplitude]=field;
         fullness=amplitude*Math.exp(-Math.pow((u-cx)/rx,2)-Math.pow((row[0]-cy)/ry,2))*c*Math.abs(c);
       }
+      if(c>0&&part.frontRelief)for(const [cx,cy,rx,ry,depth,tilt=0] of part.frontRelief){
+        const dx=(u-cx)/rx,dy=(row[0]-cy-tilt*(u-cx))/ry;
+        fullness+=depth*Math.exp(-dx*dx-dy*dy)*c*c;
+      }
       const helmet=part.helmetBack&&c<0?-c*factor:0;
-      return [(u-.5)*A*H+helmet*(u-.51)*H*.37,(.5-row[0])*H+helmet*(.44-row[0])*.56*H,
-        z+H*D*factor*(part.depth*c*(c>=0?frontShare:1-frontShare)+fullness)-helmet*.048*H*D];
+      const stitch=c<0&&part.backStitch?H*part.backStitch*Math.exp(-Math.pow((a-Math.PI)/.065,2))*factor:0;
+      const lock=part.forelock&&c>0?Math.exp(-Math.pow((u-.735)/.131,2)-Math.pow((row[0]-.287)/.059,2))*c**.8:0;
+      return [(u-.5)*A*H+helmet*(u-.51)*H*.37+lock*.078*H,(.5-row[0])*H+helmet*(.44-row[0])*.56*H+lock*.051*H,
+        z+H*D*factor*(part.depth*c*(c>=0?frontShare:1-frontShare)+fullness)-helmet*.048*H*D+stitch];
     };
-    const cuts=[-.5,.5,1,1.5].map(v=>v*Math.PI);
+    const angle=part.seamAngle??.5;
+    const cuts=[-angle,angle,1,2-angle].map(v=>v*Math.PI);
     return cuts.slice(1).map((end,k)=>{
       const start=cuts[k],mid=(start+end)/2,steps=(k?6:12)*(divisions>1?2:1);
       const sections=rows.map((r,j)=>!j||j===rows.length-1?[point(r,0)]:Array.from({length:steps+1},(_,l)=>point(r,start+(end-start)*l/steps)));
@@ -503,15 +561,15 @@ globalThis.PatternEngine = (() => {
   function shoe(ctx,part,i) {
     const {H,A,D}=ctx,rows=part.rows,allX=rows.flatMap(r=>r.slice(1,3)),x=(Math.min(...allX)+Math.max(...allX))/2;
     const z=part.z*H,rx=(Math.max(...allX)-Math.min(...allX))*A*H/2,base=(.5-rows.at(-1)[0])*H;
-    const frontHeight=(rows.at(-1)[0]-rows[0][0])*H,depth=part.depth*D*H,rz=part.sittingFoot?frontHeight/2:depth/2,rise=part.sittingFoot?depth:frontHeight,cx=(x-.5)*A*H,N=18,tag='K'+(i+1);
+    const frontHeight=(rows.at(-1)[0]-rows[0][0])*H,depth=part.depth*D*H,rz=part.sittingFoot?frontHeight/2:depth/2,rise=part.sittingFoot?depth:frontHeight,cx=(x-.5)*A*H,N=part.softHeel?26:18,tag='K'+(i+1);
     const crown=part.sittingFoot?.15:.28,tilt=part.sittingFoot?.04:.09;
     const padded=part.sittingFoot&&ctx.model.geometryRevision>=3;
     // The front-facing paw turns through an elliptical cap before it meets the upper.
     // Seat its perimeter toward the ankle to retain the toe depth of the side drawing.
     const padRise=padded?Math.min(depth*.24,rx*.45,rz*.44):0,rimSetback=padRise*.84;
     const shift=((part.mount?.at[0]??x)-x)*A*H*.65;
-    const shape=(ang,t)=>{const s=1-.31*t+.055*Math.sin(Math.PI*t),co=Math.cos(ang);
-      return [cx+shift*t+rx*s*Math.sin(ang),base+rimSetback*(1-t)+rise*(1-crown-tilt*co)*t,z+rz*s*co]};
+    const shape=(ang,t)=>{const s=part.softHeel?.95-.25*t+.16*Math.sin(Math.PI*t):1-.31*t+.055*Math.sin(Math.PI*t),co=Math.cos(ang);
+      return [cx+shift*t+rx*s*Math.sin(ang),base+rimSetback*(1-t)+rise*(1-crown-tilt*co)*t,z+rz*s*co-rz*(part.heelSet||0)*t]};
     const sides=[-1,1].map((sign,k)=>{
       const xyz=[],xy=[],faces=[],B=[],U=[],T=[],E=[];let run=0,prev;
       for(let j=0;j<=N;j++){
@@ -530,17 +588,17 @@ globalThis.PatternEngine = (() => {
     const ring=Array.from({length:2*N},(_,i)=>i);
     function cap(vamp){
       const radii=vamp?[1,.78,.52,.28]:padded?Array.from({length:8},(_,k)=>Math.cos(k*Math.PI/16)):[1];
-      const xyz=[],xy=[],faces=[];let last;
+      const xyz=[],xy=[],faces=[],heelZ=vamp?z-rz*(part.heelSet||0):z;let last;
       for(const r of radii){const band=[];
         for(const k of ring){const a=-k*Math.PI/N,q=shape(a,vamp?1:0);
           const elevation=vamp?base+rise*(1-crown*r*r-tilt*r*Math.cos(a)):base+rimSetback-padRise*Math.sqrt(Math.max(0,1-r*r));
-          const pt=[cx+(vamp?shift:0)+(q[0]-cx-(vamp?shift:0))*r,elevation,z+(q[2]-z)*r];
+          const pt=[cx+(vamp?shift:0)+(q[0]-cx-(vamp?shift:0))*r,elevation,heelZ+(q[2]-heelZ)*r];
           band.push(xyz.length);xyz.push(pt);xy.push([pt[0],pt[2]]);
         }
         if(last)for(const q of ring){const n=(q+1)%(2*N);faces.push([last[q],last[n],band[q]],[band[q],last[n],band[n]])}
         last=band;
       }
-      const idx=xyz.length,top=[cx+(vamp?shift:0),base+(vamp?rise:rimSetback-padRise),z];xyz.push(top);xy.push([top[0],top[2]]);
+      const idx=xyz.length,top=[cx+(vamp?shift:0),base+(vamp?rise:rimSetback-padRise),heelZ];xyz.push(top);xy.push([top[0],top[2]]);
       for(const k of ring)faces.push([last[k],last[(k+1)%(2*N)],idx]);if(!vamp)faces.forEach(f=>f.reverse());
       const edgeTag=vamp?'-V':'-S';
       return {name:part.name+' · '+(vamp?(part.panelNames[3]||'中央脚背插片'):part.panelNames[0]),color:part.color,xyz,xy,faces,rings:[ring],tex:null,paddedSole:!vamp&&padded,
@@ -632,6 +690,57 @@ globalThis.PatternEngine = (() => {
         edges:[edge(tag+'-1',rim.slice(0,mid+1)),edge(tag+'-2',rim.slice(mid).concat(rim[0]))],nap:[xy[top],xy[bottom]]};
     });
   }
+  function sweptPanels(ctx,part,i){
+    const {H,A,D}=ctx,spec=part.sweep,tag='K'+(i+1);
+    const outline=orientation(smooth(part.loop,part.smooth??1).map(([u,v])=>[(u-.5)*A*H,(.5-v)*H]),true);
+    const goal=([u,v])=>[(u-.5)*A*H,(.5-v)*H];
+    const closest=v=>outline.reduce((best,q,k)=>dist(q,goal(v))<dist(outline[best],goal(v))?k:best,0);
+    const start=closest(spec.ends[0]),end=closest(spec.ends[1]);
+    function rail(sign){const r=[outline[start]];let at=start;
+      while(at!==end){at=(at+sign+outline.length)%outline.length;r.push(outline[at])}return r;}
+    let outer=rail(1),inner=rail(-1);
+    if(spec.inside&&Math.min(...outer.map(p=>dist(p,goal(spec.inside))))<Math.min(...inner.map(p=>dist(p,goal(spec.inside)))))[outer,inner]=[inner,outer];
+    const count=spec.stations||36,crossCount=16,lined=part.construction==='lined-crescent';
+    const mats=[part.color,part.color],z0=part.z*H,d=part.depth*D*H/2;
+    const sections=Array.from({length:count+1},(_,j)=>{
+      const t=j/count,left=interpolatePath(outer,t),right=interpolatePath(inner,t);
+      const width=dist(left,right),arc=Math.sin(Math.PI*t);
+      const rz=d*Math.tanh(width/(2*d)*1.5)/Math.tanh(1.5),lip=lined?Math.min(width*.21,d*.57)*Math.pow(arc,.68):0;
+      return {left,right,rz,lip,width};
+    });
+    const caps=[1,-1].map((sign,side)=>{
+      const xyz=[],xy=[],faces=[],L=[],R=[],sectionRows=[];let prev=[];
+      for(const [j,s] of sections.entries()){
+        const idx=[],pole=j===0||j===count,n=pole?1:crossCount+1;
+        for(let k=0;k<n;k++){
+          const a=pole?0:Math.PI*k/crossCount,t=.5*(1-Math.cos(a));
+          const inset=s.width?Math.min(s.width*.45,H*(spec.aperture||.022)*Math.sin(j*Math.PI/count)**.75)/s.width:0;
+          const bias=lined&&sign>0?inset*Math.pow(t,2.2):0;
+          const flat=lerp(s.left,s.right,t-bias),z=z0+sign*(s.rz*Math.sin(a)+s.lip*Math.pow(t,3));
+          idx.push(xyz.length);xyz.push([flat[0],flat[1],z]);xy.push([sign*flat[0],flat[1]]);
+        }
+        if(prev.length===1){for(let k=0;k+1<idx.length;k++)faces.push([prev[0],idx[k],idx[k+1]])}
+        else if(prev.length&&pole){for(let k=0;k+1<prev.length;k++)faces.push([prev[k],idx[0],prev[k+1]])}
+        else if(prev.length){for(let k=0;k+1<prev.length;k++)faces.push([prev[k],idx[k],prev[k+1]],[prev[k+1],idx[k],idx[k+1]])}
+        L.push(idx[0]);R.push(idx.at(-1));sectionRows.push(idx);prev=idx;
+      }
+      if(faces.reduce((sum,f)=>sum+cross(...f.map(k=>xyz[k])),0)*sign<0)faces.forEach(f=>f.reverse());
+      return {name:part.name+' · '+part.panelNames[side],color:mats[side],tex:side?'back':'front',xyz,xy,faces,sectionRows,swept:true,
+        rings:[L.concat(R.slice(1,-1).reverse())],edges:[edge(tag+(lined?'-2':'-1'),L),edge(tag+(lined?(side?'-L2':'-L1'):'-2'),R)],nap:[xy[L[0]],xy[L.at(-1)]]};
+    });
+    if(lined){
+      const xyz=[],F=[],B=[],faces=[];
+      for(let j=0;j<=count;j++){
+        F.push(xyz.length);xyz.push(caps[0].xyz[caps[0].edges[1].idx[j]]);
+        if(j===0||j===count)B.push(F[j]);else{B.push(xyz.length);xyz.push(caps[1].xyz[caps[1].edges[1].idx[j]])}
+        if(j){if(F[j-1]!==B[j-1])faces.push([F[j-1],B[j-1],F[j]]);if(F[j]!==B[j])faces.push([F[j],B[j-1],B[j]])}
+      }
+      const xy=unfold(xyz);
+      caps.push({name:part.name+' · '+part.panelNames[2],color:part.liningColor,material:'藏蓝短毛绒内衬',tex:null,
+        xyz,xy,faces,intrinsicStrip:true,rings:[F.concat(B.slice(1,-1).reverse())],edges:[edge(tag+'-L1',F),edge(tag+'-L2',B)],nap:[xy[0],xy.at(-1)]});
+    }
+    return caps;
+  }
   function pairedShape(ctx,part,i) {
     const {H,A,D}=ctx,tag='K'+(i+1),z=part.z*H;
     const uv=part.rows?part.rows.map(r=>[r[1],r[0]]).concat(part.rows.slice(1,-1).reverse().map(r=>[r[2],r[0]])):smooth(part.loop,part.smooth||0);
@@ -671,8 +780,9 @@ globalThis.PatternEngine = (() => {
     const result=[1,-1].map((sgn,j)=>{
       const flat=xy.map(([x,y])=>[sgn*x,y]),bottom=rim.reduce((a,k)=>flat[k][1]<flat[a][1]?k:a,0),top=rim.reduce((a,k)=>flat[k][1]>flat[a][1]?k:a,0);
       const surface=xy.map(([x,y],k)=>{
-        if(sgn<0&&part.lipRoll){
-          const foot=near[k],a=ring[foot.k],b=ring[(foot.k+1)%n],length=dist(a,b),inset=widthAt(foot)*part.lipRoll*H/(depth*.37);
+        const facing=sgn<0?part.lipRoll:-(part.facingSet||0);
+        if(facing){
+          const foot=near[k],a=ring[foot.k],b=ring[(foot.k+1)%n],length=dist(a,b),inset=widthAt(foot)*facing*H/(depth*.37);
           if(length){x+=(b[1]-a[1])*inset/length;y-=(b[0]-a[0])*inset/length}
         }
         return [x,y,depthAt(k,sgn)];
@@ -697,6 +807,11 @@ globalThis.PatternEngine = (() => {
     return result;
   }
   function designedPanels(ctx,part,i) {
+    if(part.socoForm&&globalThis.SocoPatterns?.formedPanels){
+      const surface=SocoPatterns.formedPanels(ctx,part,i,{clothPanel,shapingDarts});
+      if(surface)return surface;
+    }
+    if(part.sweep&&part.loop)return sweptPanels(ctx,part,i);
     if(part.construction==='tank-shell'&&globalThis.SocoPatterns?.tankPanels)return SocoPatterns.tankPanels(ctx,part,i);
     if(part.construction==='soft-disc'&&globalThis.SocoPatterns?.foodPanels)return SocoPatterns.foodPanels(ctx,part,i);
     if(part.construction==='front-back-sides'&&part.rows)return tailoredCase(ctx,part,i);
@@ -727,6 +842,10 @@ globalThis.PatternEngine = (() => {
       p.formFitted=true;
       p.xyz=p.xyz.map(pt=>{
         let [x,y,z]=yaw?yaw(pt):pt;
+        if(part.seatLean){
+          const middle=(part.rows[0][0]+part.rows.at(-1)[0])/2;
+          x+=part.seatLean*(y-(.5-middle)*H);
+        }
         const u=x/(A*H)+.5,v=.5-y/H;
         if(pose.spine)z+=(sectionAt(pose.spine,v)[1]-part.z)*H;
         if(pose.anchor)z+=((pose.zFromX||0)*(u-pose.anchor[0])+(pose.zFromY||0)*(v-pose.anchor[1]))*H*D;
@@ -735,6 +854,23 @@ globalThis.PatternEngine = (() => {
           const station=sectionAt(registration,sample);
           x=x*station[1]+station[2]*H;
           z=z*station[3]+station[4]*H*D;
+        }
+        if(part.depthProfile){
+          const station=sectionAt(part.depthProfile,v);
+          z=z*station[1]+station[2]*H*D;
+        }
+        if(part.backDome!=null){
+          const s=Math.max(0,Math.min(1,(-z/(H*D)-.012)/.11)),mix=.82*s*s*(3-2*s);
+          const radius=Math.max(0,1-Math.pow((u-.50)/.52,2)-Math.pow((v-.31)/.31,2));
+          z=z*(1-mix)+H*D*(part.backDome-.211*Math.sqrt(radius))*mix;
+          if(part.rearHem){
+            const lower=Math.max(0,Math.min(1,(v-.34)/.19)),side=Math.exp(-Math.pow((u-.20)/.32,2));
+            y-=H*.069*lower*lower*(3-2*lower)*side*s;
+          }
+        }
+        if(ctx.model.finishProfile){
+          const station=sectionAt(ctx.model.finishProfile,.5-y/H);
+          x=x*station[1]+station[2]*H;z=z*station[3]+station[4]*H*D;
         }
         return [x,y,z];
       });
@@ -803,6 +939,52 @@ globalThis.PatternEngine = (() => {
       const scale=Math.sqrt(area3/area2);
       if(Number.isFinite(scale))for(const q of xy){q[0]*=scale;q[1]*=scale}
   }
+  function structuredNet(panel){
+    const rows=panel.sectionRows,xyz=panel.xyz;
+    if(!rows||rows.flat().length!==xyz.length)return;
+    const centers=[],width=[],portion=[],directions=[],steps=[];
+    for(const row of rows){
+      const left=xyz[row[0]],right=xyz[row.at(-1)],center=lerp(left,right,.5);
+      const lens=[0];for(let j=1;j<row.length;j++)lens.push(lens.at(-1)+dist(xyz[row[j]],xyz[row[j-1]]));
+      centers.push(center);width.push(lens.at(-1));portion.push(lens.map(l=>lens.at(-1)?l/lens.at(-1):.5));
+    }
+    const n=rows.length;
+    for(let j=1;j<n;j++){
+      const c=centers[j],b=centers[j-1],direction=Math.atan2(c[1]-b[1],c[0]-b[0]);
+      let turn=direction;
+      if(directions.length){while(turn-directions.at(-1)>Math.PI)turn-=2*Math.PI;while(turn-directions.at(-1)<-Math.PI)turn+=2*Math.PI}
+      directions.push(turn);
+      const m=Math.max(rows[j].length,rows[j-1].length);let axial=0;
+      for(let k=0;k<m;k++){
+        const right=rows[j].length===1?0:k,left=rows[j-1].length===1?0:k;
+        const transverse=(portion[j][right]-.5)*width[j]-(portion[j-1][left]-.5)*width[j-1];
+        const ds=dist(xyz[rows[j][right]],xyz[rows[j-1][left]]);
+        axial+=Math.sqrt(Math.max(ds*ds*.04,ds*ds-transverse*transverse*.73));
+      }
+      steps.push(Math.max(dist(c,b),axial/m));
+    }
+    const mid=Math.floor(n/2),q=xyz[rows[mid].at(-1)],p=xyz[rows[mid][0]],t=directions[mid];
+    const sign=(-Math.sin(t)*(q[0]-p[0])+Math.cos(t)*(q[1]-p[1]))>=0?1:-1;
+    const keep=panel.xy.map(p=>p.slice());let best=null,score=Infinity;
+    function choose(){
+      const triangles=panel.faces.map(f=>cross(...f.map(i=>panel.xy[i]))),sgn=Math.sign(triangles.reduce((a,b)=>a+b,0));
+      if(triangles.some(v=>sgn*v<=1.e-9))return;
+      const m=stretchMetrics(panel),cost=m.p95Pct+Math.abs(m.meanPct)*.12+Math.log1p(m.peakPct)*14;
+      if(cost<score){score=cost;best=panel.xy.map(q=>q.slice())}
+    }
+    choose();
+    for(const bend of [.96,.74,.48,0]){
+      let x=0,y=0;
+      for(let j=0;j<n;j++){
+        if(j){const a=directions[0]+bend*(directions[j-1]-directions[0]);x+=steps[j-1]*Math.cos(a);y+=steps[j-1]*Math.sin(a)}
+        const heading=!j?directions[0]:j===n-1?directions.at(-1):(directions[j-1]+directions[j])/2;
+        const a=directions[0]+bend*(heading-directions[0]),normal=[-Math.sin(a)*sign,Math.cos(a)*sign];
+        rows[j].forEach((k,l)=>{const offset=(portion[j][l]-.5)*width[j]*.93;panel.xy[k][0]=x+normal[0]*offset;panel.xy[k][1]=y+normal[1]*offset});
+      }
+      fitNetArea(panel);choose();
+    }
+    for(let j=0;j<panel.xy.length;j++)panel.xy[j].splice(0,2,...(best||keep)[j]);
+  }
   function relaxCloth(panel) {
     const {xy,xyz}=panel,sgn=Math.sign(panel.faces.reduce((s,[a,b,c])=>s+cross(xy[a],xy[b],xy[c]),0))||1;
     conformalStart(panel,sgn);
@@ -842,7 +1024,11 @@ globalThis.PatternEngine = (() => {
       const [a,b]=pair;if(a.e.idx.length!==b.e.idx.length)continue;
       for(let j=1;j<a.e.idx.length;j++){
         const sides=pair.map(({p,e})=>[e.idx[j-1],e.idx[j],dist(p.xy[e.idx[j-1]],p.xy[e.idx[j]])]);
-        const length=a.p.intrinsicStrip?sides[0][2]:b.p.intrinsicStrip?sides[1][2]:part.construction==='sole-upper'&&a.p===panels[0]?sides[0][2]:(sides[0][2]+sides[1][2])/2;
+        let length=a.p.intrinsicStrip?sides[0][2]:b.p.intrinsicStrip?sides[1][2]:part.construction==='sole-upper'&&a.p===panels[0]?sides[0][2]:(sides[0][2]+sides[1][2])/2;
+        if(part.sweep?.seamForm&&!a.p.intrinsicStrip&&!b.p.intrinsicStrip){
+          const physical=dist(a.p.xyz[a.e.idx[j-1]],a.p.xyz[a.e.idx[j]]);
+          length+=part.sweep.seamForm*(physical-length);
+        }
         pair.forEach(({p},k)=>targets.get(p).push([sides[k][0],sides[k][1],length]));
       }
     }
@@ -891,6 +1077,29 @@ globalThis.PatternEngine = (() => {
     for(const [v,w] of weights){total+=w;p95=v;if(total>=surface*.95)break}
     return {meanPct:f3(100*(weighted/surface-1)),p95Pct:f3(100*(p95-1)),peakPct:f3(100*(max-1)),peakTriangle:worst,
       peakTriangleAreaPct:f3(100*peakArea/surface),areaAbove30Pct:f3(100*above30/surface),areaAbove60Pct:f3(100*above60/surface)};
+  }
+  function supportFlatTriangles(panel){
+    // The outer stitch line is already walked. Improve compressed/sliver interior cells
+    // without moving any point on it or changing an opposing panel's net length.
+    const {xyz,xy,faces}=panel,fixed=new Set(panel.rings.flat());
+    const sign=Math.sign(faces.reduce((s,[a,b,c])=>s+cross(xy[a],xy[b],xy[c]),0))||1;
+    const targets=faces.map(([a,b,c])=>{
+      const u=xyz[b].map((x,i)=>x-xyz[a][i]),v=xyz[c].map((x,i)=>x-xyz[a][i]);
+      return .56*Math.hypot(u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]);
+    });
+    for(let pass=0;pass<130;pass++){
+      let error=0;
+      for(let j=0;j<faces.length;j++){
+        const i=pass%2?j:faces.length-1-j,f=faces[i],p=f.map(k=>xy[k]),short=targets[i]-sign*cross(...p);
+        if(short<.000002)continue;
+        const g=p.map((_,k)=>{const a=p[(k+1)%3],b=p[(k+2)%3];return [sign*(a[1]-b[1]),sign*(b[0]-a[0])]});
+        const denom=g.reduce((s,q,k)=>s+(fixed.has(f[k])?0:q[0]*q[0]+q[1]*q[1]),0);
+        if(denom<1.e-10)continue;
+        error=Math.max(error,short);const lambda=.78*short/denom;
+        f.forEach((id,k)=>{if(!fixed.has(id)){xy[id][0]+=lambda*g[k][0];xy[id][1]+=lambda*g[k][1]}});
+      }
+      if(error<.00002)break;
+    }
   }
   function locate(pieces,x,y) {
     let best=null;
@@ -1169,21 +1378,32 @@ globalThis.PatternEngine = (() => {
       for(let i=0;i<16;i++){const t=(lo+hi)/2;if(available(lerp(center,pt,t)))lo=t;else hi=t}
       return lerp(center,pt,lo*.99);
     });
-    let base,xy,faces,ids;
-    if(ctx.model.geometryRevision>=3){
+    let base,xy,faces,ids,offsetNormals;
+    if(host.analyticCap&&design.intrinsicRing){
+      // A turned earmuff presents its own outward face to the side view. Place the
+      // cream lining on a closed latitude of that cap, directly on its existing fabric.
+      const n=host.rings[0].length,first=design.intrinsicRing*n;
+      base=host.xyz.slice(first);xy=host.xy.slice(first).map(q=>q.slice());
+      ids=Array.from({length:n},(_,i)=>i);faces=host.faces.filter(f=>f.every(i=>i>=first)).map(f=>f.map(i=>i-first));
+      offsetNormals=base.map(()=>new THREE.Vector3());
+      for(const f of faces){const [a,b,c]=f.map(i=>new THREE.Vector3(...base[i]));const normal=b.sub(a).cross(c.sub(a));
+        for(const i of f)offsetNormals[i].add(normal)}
+      offsetNormals=offsetNormals.map(v=>v.normalize().toArray());
+    }else if(ctx.model.geometryRevision>=3){
       ({xyz:base,xy,faces,ids}=conformingOverlay(host,rim));
+      if(ctx.model.id?.startsWith('SOCO-')&&globalThis.SocoPatterns?.insetBoundary)ids=SocoPatterns.insetBoundary(ids,xy);
     }else{
       const mesh=interiorTriangulation(rim),located=mesh.points.map(available);
       if(located.some(v=>!v))throw Error(design.name+' 的贴缝线超出承托面。');
       base=located.map(v=>v.xyz);xy=located.map(v=>v.xy);faces=mesh.faces;ids=rim.map((_,j)=>j);
     }
-    const lift=(ctx.model.geometryRevision>=3?.0028:.0005)*ctx.H,xyz=base.map(q=>[q[0],q[1],q[2]+lift]);
+    const lift=(ctx.model.geometryRevision>=3?.0028:.0005)*ctx.H,xyz=base.map((q,j)=>q.map((v,i)=>v+lift*(offsetNormals?offsetNormals[j][i]:i===2?1:0)));
     const middle=Math.floor(ids.length/2),sides=[ids.slice(0,middle+1),ids.slice(middle).concat(ids[0])];
     const indexes=new Map(ids.map(j=>{const at=host.xy.length;host.xy.push(xy[j].slice());host.xyz.push(base[j].slice());return [j,at]}));
     const tag='K'+(index+1)+'-IN',edges=sides.map((s,j)=>edge(tag+(j+1),s));
     sides.forEach((s,j)=>{const e=edge(tag+(j+1),s.map(k=>indexes.get(k)));e.internal=true;host.edges.push(e)});
     host.tex=null;host.cloth=true;
-    return {name:design.name,color:design.color,material:'奶油色短毛绒贴缝嵌片',surfaceLayer:true,overlayLift:lift,tex:'front',xyz,xy,faces,rings:[ids],edges,
+    return {name:design.name,color:design.color,material:'奶油色短毛绒贴缝嵌片',surfaceLayer:true,overlayLift:lift,overlayBase:base,tex:'front',xyz,xy,faces,rings:[ids],edges,
       nap:[xy[ids.reduce((a,b)=>xy[a][1]>xy[b][1]?a:b)],xy[ids.reduce((a,b)=>xy[a][1]<xy[b][1]?a:b)]]};
   }
   function generate(model,params={}){
@@ -1195,13 +1415,39 @@ globalThis.PatternEngine = (() => {
     const measured=[params.warp,params.weft].map(v=>v===''||v==null?null:Number(v));
     if(measured.some(v=>v!==null&&(!Number.isFinite(v)||v<0||v>500)))throw Error('面料伸长应在 0–500% 之间。');
     const capStrain=measured.every(v=>v!==null)?Math.min(12,...measured):12;
-    const unit=H/(Math.max(...ys)-Math.min(...ys)),ctx={H:unit,A,D,model,capStrain};
-    for(const [i,part] of model.parts.entries()){
+    let unit=H/(Math.max(...ys)-Math.min(...ys));
+    const ctx={H:unit,A,D,model,capStrain},staged=model.parts.map((part,i)=>{
       const made=designedPanels(ctx,part,i);
       if(part.shapePose||model.registration)formPanels(ctx,part,made);
+      return made;
+    });
+    // A tilted sole or a shaped hood can move the true extremum off the drawing's
+    // first/last row. Scale the physical surface and its developing net before making
+    // any stitch guides or adding the customer's millimetre seam allowance.
+    let minY=Infinity,maxY=-Infinity;
+    for(const made of staged)for(const p of made)for(const point of p.xyz){
+      minY=Math.min(minY,point[1]);maxY=Math.max(maxY,point[1]);
+    }
+    if(!(maxY>minY))throw Error('成品表面没有可测量的高度。');
+    const factor=H/(maxY-minY);
+    if(Math.abs(factor-1)>1.e-10){
+      const touched=new Set();
+      for(const made of staged)for(const p of made)for(const points of [p.xyz,p.xy,p.nap||[]])for(const point of points){
+        if(touched.has(point))continue;touched.add(point);
+        for(let i=0;i<point.length;i++)point[i]*=factor;
+      }
+      unit*=factor;ctx.H=unit;
+    }
+    for(const [i,part] of model.parts.entries()){
+      const made=staged[i];
       if(part.construction&&part.construction!=='collar-band'){
-        for(const p of made)if(!p.intrinsicStrip&&!p.analyticCap&&(p.paddedSole||!(part.construction==='sole-upper'&&p===made[0])))relaxCloth(p);
+        for(const p of made)if(!p.intrinsicStrip&&!p.intrinsicNet&&!p.analyticCap&&(p.paddedSole||!(part.construction==='sole-upper'&&p===made[0]))){
+          relaxCloth(p);
+          if(model.mafVolume>=4&&p.sectionRows)structuredNet(p);
+        }
         balanceSeams(made,part);
+        if(part.socoForm&&globalThis.SocoPatterns?.finishNets)SocoPatterns.finishNets(made,part);
+        if(model.mafVolume>=4)for(const p of made)if(!p.intrinsicStrip&&!p.analyticCap)supportFlatTriangles(p);
       }
       if(part.inset)made.push(insetPanel(ctx,made[0],part.inset,i));
       let cavity=0;
@@ -1224,7 +1470,7 @@ globalThis.PatternEngine = (() => {
       }
       if(part.inset){
         const host=made[0],overlay=made.at(-1),ring=overlay.rings[0].concat(overlay.rings[0][0]);
-        host.guides.push({id:'IN'+(i+1),kind:'inset',points:ring.map(k=>overlay.xy[k]),xyz:ring.map(k=>[overlay.xyz[k][0],overlay.xyz[k][1],overlay.xyz[k][2]-overlay.overlayLift])});
+        host.guides.push({id:'IN'+(i+1),kind:'inset',points:ring.map(k=>overlay.xy[k]),xyz:ring.map(k=>overlay.overlayBase[k])});
       }
       const volumeL=part.kind==='flat'?0:Math.abs(cavity)/1e6;
       groups.push({name:part.name,indices:made.map(p=>p.id),center:average(made.flatMap(p=>p.xyz)),volumeL,
@@ -1278,6 +1524,24 @@ globalThis.PatternEngine = (() => {
 globalThis.SocoPatterns = (() => {
   const gray='#998b86', ear='#eddbbe', muzzle='#e9cfac', red='#e4533d', shorts='#1b626a', ink='#282424';
   const coords=text=>text.trim().split(/\s+/).map(s=>s.split(',').map(Number));
+  // Shoulder, elbow and palm stations: x and y are registered to the view, z and the two
+  // stuffing radii describe the trial volume. A shoulder can turn towards the camera
+  // before its forearm crosses the body.
+  const armStations={
+    '08':[
+      '.351,.500,-.034,0,0 .347,.509,-.003,.038,.036 .329,.529,.033,.049,.045 .317,.552,.072,.051,.051 .322,.574,.111,.055,.057 .347,.583,.149,.057,.059 .389,.579,.177,.058,.061 .436,.560,.195,.055,.058 .473,.544,.202,.045,.049 .497,.538,.202,.029,.037 .510,.541,.195,0,0',
+      '.654,.493,-.036,0,0 .664,.503,-.003,.036,.038 .680,.526,.035,.047,.046 .685,.551,.075,.052,.055 .668,.571,.117,.056,.060 .640,.569,.155,.059,.063 .600,.563,.188,.063,.064 .553,.566,.214,.060,.059 .508,.575,.228,.045,.050 .482,.582,.229,.028,.033 .469,.588,.223,0,0'],
+    '01':[
+      '.352,.498,-.020,0,0 .331,.517,.008,.037,.039 .297,.551,.034,.047,.051 .270,.591,.064,.052,.054 .269,.626,.096,.055,.062 .299,.644,.135,.058,.061 .338,.651,.168,.057,.058 .379,.655,.184,.049,.051 .413,.659,.185,.033,.036 .426,.655,.183,0,0',
+      '.658,.494,-.024,0,0 .682,.523,.004,.036,.044 .710,.562,.021,.047,.052 .735,.610,.045,.050,.055 .754,.647,.067,.055,.059 .760,.674,.096,.056,.060 .748,.702,.128,.061,.060 .734,.729,.149,.043,.046 .720,.744,.144,0,0'],
+    '02':[
+      '.374,.493,-.028,0,0 .358,.521,.002,.041,.040 .325,.565,.023,.050,.052 .289,.627,.044,.055,.057 .253,.701,.064,.050,.057 .222,.767,.083,.046,.052 .200,.821,.103,.044,.054 .178,.861,.123,.054,.058 .149,.885,.137,.055,.051 .117,.894,.140,.033,.034 .094,.896,.132,0,0',
+      '.643,.469,-.024,0,0 .670,.495,.003,.043,.040 .706,.539,.031,.047,.048 .736,.591,.063,.050,.054 .754,.642,.099,.057,.057 .765,.668,.136,.055,.060 .755,.688,.154,.058,.063 .732,.708,.157,.037,.044 .710,.711,.147,0,0'],
+    '05':[
+      '.351,.496,-.030,0,0 .328,.522,.001,.038,.041 .301,.560,.033,.051,.050 .280,.603,.063,.055,.053 .277,.645,.096,.057,.060 .295,.676,.128,.056,.062 .326,.711,.160,.054,.058 .362,.744,.184,.052,.053 .393,.749,.195,.032,.038 .405,.741,.194,0,0',
+      '.657,.489,-.030,0,0 .685,.512,.000,.038,.040 .711,.551,.030,.050,.051 .735,.594,.062,.052,.054 .746,.630,.097,.055,.058 .737,.662,.133,.057,.061 .711,.699,.162,.054,.057 .679,.730,.182,.051,.052 .651,.747,.191,.029,.038 .638,.743,.189,0,0']
+  };
+  const lookDirection={'01':[-.05,.005],'02':[.14,-.17],'05':[.015,.12],'08':[.025,-.028]};
   const looks={
     '01':{name:'下一句你唱',action:'持麦克风的手掌向内合拢，另一只手搭在腿上。',
       head:'.078,.524,.524 .088,.439,.613 .115,.386,.663 .152,.334,.704 .207,.298,.736 .264,.268,.762 .322,.246,.771 .372,.253,.762 .419,.279,.737 .457,.310,.698 .487,.365,.654 .507,.426,.595 .516,.504,.504',
@@ -1338,6 +1602,353 @@ globalThis.SocoPatterns = (() => {
     }
     return result;
   }
+  const limit=(x,a,b)=>Math.max(a,Math.min(b,x));
+  const dist3=(a,b)=>Math.hypot(...a.map((v,i)=>v-b[i]));
+  const avg=values=>values[0].map((_,i)=>values.reduce((s,v)=>s+v[i],0)/values.length);
+  const unit=v=>{const length=Math.hypot(...v)||1;return v.map(c=>c/length)};
+  const cross3=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+  const mix=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t);
+  const range=n=>Array.from({length:n},(_,i)=>i);
+  const pointMM=(ctx,u,v,z)=>[(u-.5)*ctx.A*ctx.H,(.5-v)*ctx.H,z*ctx.H*ctx.D];
+  function section(rows,v){
+    if(v<=rows[0][0])return rows[0];
+    const i=rows.findIndex(p=>p[0]>=v);
+    return i===-1?rows.at(-1):mix(rows[i-1],rows[i],(v-rows[i-1][0])/(rows[i][0]-rows[i-1][0]));
+  }
+  function smoothCurve(controls,t){
+    const p=limit(t,0,1)*(controls.length-1),j=Math.min(controls.length-2,Math.floor(p)),f=p-j;
+    const a=controls[Math.max(0,j-1)],b=controls[j],c=controls[j+1],d=controls[Math.min(controls.length-1,j+2)];
+    return b.map((v,i)=>.5*((2*v)+(-a[i]+c[i])*f+(2*a[i]-5*v+4*c[i]-d[i])*f*f+(-a[i]+3*v-3*c[i]+d[i])*f*f*f));
+  }
+  function faceDepth(part,u,v,angle=null){
+    const row=section(part.rows,v),w=(row[2]-row[1])/2,mid=(row[1]+row[2])/2,wide=part.headWidth,
+      c=angle==null?Math.sqrt(Math.max(0,1-Math.pow((u-mid)/(w||1),2))):Math.cos(angle);
+    const breadth=Math.pow(Math.max(0,2*w/wide),.72),f=part.facial;
+    const tilt=(f.turn[0]*(u-mid)+f.turn[1]*(v-.31))*breadth;
+    if(c<0)return part.z+tilt-part.depth*.54*breadth*Math.pow(-c,.91);
+    const bell=(x,y,rx,ry)=>Math.exp(-Math.pow((u-x)/rx,2)-Math.pow((v-y)/ry,2));
+    let relief=.016*bell(f.nose[0],f.nose[1]+.059,.105,.072);
+    for(const [i,eye] of f.eyes.entries()){
+      const [x,y]=eye;
+      relief+=.013*bell(x+(i?.017:-.018),y+.059,.081,.047)-.011*bell(x,y,.071,.040)
+        +.019*bell(x,y,.051,.023)+.011*bell(x,y-.070-.13*(u-x),.058,.022);
+    }
+    return part.z+tilt+breadth*(part.depth*.46*Math.pow(c,.76)+relief*c*c);
+  }
+  function formedHead(ctx,p,i,m){
+    const tau=Math.PI,tag='K'+(i+1),a=[-.5*tau,.5*tau,tau,1.5*tau],rows=p.rows;
+    return range(3).map(k=>{
+      const low=a[k],hi=a[k+1],mid=(low+hi)/2,steps=k?17:42;
+      const sections=rows.map(([v,left,right],j)=>{
+        const w=(right-left)/2,x=(right+left)/2;
+        if(j===0||j===rows.length-1)return [pointMM(ctx,x,v,p.z)];
+        return range(steps+1).map(n=>{const angle=low+(hi-low)*n/steps,u=x+w*Math.sin(angle);return pointMM(ctx,u,v,faceDepth(p,u,v,angle))});
+      });
+      const q=m.clothPanel(p.name+' · '+p.panelNames[k],sections,pos=>[pos[0]*Math.cos(mid)-pos[2]*Math.sin(mid),pos[1]],
+        [tag+'-'+(k+1),tag+'-'+((k+1)%3+1)],k?'back':'front',p.color,[Math.sin(mid),0,Math.cos(mid)]);
+      return k?q:m.shapingDarts(q,5,6,tag,.24);
+    });
+  }
+  function curvedSeat(ctx,p,i,m){
+    const f=p.socoForm,[cx,cy,width,height]=f.bounds,tag='K'+(i+1),rows=p.rows;
+    const make=(r,a)=>{
+      const v0=r[0],u=(r[1]+r[2])/2+(r[2]-r[1])*.5*Math.sin(a),c=Math.cos(a),
+        w=(r[2]-r[1])/(2*width),rise=limit((v0-cy+.008)/(height*.82),0,1),
+        v=v0-.025*Math.exp(-Math.pow((u-cx)/.13,2))*rise*rise;
+      let d=(c>=0?.19:.178)*Math.pow(Math.max(0,w),.58)*c;
+      if(c>0){
+        const center=.043*Math.exp(-Math.pow((u-cx)/.073,2)-Math.pow((v-cy-.008)/.077,2));
+        let thigh=0;
+        for(const [fx,fy] of f.feet){
+          const ex=(u-fx)/.123,ey=(v-(fy-.045))/.094,t=Math.hypot(ex,ey);
+          thigh+=.044*Math.exp(-.9*t*t)+.009*Math.exp(-Math.pow((t-.88)/.16,2));
+        }
+        d+=(thigh-center)*c*c;
+      }
+      return pointMM(ctx,u,v,p.z+d);
+    };
+    const stops=[-Math.PI/2,0,Math.PI/2,Math.PI,Math.PI*1.5];
+    return range(4).map(k=>{
+      const a=stops[k],b=stops[k+1],mid=(a+b)/2,n=k<2?18:14;
+      const sections=rows.map((r,j)=>!j||j===rows.length-1?[make(r,0)]:range(n+1).map(i=>make(r,a+(b-a)*i/n)));
+      return m.clothPanel(p.name+' · '+p.panelNames[k],sections,v=>[v[0]*Math.cos(mid)-v[2]*Math.sin(mid),v[1]],
+        [tag+'-'+(k+1),tag+'-'+((k+1)%4+1)],k<2?'front':'back',p.color,[Math.sin(mid),0,Math.cos(mid)]);
+    });
+  }
+  function walkRibbon(xyz,sections){
+    const cross=(a,b,c)=>(b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]);
+    const meet=(a,b,l,r,side)=>{
+      const w=dist3(a,b),ex=(b[0]-a[0])/w,ey=(b[1]-a[1])/w,x=(l*l-r*r+w*w)/(2*w),y=side*Math.sqrt(Math.max(1e-8,l*l-x*x));
+      return [a[0]+x*ex-y*ey,a[1]+x*ey+y*ex];
+    };
+    const through=(a,b,prev,l,r)=>meet(a,b,l,r,cross(a,b,prev)>0?-1:1);
+    const xyzRow=sections.map(row=>row.map(i=>xyz[i]));
+    const runs=xyzRow.map(row=>{const d=[0];for(let j=1;j<row.length;j++)d.push(d.at(-1)+dist3(row[j],row[j-1]));return d});
+    const widths=runs.map(d=>d.at(-1)),start=xyzRow[0][0],left=[[0,0],[-widths[1]/2,0]],right=[[0,0],[widths[1]/2,0]];
+    left[0]=right[0]=meet(left[1],right[1],dist3(start,xyzRow[1][0]),dist3(start,xyzRow[1].at(-1)),-1);
+    let previous=left[0];
+    for(let i=2;i<sections.length;i++){
+      const a=left[i-1],b=right[i-1],prior=xyzRow[i-1],row=xyzRow[i],l=dist3(prior[0],row[0]),r=dist3(prior.at(-1),row.at(-1));
+      if(row.length===1){left.push(through(a,b,previous,l,r));right.push(left.at(-1));break}
+      const diagonal=range(row.length).map(k=>mix(prior[prior.length-1-k],row[row.length-1-k],k/(row.length-1)));
+      let target=0;for(let j=1;j<diagonal.length;j++)target+=dist3(diagonal[j-1],diagonal[j]);
+      const low=Math.max(Math.abs(widths[i-1]-l),Math.abs(widths[i]-r)),hi=Math.min(widths[i-1]+l,widths[i]+r);
+      const diag=limit(target,low+(hi-low)*.12,hi-(hi-low)*.12);
+      left.push(through(a,b,previous,l,diag));right.push(through(b,left[i],a,r,widths[i]));previous=b;
+    }
+    const xy=xyz.map(()=>[0,0]);
+    sections.forEach((row,i)=>row.forEach((k,j)=>{xy[k]=widths[i]?mix(left[i],right[i],runs[i][j]/widths[i]):left[i]}));
+    return xy;
+  }
+  function curvedArm(ctx,p,i){
+    const raw=p.socoForm.stations,controls=raw.map((q,i)=>!i||i===raw.length-1?q:q.map((v,j)=>j<3?.16*raw[i-1][j]+.68*v+.16*raw[i+1][j]:v)),
+      steps=(controls.length-1)*3,across=9,tag='K'+(i+1),rot=new THREE.Quaternion();
+    let previousT=null,previousL=null;
+    const frame=range(steps+1).map(k=>{
+      const t=k/steps,[u,v,z,r,h]=smoothCurve(controls,t),first=smoothCurve(controls,t-.002),last=smoothCurve(controls,t+.002),
+        mid=pointMM(ctx,u,v,z),tangent=unit([ctx.A*(last[0]-first[0]),first[1]-last[1],ctx.D*(last[2]-first[2])]),T=new THREE.Vector3(...tangent);
+      // Parallel transport keeps the inside elbow from winding around its centreline as the
+      // forearm approaches the camera axis. This also preserves the cut grain through the bend.
+      const side=previousL?previousL.clone().applyQuaternion(rot.setFromUnitVectors(previousT,T)):new THREE.Vector3(...unit(cross3(tangent,[0,0,1])));
+      const lateral=side.normalize().toArray(),out=unit(cross3(lateral,tangent));previousT=T;previousL=side;
+      return {mid,lateral,out,r:Math.max(0,r)*ctx.H,h:Math.max(0,h)*ctx.H*ctx.D};
+    });
+    return range(4).map(h=>{
+      const xyz=[],faces=[],L=[],R=[],sections=[];
+      frame.forEach(({mid,lateral,out,r,h:depth},k)=>{
+        const pole=k===0||k===steps,band=[];
+        for(const j of range(pole?1:across+1)){
+          const angle=(h-.50+j/across)*Math.PI/2;
+          band.push(xyz.length);xyz.push(mid.map((v,ax)=>pole?v:v+r*Math.cos(angle)*lateral[ax]+depth*Math.sin(angle)*out[ax]));
+        }
+        L.push(band[0]);R.push(band.at(-1));const prev=sections.at(-1);sections.push(band);
+        if(!prev)return;
+        if(prev.length===1)for(const j of range(across))faces.push([prev[0],band[j],band[j+1]]);
+        else if(pole)for(const j of range(across))faces.push([prev[j],band[0],prev[j+1]]);
+        else for(const j of range(across))faces.push([prev[j],band[j],prev[j+1]],[prev[j+1],band[j],band[j+1]]);
+      });
+      const xy=walkRibbon(xyz,sections);
+      return {name:p.name+' · '+p.panelNames[h],color:p.color,xyz,xy,faces,intrinsicNet:true,tex:h<2?'front':'back',
+        rings:[L.concat(R.slice(1,-1).reverse())],edges:[edge(tag+'-'+(h+1),L),edge(tag+'-'+((h+1)%4+1),R)],
+        nap:[xy[L[0]],xy[L.at(-1)]]};
+    });
+  }
+  function radialPanel(p,name,count,samples,start,span,point,colour,tex){
+    const xyz=[],xy=[],faces=[],rows=[],whole=span===count,edgeLength=whole?count:span+1;
+    for(const [j,r] of samples.entries()){
+      const band=[];
+      for(const k of range(r===0?1:edgeLength)){
+        const q=point((start+k)%count,r);band.push(xyz.length);xyz.push(q);xy.push([q[0],q[1]]);
+      }
+      const previous=rows.at(-1);rows.push(band);if(!previous)continue;
+      for(const k of range(span)){
+        const next=whole?(k+1)%count:k+1;
+        if(band.length===1)faces.push([previous[k],previous[next],band[0]]);
+        else faces.push([previous[k],previous[next],band[k]],[previous[next],band[next],band[k]]);
+      }
+    }
+    const border=rows[0],edgeA=rows.map(r=>r[0]),edgeB=rows.map(r=>r.at(-1));
+    const rim=whole?border:border.concat(edgeB.slice(1),edgeA.slice(1,-1).reverse());
+    for(const f of faces)f.reverse();
+    // Integrate the actual sloping meridian. A flat XY projection collapses the last
+    // triangle strip at a round nose or heel where the surface becomes nearly vertical.
+    const pole=xyz[rows.at(-1)[0]];
+    for(const k of range(edgeLength)){
+    let prior=pole,meridian=0;
+      for(let row=rows.length-2;row>=0;row--){
+        const id=rows[row][k],q=xyz[id],dx=q[0]-pole[0],dy=q[1]-pole[1],rho=Math.hypot(dx,dy);
+        meridian+=dist3(q,prior);
+        const ratio=meridian/Math.max(1e-9,rho);
+        xy[id]=[pole[0]+dx*ratio,pole[1]+dy*ratio];prior=q;
+      }
+    }
+    return {name:p.name+' · '+name,color:colour,tex:tex,xyz,xy,faces,intrinsicNet:true,radialRows:rows,rings:[rim],edges:[],edgeA,edgeB,border,
+      nap:[xy[border[0]],xy[border[Math.floor(border.length/2)]]]};
+  }
+  const arc=(ring,start,k)=>range(k+1).map(j=>ring[(start+j)%ring.length]);
+  const edge=(tag,idx)=>({id:tag,idx});
+  function matchedDisks(front,rears,n){
+    const panels=[front,...rears],want=range(n).map(()=>[]),layout=panels.map((p,j)=>{
+      const pole=p.xy[p.radialRows.at(-1)[0]],half=p.border.length!==n,first=j>1?n/2:0;
+      const lengths=p.border.map((id,k)=>{
+        const v=Math.hypot(p.xy[id][0]-pole[0],p.xy[id][1]-pole[1]);want[(first+k)%n].push(v);return v;
+      });return {pole,first,lengths,half};
+    });
+    const shared=want.map(v=>Math.sqrt(Math.min(...v)*Math.max(...v)));
+    for(const [j,p] of panels.entries()){
+      const {pole,first,lengths}=layout[j];
+      for(const row of p.radialRows.slice(0,-1))for(const [k,id] of row.entries()){
+        const old=p.xy[id],scale=shared[(first+k)%n]/lengths[k];
+        p.xy[id]=[pole[0]+(old[0]-pole[0])*scale,pole[1]+(old[1]-pole[1])*scale];
+      }
+      if(j)p.xy=p.xy.map(([x,y])=>[-x,y]);
+      p.nap=[p.xy[p.border[0]],p.xy[p.border[Math.floor(p.border.length/2)]]];
+    }
+  }
+  function matchCuffs(front,walls,back){
+    // Both cap rims are measured first. Each half-gusset then has those exact walked
+    // stitch lengths at its ends and the same side-seam length as the opposite gusset.
+    const path=(cap,id)=>{const list=cap.edges.find(e=>e.id===id).idx,l=[0];for(let k=1;k<list.length;k++)l.push(l.at(-1)+dist3(cap.xy[list[k]],cap.xy[list[k-1]]));return l};
+    const info=walls.map(w=>{
+      const [first,last,side]=w.edges,upper=path(front,first.id),lower=path(back,last.id);
+      return {w,upper,lower,side:side.idx,cols:upper.length,rows:side.idx.length,
+        dx:(lower.at(-1)-upper.at(-1))*.5/(side.idx.length-1)};
+    });
+    for(const {w} of info)w.intrinsicNet=true;
+    for(const [i,v] of info.entries()){
+      const y=[0];for(let j=1;j<v.rows;j++){
+        const lengths=info.flatMap(q=>q.w.edges.slice(2).map(e=>dist3(q.w.xyz[e.idx[j-1]],q.w.xyz[e.idx[j]])));
+        const target=Math.max(lengths.reduce((s,u)=>s+u,0)/lengths.length,...info.map(q=>Math.abs(q.dx)*1.1));
+        y.push(y.at(-1)+Math.sqrt(Math.max(.0001,target*target-v.dx*v.dx)));
+      }
+      for(let j=0;j<v.rows;j++)for(let k=0;k<v.cols;k++){
+        const t=j/(v.rows-1),u=(1-t)*(v.upper[k]-v.upper.at(-1)/2)+t*(v.lower[k]-v.lower.at(-1)/2);
+        v.w.xy[j*v.cols+k]=[u,-y[j]];
+      }
+      v.w.nap=[v.w.xy[Math.floor(v.cols/2)],v.w.xy[(v.rows-1)*v.cols+Math.floor(v.cols/2)]];
+    }
+  }
+  function settleNet(p){
+    const xy=p.xy,fixed=new Set(p.rings.flat()),incident=xy.map(()=>[]),step=xy.map(()=>Infinity);
+    for(const ids of p.faces){
+      const [i,j,k]=ids,A=p.xyz[i],B=p.xyz[j],C=p.xyz[k],p1=B.map((w,n)=>w-A[n]),p2=C.map((w,n)=>w-A[n]);
+      const g=p1.reduce((s,v)=>s+v*v,0),h=p2.reduce((s,v)=>s+v*v,0),c=p1.reduce((s,v,n)=>s+v*p2[n],0),detG=g*h-c*c;
+      if(detG<1e-10)continue;
+      const weight=Math.pow(detG,.21),inv=1/detG;
+      // The symmetric Dirichlet energy controls both fabric stretch and compression and
+      // diverges at a collapsed triangle. All sewn border points keep their walked lengths.
+      const a=xy[i],b=xy[j],d=xy[k],sign=Math.sign((b[0]-a[0])*(d[1]-a[1])-(b[1]-a[1])*(d[0]-a[0]));
+      const energy=()=>{
+        const x=b[0]-a[0],y=b[1]-a[1],u=d[0]-a[0],v=d[1]-a[1],det=x*v-y*u;
+        if(sign*det<=1e-8)return 1e15;
+        const N=(v*v+u*u)*g+(y*y+x*x)*h-2*(v*y+u*x)*c,q=Math.max(0,N*(1/(det*det)+inv)-4);
+        return weight*(q+.28*q*q);
+      };
+      for(const id of ids){incident[id].push(energy);step[id]=Math.min(step[id],Math.sqrt(g),Math.sqrt(h),dist3(B,C))}
+    }
+    const movable=range(xy.length).filter(i=>!fixed.has(i)&&incident[i].length);
+    for(let pass=0;pass<25;pass++){
+      let changed=0;
+      for(let j=0;j<movable.length;j++){
+        const id=movable[pass%2?j:movable.length-1-j],o=xy[id],x=o[0],y=o[1],eps=step[id]*.002,
+          cost=()=>incident[id].reduce((s,fn)=>s+fn(),0),old=cost();
+        o[0]=x+eps;const xp=cost();o[0]=x-eps;const xm=cost();o[0]=x;o[1]=y+eps;const yp=cost();o[1]=y-eps;const ym=cost();o[1]=y;
+        const dx=xp-xm,dy=yp-ym,grad=Math.hypot(dx,dy);
+        if(grad<1e-10)continue;
+        let gain=step[id]*.22/grad;
+        for(let attempt=0;attempt<10;attempt++){
+          o[0]=x-dx*gain;o[1]=y-dy*gain;
+          if(cost()<old-1e-10){changed++;break}
+          o[0]=x;o[1]=y;gain*=.5;
+        }
+      }
+      if(!changed)break;
+    }
+  }
+  function settleGroup(panels){for(const p of panels)settleNet(p);return panels}
+  function finishNets(panels,p){
+    if(p.socoForm.type==='face'||p.socoForm.type==='seat')for(const sheet of panels)settleNet(sheet);
+  }
+  function insetBoundary(indices,xy){
+    // At a coincident stencil and host edge the clipped mesh can return along the
+    // same stitch line. Preserve the triangles and every forward-running station.
+    // Remove only a reversal or coincident station within plotter precision.
+    const ring=indices.slice();
+    for(let j=0;j<ring.length&&ring.length>3;){
+      const a=xy[ring[(j+ring.length-1)%ring.length]],b=xy[ring[j]],c=xy[ring[(j+1)%ring.length]],
+        dx=b[0]-a[0],dy=b[1]-a[1],ex=c[0]-b[0],ey=c[1]-b[1],
+        ab=Math.hypot(dx,dy),bc=Math.hypot(ex,ey),backtracks=dx*ex+dy*ey<0;
+      if(Math.min(ab,bc)<.0025||backtracks&&Math.abs(dx*ey-dy*ex)<.003*Math.max(ab,bc)){
+        ring.splice(j,1);j=0;
+      }else j++;
+    }
+    return ring;
+  }
+  function formDisk(ctx,p,i){
+    const f=p.socoForm,outline=f.outline,n=outline.length,m=n/2,center=f.center,tag='K'+(i+1);
+    const depth=p.depth,head=ctx.model.parts[0],muzzlePart=ctx.model.parts[10];
+    function point(k,r,front){
+      const uv=mix(center,outline[k],r),[u,v]=uv;
+      if(f.type==='ear'){
+        const dx=u-center[0],dy=v-center[1],yaw=f.side*.30*dx-.04*dy,
+          crown=Math.sqrt(Math.max(0,1-r*r)),fold=.018*Math.exp(-Math.pow((r-.72)/.20,2));
+        const z=front?p.z+yaw+depth*(.34*crown)+fold*(1-Math.pow(r,9)):p.z+yaw-depth*.65*crown;
+        return pointMM(ctx,u,v,z);
+      }
+      let seat=faceDepth(head,u,v)-.0017;
+      if(f.type==='nose')seat+=muzzleHeight(muzzlePart,u,v)*.81;
+      const dome=Math.sqrt(Math.max(0,1-r*r));
+      const z=seat+(front?depth*.91*dome:-depth*.12*dome);
+      return pointMM(ctx,u,v,z);
+    }
+    const rs=[1,.982,.943,.884,.802,.700,.575,.429,.265,.105,0];
+    const first=radialPanel(p,p.panelNames[0],n,rs,0,n,(k,r)=>point(k,r,true),p.color,'front');
+    first.edges=[edge(tag+'-1',arc(first.border,0,m)),edge(tag+'-2',arc(first.border,m,m))];
+    if(f.type!=='ear'){
+      const back=radialPanel(p,p.panelNames[1],n,rs,0,n,(k,r)=>point(k,r,false),p.color,'back');
+      back.faces.forEach(q=>q.reverse());
+      back.edges=[edge(tag+'-1',arc(back.border,0,m)),edge(tag+'-2',arc(back.border,m,m))];
+      matchedDisks(first,[back],n);
+      return [first,back];
+    }
+    const parts=[first];
+    for(const k of [0,1]){
+      const q=radialPanel(p,p.panelNames[k+1],n,rs,k*m,m,(j,r)=>point(j,r,false),p.backColor,'back');
+      q.faces.forEach(f=>f.reverse());
+      q.edges=[edge(tag+'-'+(k+1),q.border),edge(tag+'-3',k?q.edgeA.concat(q.edgeB.slice(0,-1).reverse()):q.edgeB.concat(q.edgeA.slice(0,-1).reverse()))];
+      parts.push(q);
+    }
+    matchedDisks(first,parts.slice(1),n);return parts;
+  }
+  function muzzleHeight(part,u,v){
+    const f=part?.socoForm;if(!f?.outline)return 0;
+    const dx=u-f.center[0],dy=v-f.center[1],a=(Math.atan2(dy,dx)+Math.PI*2)%(Math.PI*2),n=f.outline.length,
+      index=a/(2*Math.PI)*n,k=Math.floor(index)%n,ray=mix(f.outline[k],f.outline[(k+1)%n],index%1),rr=Math.hypot(dx,dy)/Math.max(1e-5,Math.hypot(ray[0]-f.center[0],ray[1]-f.center[1]));
+    return part.depth*.91*Math.pow(Math.max(0,1-rr*rr),1.10);
+  }
+  function sittingPaw(ctx,p,i){
+    const f=p.socoForm,n=f.outline.length,half=n/2,tag='K'+(i+1),frontPhi=.93,rearPhi=2.40;
+    // A standing seam in the original runs diagonally across each stuffed toe. It narrows
+    // into a rear heel, placed inside the corresponding leg opening at the seat.
+    function point(k,phi){
+      const c=Math.cos(phi),r=Math.sin(phi),s=Math.max(0,-c),q=f.outline[k],a=2*Math.PI*k/n,
+        u=f.center[0]+(q[0]-f.center[0])*r+(f.ankle-f.center[0])*.76*s,
+        v=f.center[1]+(q[1]-f.center[1])*r-.043*s,
+        z=p.z+.130*c+f.side*.065*(u-f.center[0])-.06*(v-f.center[1]);
+      return pointMM(ctx,u,v,z);
+    }
+    const cap=(front)=>{
+      const stop=front?frontPhi:Math.PI-rearPhi,rs=range(10).map(j=>Math.cos(j*Math.PI/20)).concat(0);
+      const q=radialPanel(p,front?p.panelNames[0]:(p.panelNames[3]||'中央脚背插片'),n,rs,0,n,
+        (k,r)=>point(k,front?stop*r:Math.PI-stop*r),p.color,null);
+      if(!front){q.faces.forEach(t=>t.reverse());q.xy=q.xy.map(([x,y])=>[-x,y])}
+      q.edges=[edge(tag+(front?'-S1':'-V1'),arc(q.border,0,half)),edge(tag+(front?'-S2':'-V2'),arc(q.border,half,half))];
+      if(front)q.paddedSole=true;return q;
+    };
+    const sides=[0,1].map(h=>{
+      const xyz=[],xy=[],faces=[],N=12,cols=half+1,start=h*half,arcs=[0],picks=range(cols);
+      for(let k=1;k<cols;k++)arcs.push(arcs.at(-1)+dist3(point((start+k-1)%n,Math.PI/2),point((start+k)%n,Math.PI/2)));
+      for(const j of range(N+1))for(const k of picks){
+        const phi=frontPhi+(rearPhi-frontPhi)*j/N,pt=point((start+k)%n,phi);
+        xyz.push(pt);xy.push([arcs[k],(phi-frontPhi)*p.depth*ctx.H*.65]);
+        if(k&&j){const a=(j-1)*cols+k-1,b=a+1,c=a+cols,d=c+1;faces.push([a,b,c],[b,d,c])}
+      }
+      const top=picks,bot=picks.map(k=>k+N*cols),a=range(N+1).map(j=>j*cols),b=a.map(k=>k+cols-1);
+      return {name:p.name+' · '+p.panelNames[h+1],color:p.color,tex:null,xyz,xy,faces,rings:[top.concat(b.slice(1),bot.slice(0,-1).reverse(),a.slice(1,-1).reverse())],
+        edges:[edge(tag+'-S'+(h+1),top),edge(tag+'-V'+(h+1),bot),edge(tag+(h?'-H':'-T'),a),edge(tag+(h?'-T':'-H'),b)],nap:[xy[top[half/2]],xy[bot[half/2]]]};
+    });
+    const front=cap(true),back=cap(false);matchCuffs(front,sides,back);
+    return [front,...sides,back];
+  }
+  function formedPanels(ctx,p,i,makers){
+    const type=p.socoForm?.type;
+    if(type==='face')return formedHead(ctx,p,i,makers);
+    if(type==='seat')return curvedSeat(ctx,p,i,makers);
+    if(type==='arm')return settleGroup(curvedArm(ctx,p,i));
+    if(type==='foot')return settleGroup(sittingPaw(ctx,p,i));
+    if(['ear','muzzle','nose'].includes(type))return settleGroup(formDisk(ctx,p,i));
+    return null;
+  }
   function tankPanels(ctx,part,groupIndex){
     const {H,A,D}=ctx,[cx,top]=part.garmentOrigin,z=part.z*H;
     const half=[0,.09,.17,.24,.31,.37,.43,.50,.56,.62,.68,.73,.78,.83,.88,.92,.96,1],
@@ -1356,11 +1967,14 @@ globalThis.SocoPatterns = (() => {
     return [true,false].map(front=>{
       const xyz=[],xy=[],faces=[],sign=front?1:-1;
       for(const [j,t] of levels.entries())for(const [k,u] of across.entries()){
-        const side=Math.abs(u),neckline=lookup((front?neckFront:neckBack).concat(armhole),side);
-        const hem=.257-.025*side*side, width=.185+.067*Math.sin(t*Math.PI/2)+.008*Math.sin(Math.PI*t);
-        const x=(cx+u*width-.5)*A*H,y=(.5-top-neckline-(hem-neckline)*t)*H;
-        const boundary=lookup(bridge,side),fullness=1-(1-boundary)*Math.exp(-t/.078);
-        const belly=1-.17*Math.pow((t-.61)/.86,2),depth=(front?.149:.166)*Math.sqrt(Math.max(0,1-side*side))*fullness*belly;
+        const side=Math.abs(u),shape=(front&&part.garmentFit?neckFront.map(([u,v])=>[u,v>0?v*part.garmentFit.neckDrop:v]):front?neckFront:neckBack),
+          neckline=lookup(shape.concat(armhole),side);
+        const fit=part.garmentFit,hem=fit?fit.hem-fit.sideRise*Math.pow(side,1.72):.257-.025*side*side,
+          width=(fit?.topWidth||.185)+(fit?.flare||.067)*Math.sin(t*Math.PI/2)+.008*Math.sin(Math.PI*t);
+        const x=(cx+u*width-.5)*A*H,y=(.5-top-neckline-(hem-neckline)*t-(fit?.tilt||0)*u*(1-t*.48))*H;
+        const boundary=lookup(bridge,side),fullness=1-(1-boundary)*Math.exp(-t/(fit?.047:.078));
+        const belly=1-.17*Math.pow((t-.61)/.86,2),fold=fit&&front?.007*Math.sin(10*t+4*u)*Math.exp(-Math.pow((t-.84)/.16,2))*(1-u*u):0,
+          depth=((front?(fit?.belly||.149):.166)*Math.sqrt(Math.max(0,1-side*side))*fullness*belly)+fold;
         xyz.push([x,y,z+sign*H*D*depth]);xy.push([sign*x,y]);
         if(j&&k){
           const a=index(j-1,k-1),b=index(j,k-1),d=index(j-1,k),e=index(j,k);
@@ -1399,6 +2013,21 @@ globalThis.SocoPatterns = (() => {
       const pole=xyz.length;push(point(0,0,end));const last=rings.at(-1);
       for(const i of range(count))faces.push([last[i],last[(i+1)%count],pole]);
       if(!top)for(const f of faces)f.reverse();
+      if(part.discFit)for(const k of range(count)){
+        const center=xyz[pole];let prev=center,rad=0,area=0;
+        for(let j=rings.length-1;j>=0;j--){
+          const idx=rings[j][k],q=xyz[idx],dx=q[0]-center[0],dz=q[2]-center[2],next=Math.hypot(dx,dz);
+          area+=(rad+next)*.5*dist3(prev,q);const scale=Math.sqrt(2*area)/Math.max(.0001,next);
+          xy[idx]=[center[0]+dx*scale,(top?-1:1)*(center[2]+dz*scale)];prev=q;rad=next;
+        }
+        // Sew the cap to the short surrounding band at its actual rim circumference.
+        // The redistributed interior retains the crown's meridian without forcing the
+        // difference between cap area and gusset area into a wedge at either end.
+        const scale=rad/Math.max(.0001,Math.sqrt(2*area)),origin=xy[pole];
+        for(const band of rings){
+          const idx=band[k];xy[idx]=[origin[0]+(xy[idx][0]-origin[0])*scale,origin[1]+(xy[idx][1]-origin[1])*scale];
+        }
+      }
       const outline=rings[0],prefix=top?'-T':'-B';
       return {name:part.name+' · '+names[j],color:part.color,xyz,xy,faces,tex:null,rings:[top?outline:outline.slice().reverse()],
         edges:[edge(prefix+'R',outline.slice(0,half+1)),edge(prefix+'L',outline.slice(half).concat(outline[0]))],nap:[xy[0],xy[half]]};
@@ -1415,7 +2044,65 @@ globalThis.SocoPatterns = (() => {
       return {name:part.name+' · '+part.panelNames[left?1:2],color:part.color,xyz,xy,faces,tex:null,rings:[rim],
         edges:[edge('-T'+side,top),edge('-B'+side,bot),edge(left?'-J2':'-J1',a),edge(left?'-J1':'-J2',b)],nap:[xy[top[half/2]],xy[bot[half/2]]]};
     }
-    return [cap(false),side(true),side(false),cap(true)];
+    const bottom=cap(false),left=side(true),right=side(false),top=cap(true);
+    if(part.discFit){
+      top.intrinsicNet=bottom.intrinsicNet=true;
+      matchCuffs(top,[left,right],bottom);
+      return settleGroup([bottom,left,right,top]);
+    }
+    return [bottom,left,right,top];
+  }
+  function calibrate(parts,s,code,profile){
+    const h=parts[0],[fx,fy]=s.nose;
+    h.socoForm={type:'face'};h.rows=profile.head;h.headWidth=Math.max(...h.rows.map(r=>r[2]-r[1]));
+    h.depth=code==='02'?.440:.430;h.z=-.004;h.facial={eyes:s.eyes,nose:[fx,fy],turn:lookDirection[code]};
+    const neck=parts[1];neck.depth=.222;neck.z=-.012;neck.cheek[4]=.008;
+    const reframe=(p,outline)=>{
+      const xs=outline.map(q=>q[0]),ys=outline.map(q=>q[1]),top=Math.min(...ys),bottom=Math.max(...ys),
+        left=Math.min(...xs),right=Math.max(...xs),x=(left+right)/2;
+      p.rows=oval(x,(top+bottom)/2,(right-left)/2,(bottom-top)/2);
+    };
+    for(const k of [0,1]){
+      const p=parts[2+k],outline=profile.ears[k],center=avg(outline);
+      p.socoForm={type:'ear',outline,center,side:k?1:-1};p.z=-.047;p.depth=.163;p.shapePose={};reframe(p,outline);
+    }
+    for(const k of [0,1]){
+      const p=parts[6+k],ss=coords(armStations[code][k]);
+      if(code==='08')for(const [j,q] of ss.entries()){
+        const along=j/(ss.length-1),outer=Math.pow(1-along,.75);
+        q[0]+=(k?-.027:.014)*outer-(k?.002:0);q[3]*=1-.10*outer;
+        if(!k)q[1]+=.006*Math.sin(along*Math.PI*1.28);
+      }
+      if(code==='01')for(const [j,q] of ss.entries()){
+        const t=j/(ss.length-1);q[0]+=.010*t;q[1]+=(k?.012:.017)*t;
+      }
+      if(code==='02'&&!k)for(const [j,q] of ss.entries())q[0]+=.016*Math.sin(Math.PI*j/(ss.length-1));
+      p.socoForm={type:'arm',stations:ss};p.shapePose={};p.z=0;p.construction='four-gore-arm';
+      p.panelNames=['桡侧臂掌片','连续臂掌外片','尺侧臂掌片','臂掌内片'];
+      p.mount.at=[ss[1][0],ss[1][1],ss[1][2]];p.mount.width=.069;
+      const foot=parts[8+k],outline=profile.feet[k],center=avg(outline);
+      foot.socoForm={type:'foot',outline,center,ankle:s.feet[k][4],side:k?1:-1};
+      foot.z=.117;foot.depth=.250;foot.construction='seated-paw';foot.shapePose={};reframe(foot,outline);
+      foot.mount.at=[s.feet[k][4],center[1]-.036,.050];
+    }
+    for(const [j,prop] of [[10,'muzzle'],[11,'nose']]){
+      const p=parts[j],outline=profile[prop],center=avg(outline);
+      p.socoForm={type:prop,outline,center};p.depth=j===10?.037:.070;p.shapePose={};
+      reframe(p,outline);p.mount.at=[center[0],center[1]+.012,faceDepth(h,...center)];p.mount.width=j===10?.075:.060;
+    }
+    const shirt=parts[4];
+    shirt.garmentFit={hem:code==='02'?.274:.291,sideRise:code==='02'?.040:.054,topWidth:code==='08'?.178:.184,flare:.076,belly:.169,
+      neckDrop:code==='08'?.15:code==='02'?.83:.35,
+      tilt:code==='02'?-.031:code==='01'?-.007:code==='05'?-.003:-.005};
+    if(profile.stripe)shirt.inset.loop=profile.stripe;
+    const shorts=parts[5],[px,py,pr,pv]=s.pants;
+    shorts.socoForm={type:'seat',bounds:s.pants,feet:s.feet.map(foot=>foot.slice(0,2))};
+    shorts.panelNames=['左前裤片','右前裤片','右后臀片','左后臀片'];
+    shorts.z=-.033;shorts.rows=range(23).map(k=>{
+      const a=Math.PI*k/22,v=-Math.cos(a),w=k===0||k===22?0:pr*.965*Math.pow(Math.sin(a),.78);
+      return [py+pv*v,px-w,px+w];
+    });
+    if(code==='05')for(const p of parts.slice(12,16)){p.discFit=true;p.foodProfile[2]*=1.045;p.foodProfile[3]*=1.13}
   }
   function create(code,art={}){
     const s=looks[code];if(!s)throw Error('找不到该款 SOCO 坐姿设计。');
@@ -1501,9 +2188,10 @@ globalThis.SocoPatterns = (() => {
         parts.push(attach(p,'surface',[x,i===0?y-.014:y+.014,z],[1,0,0],.105,'按层次对齐上下盖中心记号，于相邻两层的接触面藏针固定。'));
       });
     }
-    const library=globalThis.SocoPatternMaterials||{};
+    const library=globalThis.SocoPatternMaterials||{},shape=art.profile||library.profiles?.[code];
+    if(shape)calibrate(parts,s,code,shape);
     const materials=art.materials||{pile:library.pile,fur:library.fur,maps:library.models?.[code]||{}};
-    return {id:'SOCO-'+code,label:'SOCO '+code+' · '+s.name,aspect:1,defaultHeight:254,parts,constructionRevision:2,geometryRevision:3,
+    return {id:'SOCO-'+code,label:'SOCO '+code+' · '+s.name,aspect:1,defaultHeight:254,parts,constructionRevision:2,geometryRevision:shape?4:3,
       marks:[['左眼',...s.eyes[0]],['右眼',...s.eyes[1]],['嘴型',...s.mouth]],images:{front:art.image},hashes:[art.hash],
       sourceName:'SOCO '+code+' · '+s.name,details:s.action+'耳面与灰色后脑分开裁，面部先绣后合。',provenance:'基于单张坐姿效果图，侧深和背部曲面为估算，填充量需实物试缝标定。',
       socoMaterials:materials};
@@ -1517,14 +2205,14 @@ globalThis.SocoPatterns = (() => {
     if(!/^SOCO-(01|02|05|08)$/.test(job.model.id))return null;
     const data=job.model.socoMaterials||{},slot=piece.group+'/'+(piece.surfaceLayer?'inset':piece.tex||'plain'),
       map=data.maps?.[piece.group+'/panel/'+piece.name]||data.maps?.[slot],part=job.model.parts[piece.group];
-    if(job.model.geometryRevision===3&&map?.panel===piece.name&&part?.construction===map.construction&&embedded(map.uri))
+    if([3,4].includes(job.model.geometryRevision)&&map?.panel===piece.name&&part?.construction===map.construction&&embedded(map.uri))
       return {key:job.model.id+'/panel/'+piece.group+'/'+piece.name,uri:map.uri,name:piece.name,color:'#ffffff',repeat:false,uv:chartUV(piece.xy)};
     const earFace=(piece.group===2||piece.group===3)&&piece.tex==='front',cloth=earFace?data.fur:data.pile;
     const useCloth=cloth&&embedded(cloth.uri)&&Number.isFinite(cloth.periodMm)&&cloth.periodMm>=4&&cloth.periodMm<=80;
     return {key:job.model.id+(earFace?'/fur':'/pile'),uri:useCloth?cloth.uri:null,name:piece.material||'短毛绒',
       color:piece.color,repeat:!!useCloth,uv:useCloth?piece.xy.map(([u,v])=>[u/cloth.periodMm,-v/cloth.periodMm]):chartUV(piece.xy)};
   }
-  return {create,resolve,tankPanels,foodPanels};
+  return {create,resolve,tankPanels,foodPanels,formedPanels,finishNets,insetBoundary};
 })();
 
 ;
@@ -1544,7 +2232,8 @@ globalThis.PanelMaterials = (() => {
       const surface=globalThis.SocoPatterns?.resolve(job,piece);
       if(surface)return surface;
     }
-    const data=globalThis.PanelMaterialAssets;
+    const data=[globalThis.PanelMaterialAssets,globalThis.PanelMaterialArchive]
+      .find(d=>d?.geometryRevisions?.[job.model.id]===job.model.geometryRevision);
     if(!data||data.version!==1||job.model.constructionRevision!==2||!data.models[job.model.id]
       ||job.model.geometryRevision!==data.geometryRevisions[job.model.id])return null;
     const group=job.model.parts[piece.group];
@@ -1558,52 +2247,241 @@ globalThis.PanelMaterials = (() => {
     return {key:'short-pile',uri:cloth.uri,color:piece.color,name:piece.material||'短毛绒',repeat:true,
       uv:piece.xy.map(([x,y])=>[x/cloth.periodMm,-y/cloth.periodMm])};
   }
-  return {resolve};
+  function surface(job,piece) {
+    const fitted=resolve(job,piece);
+    if (fitted) return fitted;
+    if (piece.cloth && piece.clothUV) return {key:'legacy-pile',uri:PatternFiles.clothMap(),
+      name:piece.material||'短毛绒',repeat:true,color:piece.color,uv:piece.clothUV};
+    const uri=job.model.textures?.[piece.tex]||job.model.images?.[piece.tex];
+    if (!uri) return {color:piece.color,name:piece.name};
+    return {key:'legacy-'+piece.tex,uri,name:piece.tex,repeat:false,color:'#ffffff',
+      uv:piece.xyz.map(([x,y])=>[.5+(piece.tex==='back'?-x:x)/(job.unit*job.model.aspect),.5-y/job.unit])};
+  }
+  function fabric(job,piece) {
+    const swatches=globalThis.PatternFabricAssets;
+    if (!swatches) return null;
+    const yarn=piece.material||'';
+    const socoEar=/^SOCO-/.test(job.model.id)&&[2,3].includes(piece.group);
+    const isLong=socoEar?piece.tex==='front':/长绒|长毛|羊羔绒/.test(yarn);
+    const pile=isLong?swatches.fur:swatches.pile;
+    return {key:isLong?'long-pile-normal':'short-pile-normal',uri:pile.uri,periodMm:pile.periodMm,repeat:true,
+      longPile:isLong,strength:isLong?.44:.53,roughness:isLong?.98:.94,sheen:isLong?[.30,.25,.20]:[.11,.105,.095],
+      sheenRoughness:isLong?.83:.9};
+  }
+  return {resolve,surface,fabric};
 })();
 
 ;
-// A sewn panel has a printed outer surface, a fabric backing, and a cut edge.
-// xyz is the outer/net surface in millimetres. The manufacturing pattern is untouched.
+// Neighbouring cut panels keep separate UV charts but share the sewn surface's tangents.
 globalThis.PatternShell = (() => {
-  function indexed(positions, indices) {
+  const jobs = new WeakMap();
+  const vector = p => new THREE.Vector3().fromArray(p);
+  const weldKey = p => p.map(x => Math.round(x * 100000)).join('/');
+
+  function prepare(job) {
+    if (jobs.has(job)) return jobs.get(job);
+    const records = new Map(), pools = new Map(), envelope = new THREE.Box3();
+    const layers = new Set(job.pieces.filter(p => p.surfaceLayer).map(p => p.group));
+    const totalFaces = job.pieces.reduce((n, p) => n + p.faces.length, 0);
+    // Imported projects may already contain dense surfaces.
+    const levels = totalFaces > 85000 ? 0 : totalFaces > 40000 ? 1 : 2;
+    for (const piece of job.pieces) {
+      const poolId = piece.surfaceLayer ? piece.id : piece.group;
+      if (!pools.has(poolId)) pools.set(poolId, new Map());
+      const pool = pools.get(poolId);
+      const points = piece.xyz.map(vector);
+      for(const point of points)envelope.expandByPoint(point);
+      const normals = piece.xyz.map(p => {
+        const key = weldKey(p);
+        if (!pool.has(key)) pool.set(key, new THREE.Vector3());
+        return pool.get(key);
+      });
+      const center = vector(job.groups[piece.group].center);
+      const ab = new THREE.Vector3(), ac = new THREE.Vector3(), bc = new THREE.Vector3();
+      const faceNormal = new THREE.Vector3(), fromCenter = new THREE.Vector3();
+      let flux = 0;
+      for (const [a, b, c] of piece.faces) {
+        ab.subVectors(points[b], points[a]); ac.subVectors(points[c], points[a]);
+        faceNormal.crossVectors(ab, ac);
+        flux += piece.surfaceLayer ? faceNormal.z : faceNormal.dot(fromCenter.subVectors(points[a], center));
+      }
+      const faces = flux < -1e-5 ? piece.faces.map(([a,b,c]) => [a,c,b]) : piece.faces;
+      for (const [a, b, c] of faces) {
+        ab.subVectors(points[b], points[a]); ac.subVectors(points[c], points[a]); bc.subVectors(points[c], points[b]);
+        faceNormal.crossVectors(ab, ac);
+        const twiceArea = faceNormal.length();
+        if (twiceArea < 1e-10) continue;
+        faceNormal.multiplyScalar(1 / twiceArea);
+        const angleA = Math.atan2(twiceArea, ab.dot(ac)), angleB = Math.atan2(twiceArea, -ab.dot(bc));
+        normals[a].addScaledVector(faceNormal, angleA);
+        normals[b].addScaledVector(faceNormal, angleB);
+        normals[c].addScaledVector(faceNormal, Math.PI - angleA - angleB);
+      }
+      // A stencilled applique is clipped against its host triangles. Keep that contact
+      // surface exact on both layers, including after changing the allowance or depth.
+      records.set(piece, {points, faces, normals, levels, envelope, curved: !layers.has(piece.group)});
+    }
+    for (const pool of pools.values()) for (const n of pool.values()) n.normalize();
+    jobs.set(job, records);
+    return records;
+  }
+
+  function refine(record, uv, weaveUV, height) {
+    const points = record.points.slice(), normals = record.normals.slice();
+    let faces = record.faces;
+    const maxEdge = height * .018, maxShift = height * .004;
+    for (let pass = 0; pass < record.levels; pass++) {
+      const cache = new Map(), next = [];
+      const stride = points.length;
+      function midpoint(i, j) {
+        const key = Math.min(i,j) * stride + Math.max(i,j);
+        if (cache.has(key)) return cache.get(key);
+        const a = points[i], b = points[j], length = a.distanceTo(b);
+        if (length <= maxEdge) {cache.set(key,-1); return -1;}
+        const n = normals[i], m = normals[j], p = a.clone().lerp(b,.5);
+        if (record.curved && n.dot(m) > -.5) {
+          // Cubic Hermite edge, tangent to both endpoint normals. All original
+          // sewing landmarks stay fixed and both sides of a sewn edge agree.
+          const d = b.clone().sub(a);
+          const offset = m.clone().multiplyScalar(d.dot(m)).addScaledVector(n,-d.dot(n)).multiplyScalar(.125);
+          p.add(offset.clampLength(0,Math.min(maxShift,length*.12)));
+          // The sewn design defines the crown and floor datums. At those two
+          // extrema interpolation must not extend the specified body height.
+          p.y=THREE.MathUtils.clamp(p.y,record.envelope.min.y,record.envelope.max.y);
+        }
+        const k = points.push(p) - 1;
+        normals.push(n.clone().add(m).normalize());
+        for (const chart of [uv,weaveUV]) if (chart) chart.push([(chart[i][0]+chart[j][0])*.5,(chart[i][1]+chart[j][1])*.5]);
+        cache.set(key,k);
+        return k;
+      }
+      for (const [a,b,c] of faces) {
+        const x=midpoint(a,b), y=midpoint(b,c), z=midpoint(c,a);
+        if (x>=0 && y>=0 && z>=0) {next.push([a,x,z],[x,b,y],[z,y,c],[x,y,z]); continue;}
+        if (x<0 && y<0 && z<0) {next.push([a,b,c]); continue;}
+        // Rotate to make the first edge the unique split (or unique unsplit).
+        let i,j,k,u,v,w;
+        if ((x>=0)===(y>=0)) [i,j,k,u,v,w]=[c,a,b,z,x,y];
+        else if ((x>=0)===(z>=0)) [i,j,k,u,v,w]=[b,c,a,y,z,x];
+        else [i,j,k,u,v,w]=[a,b,c,x,y,z];
+        if (u>=0) next.push([i,u,k],[u,j,k]);
+        else {
+          next.push([v,k,w]);
+          if (points[i].distanceToSquared(points[v]) < points[j].distanceToSquared(points[w])) next.push([i,j,v],[i,v,w]);
+          else next.push([i,j,w],[j,v,w]);
+        }
+      }
+      if (next.length === faces.length) break;
+      faces = next;
+    }
+    return {points,normals,faces};
+  }
+
+  function indexed(positions, faces, normals) {
     const g = new THREE.BufferGeometry();
     g.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));
-    g.setIndex(indices); g.computeVertexNormals(); g.computeBoundingBox();
+    g.setIndex(faces);
+    if (normals) g.setAttribute('normal',new THREE.Float32BufferAttribute(normals,3));
+    else g.computeVertexNormals();
+    g.computeBoundingBox();
     return g;
   }
-  function geometry(piece, group, heightMm) {
-    const xyz=piece.xyz, src=xyz.flat(), faces=piece.faces;
-    const direction=new THREE.Vector3(...piece.center).sub(new THREE.Vector3(...group.center));
-    const sum=new THREE.Vector3(), a=new THREE.Vector3(), b=new THREE.Vector3(), c=new THREE.Vector3();
-    for (const [i,j,k] of faces) {
-      a.fromArray(xyz[i]); b.fromArray(xyz[j]).sub(a); c.fromArray(xyz[k]).sub(a);
-      sum.add(b.cross(c));
+
+  function groom(outer, piece, scale) {
+    // Tapered, three-sided fibre tufts follow the ear nap. Their roots are
+    // barycentric points on this very panel, so turning or separating it retains the groom.
+    const position=outer.getAttribute('position'),normal=outer.getAttribute('normal');
+    const chart=outer.getAttribute('uv'),ids=outer.index.array;
+    const verts=[],norms=[],uv=[],triangles=[];
+    const center=outer.boundingBox.getCenter(new THREE.Vector3());
+    const a=new THREE.Vector3(),b=a.clone(),c=a.clone(),e1=a.clone(),e2=a.clone();
+    const root=a.clone(),n=a.clone(),tmp=a.clone(),nap=a.clone(),across=a.clone(),p=a.clone();
+    let seed=Array.from(piece.id).reduce((s,c)=>Math.imul(s,33)+c.charCodeAt(0),231);
+    const random=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;};
+    // A calibrated distribution per area gives the same coat at every viewing distance.
+    let carry=random();
+    const density=.70/(scale*scale);
+    for(let f=0;f<ids.length;f+=3){
+      const i=ids[f],j=ids[f+1],k=ids[f+2];
+      a.fromBufferAttribute(position,i);b.fromBufferAttribute(position,j);c.fromBufferAttribute(position,k);
+      carry+=tmp.crossVectors(e1.subVectors(b,a),e2.subVectors(c,a)).length()*.5*density;
+      const count=Math.floor(carry);carry-=count;
+      for(let h=0;h<count;h++){
+        const r=Math.sqrt(random()),s=random(),v=r*(1-s),w=r*s,u=1-r;
+        root.copy(a).multiplyScalar(u).addScaledVector(b,v).addScaledVector(c,w);
+        n.fromBufferAttribute(normal,i).multiplyScalar(u);
+        n.addScaledVector(tmp.fromBufferAttribute(normal,j),v).addScaledVector(tmp.fromBufferAttribute(normal,k),w).normalize();
+        const wave=Math.sin((root.y+root.x*.45)/(scale*4.8));
+        nap.set((root.x-center.x)/(scale*14)+.26*wave+(random()-.5)*.36,
+                -.80+(root.y-center.y)/(scale*29),-.18);
+        nap.addScaledVector(n,-nap.dot(n)).normalize();
+        if(nap.lengthSq()<.5)continue;
+        across.crossVectors(n,nap).normalize();
+        const len=scale*(1.15+1.85*random()),width=scale*(.065+.16*random());
+        const index=verts.length/3;
+        const texU=chart.getX(i)*u+chart.getX(j)*v+chart.getX(k)*w;
+        const texV=chart.getY(i)*u+chart.getY(j)*v+chart.getY(k)*w;
+        for(const [trans,lift] of [[-width,-.035],[width,-.035],[0,width*.75]]){
+          p.copy(root).addScaledVector(across,trans).addScaledVector(n,lift);
+          verts.push(p.x,p.y,p.z);norms.push(n.x,n.y,n.z);uv.push(texU,texV);
+        }
+        p.copy(root).addScaledVector(nap,len).addScaledVector(n,len*(.25+.35*random())).addScaledVector(across,len*(.12*wave+.14*(random()-.5)));
+        verts.push(p.x,p.y,p.z);norms.push(n.x,n.y,n.z);uv.push(texU,texV);
+        triangles.push(index,index+1,index+3,index+1,index+2,index+3,index+2,index,index+3);
+      }
     }
-    const reverse=sum.dot(direction)<-1e-5 && sum.lengthSq()>1e-7;
-    const indices=faces.flatMap(([i,j,k])=>reverse?[i,k,j]:[i,j,k]);
-    const outer=indexed(src,indices), outside=outer.attributes.normal;
-    const depth=Math.min(.85, Math.max(.22,heightMm*.0025));
-    const under=[];
-    for(let i=0;i<xyz.length;i++){
-      const n=a.fromBufferAttribute(outside,i);
-      under.push(xyz[i][0]-depth*n.x,xyz[i][1]-depth*n.y,xyz[i][2]-depth*n.z);
+    if(!triangles.length)return null;
+    const geometry=indexed(verts,triangles,norms);
+    geometry.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));
+    return geometry;
+  }
+
+  function geometry(job, piece, surface, fabric) {
+    let record=prepare(job).get(piece);
+    let uv=surface.uv?.slice(), weaveUV=fabric ? piece.xy.map(([x,y])=>[x/fabric.periodMm,-y/fabric.periodMm]) : null;
+    const active=new Set(record.faces.flat());
+    if(active.size<record.points.length){
+      // Cutting armholes or clipping an applique can leave unused stencil vertices.
+      const ids=Array.from(active),map=new Map(ids.map((i,k)=>[i,k]));
+      record={...record,points:ids.map(i=>record.points[i]),normals:ids.map(i=>record.normals[i]),
+        faces:record.faces.map(f=>f.map(i=>map.get(i)))};
+      if(uv)uv=ids.map(i=>uv[i]);
+      if(weaveUV)weaveUV=ids.map(i=>weaveUV[i]);
     }
-    const inside=indexed(under,Array.from({length:indices.length},(_,i)=>indices[i%3===0?i:i%3===1?i+1:i-1]));
-    const innerNormals=inside.attributes.normal;
-    for(let i=0;i<xyz.length;i++)innerNormals.setXYZ(i,-outside.getX(i),-outside.getY(i),-outside.getZ(i));
-    const boundaries=new Map();
-    for(let i=0;i<indices.length;i+=3)for(let q=0;q<3;q++){
-      const j=indices[i+q],k=indices[i+(q+1)%3],key=j<k?j+'-'+k:k+'-'+j;
-      if(boundaries.has(key))boundaries.delete(key);else boundaries.set(key,[j,k]);
+    const {points,normals,faces}=refine(record,uv,weaveUV,job.params.height);
+    const vertices=points.flatMap(p=>p.toArray()), shading=normals.flatMap(n=>n.toArray());
+    const indices=faces.flat(), outer=indexed(vertices,indices,shading);
+    if (uv) outer.setAttribute('uv',new THREE.Float32BufferAttribute(uv.flat(),2));
+    if (weaveUV) {
+      const pileChart=new THREE.Float32BufferAttribute(weaveUV.flat(),2);
+      const artChart=outer.getAttribute('uv');
+      outer.setAttribute('uv1',pileChart);
+      outer.setAttribute('uv',pileChart);
+      outer.computeTangents();
+      outer.setAttribute('uv',artChart||pileChart);
     }
-    const edgePositions=[], edgeIndices=[];
+    const depth=Math.min(.85,Math.max(.22,job.params.height*.0025));
+    const under=vertices.map((v,i)=>v-depth*shading[i]);
+    const inside=indexed(under,faces.flatMap(([i,j,k])=>[i,k,j]),shading.map(v=>-v));
+    const boundaries=new Map(), stride=points.length;
+    for(const [i,j,k] of faces) for(const [a,b] of [[i,j],[j,k],[k,i]]) {
+      const key=Math.min(a,b)*stride+Math.max(a,b);
+      if(boundaries.has(key))boundaries.delete(key);else boundaries.set(key,[a,b]);
+    }
+    const edgePositions=[],edgeIndices=[];
     for(const [i,j] of boundaries.values()){
       const k=edgePositions.length/3;
-      edgePositions.push(...xyz[i],...under.slice(i*3,i*3+3),...under.slice(j*3,j*3+3),...xyz[j]);
+      edgePositions.push(...points[i].toArray(),...under.slice(i*3,i*3+3),...under.slice(j*3,j*3+3),...points[j].toArray());
       edgeIndices.push(k,k+1,k+2,k,k+2,k+3);
     }
-    return {outer, inside, rim:indexed(edgePositions,edgeIndices)};
+    const result={outer,inside,rim:indexed(edgePositions,edgeIndices)};
+    if(fabric?.longPile){
+      const coat=groom(outer,piece,job.params.height/254);
+      if(coat)result.pile=coat;
+    }
+    return result;
   }
+
   return {geometry};
 })();
 
@@ -1643,18 +2521,16 @@ globalThis.PatternFiles = (() => {
       return doc.bufferViews.push(v)-1;
     };
     const acc=(array,type,ct,target,range=false)=>{
-      const size={VEC3:3,VEC2:2,SCALAR:1}[type], desc={bufferView:view(array,target),componentType:ct,type,count:array.length/size};
+      const size={VEC4:4,VEC3:3,VEC2:2,SCALAR:1}[type], desc={bufferView:view(array,target),componentType:ct,type,count:array.length/size};
       if(range){desc.min=Array(size).fill(Infinity);desc.max=Array(size).fill(-Infinity);
         array.forEach((v,i)=>{let k=i%size;desc.min[k]=Math.min(desc.min[k],v);desc.max[k]=Math.max(desc.max[k],v)})}
       return doc.accessors.push(desc)-1;
     };
     const textures=new Map(),mats=new Map();
-    function legacySurface(p){
-      if(p.cloth)return {key:'legacy-pile',uri:clothMap(),name:'短毛绒',repeat:true,color:p.color,uv:p.clothUV};
-      const uri=job.model.textures?.[p.tex]||job.model.images?.[p.tex];
-      if(!uri)return {color:p.color,name:p.name};
-      return {key:'legacy-'+p.tex,uri,name:p.tex,repeat:false,color:'#ffffff',
-        uv:p.xyz.map(([x,y])=>[.5+(p.tex==='back'?-x:x)/(job.unit*job.model.aspect),.5-y/job.unit])};
+    function extension(name, required=false) {
+      doc.extensionsUsed??=[];
+      if(!doc.extensionsUsed.includes(name))doc.extensionsUsed.push(name);
+      if(required){doc.extensionsRequired??=[];if(!doc.extensionsRequired.includes(name))doc.extensionsRequired.push(name);}
     }
     function texture(surface){
       if(!surface.uri)return undefined;
@@ -1665,37 +2541,46 @@ globalThis.PatternFiles = (() => {
       const image=doc.images.push({name:surface.key,bufferView:view(bytes),mimeType})-1;
       const entry={sampler:surface.repeat?1:0};
       if(mimeType==='image/webp'){
-        doc.extensionsUsed=['EXT_texture_webp'];doc.extensionsRequired=['EXT_texture_webp'];
+        extension('EXT_texture_webp',true);
         entry.extensions={EXT_texture_webp:{source:image}};
       }else entry.source=image;
       const id=doc.textures.push(entry)-1;textures.set(surface.key,id);return id;
     }
-    function material(surface,side){
+    function material(surface,side,fabric){
       const tex=texture(surface),col=new THREE.Color(surface.color);
-      const key=side+'|'+col.getHexString()+'|'+(tex??'');
+      const key=side+'|'+col.getHexString()+'|'+(tex??'')+'|'+(fabric?.key||'');
       if(mats.has(key))return mats.get(key);
-      const prop={baseColorFactor:[...col.toArray().map(v=>Number(v.toFixed(8))),1],metallicFactor:0,roughnessFactor:side==='outer'?.93:1};
+      const prop={baseColorFactor:[...col.toArray().map(v=>Number(v.toFixed(8))),1],metallicFactor:0,roughnessFactor:fabric?.roughness??1};
       if(tex!=null)prop.baseColorTexture={index:tex};
-      const id=doc.materials.push({name:surface.name,doubleSided:false,pbrMetallicRoughness:prop})-1;
+      const record={name:surface.name,doubleSided:false,pbrMetallicRoughness:prop};
+      if(fabric) {
+        extension('KHR_materials_sheen');
+        if(side==='outer')record.normalTexture={index:texture(fabric),texCoord:1,scale:fabric.strength};
+        record.extensions={KHR_materials_sheen:{sheenColorFactor:fabric.sheen,sheenRoughnessFactor:fabric.sheenRoughness}};
+      }
+      const id=doc.materials.push(record)-1;
       mats.set(key,id);return id;
     }
-    function primitive(geometry,surface,side){
+    function primitive(geometry,surface,side,fabric){
       const pos=Float32Array.from(geometry.getAttribute('position').array,v=>v*.001);
       const norm=geometry.getAttribute('normal').array;
       const attrs={POSITION:acc(pos,'VEC3',5126,34962,true),NORMAL:acc(norm,'VEC3',5126,34962)};
-      if(surface.uv)attrs.TEXCOORD_0=acc(new Float32Array(surface.uv.flat()),'VEC2',5126,34962);
+      for(const [name,semantic,type] of [['uv','TEXCOORD_0','VEC2'],['uv1','TEXCOORD_1','VEC2'],['tangent','TANGENT','VEC4']]){
+        const chart=geometry.getAttribute(name);if(chart)attrs[semantic]=acc(chart.array,type,5126,34962);
+      }
       const index=geometry.getIndex().array,componentType=index.BYTES_PER_ELEMENT===2?5123:5125;
-      return {attributes:attrs,indices:acc(index,'SCALAR',componentType,34963),material:material(surface,side),extras:{surface:side}};
+      return {attributes:attrs,indices:acc(index,'SCALAR',componentType,34963),material:material(surface,side,fabric),extras:{surface:side}};
     }
     job.groups.forEach((g,i)=>{doc.scenes[0].nodes.push(i);doc.nodes.push({name:g.name,children:[]})});
     for(const p of job.pieces){
-      const shell=PatternShell.geometry(p,job.groups[p.group],job.params.height);
-      const surface=globalThis.PanelMaterials?.resolve(job,p)||legacySurface(p);
-      const primitives=[primitive(shell.outer,surface,'outer')];
+      const surface=PanelMaterials.surface(job,p),fabric=PanelMaterials.fabric(job,p);
+      const shell=PatternShell.geometry(job,p,surface,fabric);
+      const primitives=[primitive(shell.outer,surface,'outer',fabric)];
       for(const side of ['inside','rim']){
         const edge=side==='rim',color=new THREE.Color(p.color).lerp(new THREE.Color(edge?0xc5b9a0:0xc8bfae),edge?.26:.49);
         if(shell[side].getIndex().count)primitives.push(primitive(shell[side],{name:edge?'裁切边':'底布',color},side));
       }
+      if(shell.pile)primitives.push(primitive(shell.pile,surface,'pile',fabric));
       const mesh=doc.meshes.push({name:p.id+' '+p.name,primitives})-1;
       doc.nodes[p.group].children.push(doc.nodes.push({name:p.id+' '+p.name,mesh,extras:{piece:p.id,material:p.material,
         sewing2d_mm:p.lines.map(r=>r.map(pt=>pt.map(f3))),cut2d_mm:p.cut,seam_ids:p.edges.map(e=>e.id),surfaceLayer:p.surfaceLayer?'overlay-applique':undefined,
@@ -1948,7 +2833,7 @@ globalThis.KnownPlushDesigns=(()=>{
       return {model:PatternImport.validateModel(made),params:{height:254,sa:6,depth:1},matched:true};
     }
     try{
-      const response=await fetch('../soco/patterns/soco-'+id+'.plush.json');
+      const response=await fetch(globalThis.SocoPatternUrls?.[id]||'../soco/patterns/soco-'+id+'.plush.json');
       if(!response.ok)return null;
       const data=await response.json();
       if(data.model?.id!=='SOCO-'+id)return null;
@@ -2185,7 +3070,7 @@ globalThis.PatternExplodedLayout=(()=>{
   }
   function prepare(job,meshes){
     const H=job.params.height, groups=job.groups.map(()=>new THREE.Box3());
-    for(const m of meshes)groups[m.userData.piece.group].union(m.geometry.boundingBox);
+    for(const m of meshes)groups[m.userData.piece.group].union(m.userData.bounds);
     const mid=center(groups.reduce((all,b)=>all.union(b),new THREE.Box3()));
     const centers=groups.map(center), shifts=groups.map(()=>null), resolving=new Set();
     function groupShift(i){
@@ -2204,7 +3089,7 @@ globalThis.PatternExplodedLayout=(()=>{
     const whole=groups.map((b,i)=>record(b,groupShift(i)));
     separate(whole,H*.035);
     const local=meshes.map(m=>{
-      const p=m.userData.piece, g=p.group, box=m.geometry.boundingBox;
+      const p=m.userData.piece, g=p.group, box=m.userData.bounds;
       const radial=center(box).sub(centers[g]);
       const normal=vector(), normals=m.geometry.attributes.normal;
       for(let i=0;i<normals.count;i++){normal.x+=normals.getX(i);normal.y+=normals.getY(i);normal.z+=normals.getZ(i)}
@@ -2215,7 +3100,7 @@ globalThis.PatternExplodedLayout=(()=>{
       return record(box,axis.multiplyScalar(groups.length===1||job.groups[g].indices.length>1?diameter*.50:0));
     });
     for(let g=0;g<groups.length;g++)separate(local.filter((v,i)=>meshes[i].userData.piece.group===g),H*.022);
-    const open=meshes.map((m,i)=>record(m.geometry.boundingBox,local[i].offset.clone().add(whole[m.userData.piece.group].offset)));
+    const open=meshes.map((m,i)=>record(m.userData.bounds,local[i].offset.clone().add(whole[m.userData.piece.group].offset)));
     separate(open,H*.027);
     return meshes.map((m,i)=>{
       const group=whole[m.userData.piece.group].offset.clone();
@@ -2237,15 +3122,18 @@ globalThis.PatternViewer=class {
     this.host=host;this.onPick=onPick;this.zoom=1;this.yaw=.47;this.pitch=.15;this.view='orbit';
     this.showPaths=true;this.nodes=[];this.textures=[];this.lines=[];
     this.scene=new THREE.Scene();this.content=new THREE.Group();this.scene.add(this.content);
-    this.perspective=new THREE.PerspectiveCamera(33,1,.1,6000);
+    this.perspective=new THREE.PerspectiveCamera(24,1,.1,6000);
     this.ortho=new THREE.OrthographicCamera(-1,1,1,-1,.1,6000);this.camera=this.perspective;
-    this.scene.add(new THREE.HemisphereLight(0xfffcf3,0xbbc6bc,1.42));
-    this.key=new THREE.DirectionalLight(0xfff4e3,1.72);this.key.castShadow=true;
+    this.scene.add(new THREE.HemisphereLight(0xfffcf8,0xe4ddd1,2.10));
+    const fill=new THREE.DirectionalLight(0xf0f5ff,.74);fill.position.set(1.5,.7,2.8);this.scene.add(fill);
+    this.key=new THREE.DirectionalLight(0xfff5e9,1.18);this.key.castShadow=true;
     this.key.shadow.mapSize.set(1024,1024);this.key.shadow.bias=-.00015;this.key.shadow.normalBias=.12;
     this.scene.add(this.key,this.key.target);
-    const rim=new THREE.DirectionalLight(0xd6e6ff,.66);rim.position.set(2,2,-3);this.scene.add(rim);
+    const rim=new THREE.DirectionalLight(0xfff6ea,.62);rim.position.set(2,2,-3);this.scene.add(rim);
     this.floor=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.ShadowMaterial({opacity:.105,depthWrite:false}));
     this.floor.rotation.x=-Math.PI/2;this.floor.receiveShadow=true;this.scene.add(this.floor);
+    this.contact=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial({transparent:true,depthWrite:false,toneMapped:false}));
+    this.contact.rotation.x=-Math.PI/2;this.scene.add(this.contact);
     this.grid=new THREE.GridHelper(1,24,0x85978e,0xb6c2b8);
     this.grid.material.transparent=true;this.grid.material.opacity=.16;this.grid.material.depthWrite=false;this.scene.add(this.grid);
     this.traces=new THREE.LineSegments(new THREE.BufferGeometry(),new THREE.LineDashedMaterial({color:0x7e877b,transparent:true,opacity:.7,depthWrite:false}));
@@ -2287,7 +3175,8 @@ globalThis.PatternViewer=class {
   syncView(){const input=document.getElementById('cameraView');if(input)input.value=this.view;this.onView?.(this.view)}
   setView(key){
     const heroYaw=({ZIPP:-.39,BOLT:-.39,LUNA:.26,MOKI:-.31})[this.job?.model.id]??.29;
-    const angles={orbit:[heroYaw,.15],front:[0,0],right:[-Math.PI/2,0],back:[Math.PI,0],left:[Math.PI/2,0]};
+    const seated=/^SOCO-/.test(this.job?.model.id||'');
+    const angles={orbit:seated?[.075,.045]:[heroYaw,.095],front:[0,0],right:[-Math.PI/2,0],back:[Math.PI,0],left:[Math.PI/2,0]};
     this.view=Object.hasOwn(angles,key)?key:'orbit';[this.yaw,this.pitch]=angles[this.view];this.zoom=1;
     this.syncView();this.draw();
   }
@@ -2298,27 +3187,34 @@ globalThis.PatternViewer=class {
     this.textures.forEach(t=>t.dispose());this.labels.replaceChildren(this.leaders);
     this.nodes=[];this.lines=[];this.textures=[];this.selected=null;this.peel=false;this.isolate=false;
     this.focusGroups=null;this.exploding=false;this.spread=0;
-    const maps=new Map(),load=(key,uri,repeat=false)=>{
+    const maps=new Map(),load=(surface,detail=false)=>{
+      const {key,uri,repeat}=surface;
       if(!uri)return null;
       if(!maps.has(key)){
         const t=new THREE.TextureLoader().load(uri,()=>this.draw());
-        t.colorSpace=THREE.SRGBColorSpace;if(repeat)t.wrapS=t.wrapT=THREE.RepeatWrapping;
-        t.anisotropy=Math.min(4,this.renderer.capabilities.getMaxAnisotropy());maps.set(key,t);this.textures.push(t);
+        t.flipY=false;t.channel=detail?1:0;t.colorSpace=detail?THREE.NoColorSpace:THREE.SRGBColorSpace;
+        if(repeat)t.wrapS=t.wrapT=THREE.RepeatWrapping;
+        t.anisotropy=Math.min(8,this.renderer.capabilities.getMaxAnisotropy());maps.set(key,t);this.textures.push(t);
       }
       return maps.get(key);
     };
     for(const p of job.pieces){
-      const group=job.groups[p.group], shell=PatternShell.geometry(p,group,this.H);
-      const swatch=globalThis.PanelMaterials?.resolve(job,p);
-      const uv=swatch?swatch.uv.flatMap(([u,v])=>[u,1-v]):p.cloth&&p.clothUV?p.clothUV.flat():
-        p.xyz.flatMap(([x,y])=>[p.tex==='back'?.5-x/(job.unit*job.model.aspect):.5+x/(job.unit*job.model.aspect),.5+y/job.unit]);
-      shell.outer.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));
-      const map=swatch?load(swatch.key,swatch.uri,swatch.repeat):p.cloth?load('cloth',PatternFiles.clothMap(),true):
-        load(p.tex,job.model.textures?.[p.tex]||job.model.images?.[p.tex]);
-      const base=swatch?.color||(map&&!p.cloth?'#ffffff':p.color);
-      const mesh=new THREE.Mesh(shell.outer,new THREE.MeshStandardMaterial({color:base,map,roughness:.93,metalness:0,side:THREE.FrontSide}));
+      const surface=PanelMaterials.surface(job,p),fabric=PanelMaterials.fabric(job,p);
+      const shell=PatternShell.geometry(job,p,surface,fabric),map=load(surface),base=surface.color;
+      const material=new THREE.MeshPhysicalMaterial({color:base,map,roughness:fabric?.roughness??1,metalness:0});
+      if(fabric){
+        material.normalMap=load(fabric,true);material.normalScale.setScalar(fabric.strength);
+        material.sheen=1;material.sheenColor.fromArray(fabric.sheen);material.sheenRoughness=fabric.sheenRoughness;
+      }
+      const mesh=new THREE.Mesh(shell.outer,material);
       mesh.userData={id:p.id,piece:p,map,base};mesh.castShadow=true;mesh.receiveShadow=true;
-      mesh.userData.center=shell.outer.boundingBox.getCenter(new THREE.Vector3());
+      mesh.userData.bounds=Object.values(shell).reduce((box,g)=>box.union(g.boundingBox),new THREE.Box3());
+      mesh.userData.center=mesh.userData.bounds.getCenter(new THREE.Vector3());
+      if(shell.pile){
+        const furMaterial=material.clone();furMaterial.normalMap=null;
+        const fur=new THREE.Mesh(shell.pile,furMaterial);
+        fur.userData.id=p.id;fur.receiveShadow=true;mesh.add(fur);mesh.userData.coat=fur;
+      }
       for(const [geometry,edge] of [[shell.inside,false],[shell.rim,true]]){
         if(!geometry.index.count){geometry.dispose();continue}
         const color=new THREE.Color(p.color).lerp(new THREE.Color(edge?0xc5b9a0:0xc8bfae),edge?.26:.49);
@@ -2342,7 +3238,38 @@ globalThis.PatternViewer=class {
     }
     this.byId=new Map(this.nodes.map(m=>[m.userData.id,m]));
     this.routes=PatternExplodedLayout.prepare(job,this.nodes);
+    this.makeContactShadow();
     this.refresh();
+  }
+  makeContactShadow(){
+    const canvas=document.createElement('canvas');canvas.width=canvas.height=256;
+    const ctx=canvas.getContext('2d'),bounds=new THREE.Box3();
+    for(const m of this.nodes)bounds.union(m.userData.bounds);
+    const mid=bounds.getCenter(new THREE.Vector3()),span=bounds.getSize(new THREE.Vector3());
+    const w=span.x+this.H*.38,d=span.z+this.H*.38,ground=bounds.min.y;
+    const ellipse=(x,z,rx,rz,opacity)=>{
+      ctx.save();ctx.translate((.5+(x-mid.x)/w)*256,(.5+(z-mid.z)/d)*256);
+      ctx.scale(256*rx/w,256*rz/d);
+      const g=ctx.createRadialGradient(0,0,0,0,0,1);
+      g.addColorStop(0,'rgba(0,0,0,'+opacity+')');g.addColorStop(.30,'rgba(0,0,0,'+(.86*opacity)+')');
+      g.addColorStop(.68,'rgba(0,0,0,'+(.29*opacity)+')');g.addColorStop(1,'rgba(0,0,0,0)');
+      ctx.fillStyle=g;ctx.fillRect(-1,-1,2,2);ctx.restore();
+    };
+    ellipse(mid.x,mid.z,span.x*.6,span.z*.57,.14);
+    for(const [i] of this.job.groups.entries()){
+      const pts=this.job.pieces.filter(p=>p.group===i).flatMap(p=>p.xyz);
+      const low=pts.reduce((y,q)=>Math.min(y,q[1]),Infinity),lift=low-ground;
+      if(lift>this.H*.15)continue;
+      const bottom=new THREE.Box3();
+      for(const p of pts)if(p[1]<low+.085*this.H)bottom.expandByPoint(new THREE.Vector3(...p));
+      const pos=bottom.getCenter(new THREE.Vector3()),size=bottom.getSize(new THREE.Vector3());
+      const softness=.027*this.H+.38*lift;
+      ellipse(pos.x,pos.z,size.x*.6+softness,size.z*.6+softness,.36*Math.exp(-lift/(.048*this.H)));
+    }
+    this.contact.material.map?.dispose();
+    this.contact.material.map=new THREE.CanvasTexture(canvas);this.contact.material.needsUpdate=true;
+    this.contact.position.set(mid.x,ground-.0015*this.H,mid.z);
+    this.contact.scale.set(w,d,1);
   }
   refresh(){
     if(!this.job)return;
@@ -2352,6 +3279,11 @@ globalThis.PatternViewer=class {
       const texture=this.fabricOnly?null:map;
       if(mesh.material.map!==texture){mesh.material.map=texture;mesh.material.needsUpdate=true}
       mesh.material.color.set(this.fabricOnly?p.color:base);mesh.material.emissive.set(active?'#745024':0);mesh.material.emissiveIntensity=.19;
+      if(mesh.userData.coat){
+        const fur=mesh.userData.coat.material;
+        if(fur.map!==texture){fur.map=texture;fur.needsUpdate=true}
+        fur.color.copy(mesh.material.color);fur.emissive.copy(mesh.material.emissive);fur.emissiveIntensity=.19;
+      }
       this.lines[i].visible=!!this.showSeams||active;mesh.userData.guides.visible=!!this.showSeams;
       tag.hidden=true;tag.setAttribute('aria-pressed',String(active));
     }
@@ -2363,7 +3295,7 @@ globalThis.PatternViewer=class {
     for(const [i,m] of this.nodes.entries()){
       PatternExplodedLayout.position(m.position,this.routes[i],this.exploding?this.spread:0,scoped);
       if(!this.exploding&&this.peel&&this.selected===m.userData.id)m.position.copy(this.routes[i].local).multiplyScalar(.8);
-      if(m.visible)this.bounds.union(m.geometry.boundingBox.clone().translate(m.position));
+      if(m.visible)this.bounds.union(m.userData.bounds.clone().translate(m.position));
     }
     if(this.bounds.isEmpty())return;
     this.updatePaths();this.updateGround();this.draw();
@@ -2393,7 +3325,7 @@ globalThis.PatternViewer=class {
     this.floor.position.set(center.x,h,center.z);this.grid.position.set(center.x,h-.14,center.z);
     this.floor.scale.setScalar(radius*4);this.grid.scale.setScalar(radius*3.15);
     this.key.target.position.copy(center);this.key.target.updateMatrixWorld();
-    this.key.position.copy(center).addScaledVector(new THREE.Vector3(-.68,2.05,.88),radius*2);
+    this.key.position.copy(center).addScaledVector(new THREE.Vector3(-1.15,1.85,1.65),radius*2);
     Object.assign(this.key.shadow.camera,{left:-radius,right:radius,top:radius,bottom:-radius,near:.1,far:radius*9});
     this.key.shadow.camera.updateProjectionMatrix();this.renderer.shadowMap.needsUpdate=true;
   }
@@ -2407,11 +3339,13 @@ globalThis.PatternViewer=class {
     const tan=Math.tan(THREE.MathUtils.degToRad(this.perspective.fov)/2),v=new THREE.Vector3();
     let half=1,distance=1,depth=1;
     for(const mesh of this.visibleMeshes){
-      const {min,max}=mesh.geometry.boundingBox;
-      for(let i=0;i<8;i++){
-        v.set(i&1?max.x:min.x,i&2?max.y:min.y,i&4?max.z:min.z).add(mesh.position).sub(center);
+      const {min,max}=mesh.userData.bounds,points=mesh.userData.piece.xyz;
+      const assembled=!this.exploding;
+      for(let i=0;i<(assembled?points.length:8);i++){
+        if(assembled)v.fromArray(points[i]);else v.set(i&1?max.x:min.x,i&2?max.y:min.y,i&4?max.z:min.z);
+        v.add(mesh.position).sub(center);
         const projected=Math.max(Math.abs(v.dot(up)),Math.abs(v.dot(right))/ratio),z=v.dot(direction);
-        half=Math.max(half,projected);depth=Math.max(depth,Math.abs(z));distance=Math.max(distance,z+projected/tan*1.13);
+        half=Math.max(half,projected);depth=Math.max(depth,Math.abs(z));distance=Math.max(distance,z+projected/tan*(assembled?1.10:1.13));
       }
     }
     const c=this.view==='orbit'?this.perspective:this.ortho;
@@ -2420,7 +3354,9 @@ globalThis.PatternViewer=class {
     else {half=half*1.13/this.zoom;c.left=-half*ratio;c.right=-c.left;c.top=half;c.bottom=-half;distance=this.H+depth*3}
     c.near=Math.max(.025,(distance-depth)*.015);c.far=distance+Math.max(this.H,depth)*9;
     c.position.copy(center).addScaledVector(direction,distance);c.lookAt(center);c.updateProjectionMatrix();c.updateMatrixWorld();
-    this.floor.visible=this.grid.visible=this.view==='orbit'&&this.pitch>.035;
+    const aboveGround=this.view==='orbit'&&this.pitch>.055;
+    this.floor.visible=this.grid.visible=aboveGround&&this.exploding;
+    this.contact.visible=this.view==='orbit'&&this.pitch>=0&&!this.exploding&&!this.isolate;
     this.renderer.render(this.scene,c);this.positionLabels(w,h);
   }
   positionLabels(w,h){
@@ -2740,6 +3676,12 @@ globalThis.PatternViewer=class {
   if(catalog){
     let pendingLook=null;
     let routeRequest=0;
+    function requestedComparison(url){
+      if(!url.searchParams.has('compare'))return;
+      comparing=url.searchParams.get('compare')==='1';
+      if(comparing&&viewer)viewer.setView('front');
+      showReference();
+    }
     async function routeStudio(url,scroll){
       const request=++routeRequest;
       pendingLook=null;
@@ -2749,7 +3691,7 @@ globalThis.PatternViewer=class {
         try{
           if(!library.has(key)){
             say('正在读取 SOCO '+id+' 的坐姿裁片…');
-            const response=await fetch('../soco/patterns/soco-'+id+'.plush.json');
+            const response=await fetch(globalThis.SocoPatternUrls?.[id]||'../soco/patterns/soco-'+id+'.plush.json');
             if(!response.ok)throw Error('SOCO 首样裁片载入失败。');
             const data=await response.json();
             if(data.format!=='muse-plush-project'||data.version!==1||data.model?.id!==key)throw Error('SOCO 款号与项目文件不符。');
@@ -2760,6 +3702,7 @@ globalThis.PatternViewer=class {
           const item=library.get(key);batchIds=[key];put(item.model,item.params);
           const requested=url.searchParams.get('mode');
           if(requested==='explode'||requested==='flat')setMode(requested);
+          requestedComparison(url);
           if(scroll)$('studio').scrollIntoView({block:'start'});
           say('254 mm 坐姿首样。侧深按单张造型图估算，可在“编辑部件”中调整。');
         }catch(e){if(request===routeRequest)say(e.message,true)}
@@ -2767,6 +3710,7 @@ globalThis.PatternViewer=class {
       }
       openProduct(routePreset(url));
       const requested=url.searchParams.get('mode');setMode(['flat','explode'].includes(requested)?requested:'assembly');
+      requestedComparison(url);
       focusSection(url.searchParams.get('section'));
       if(scroll){$('studio').scrollIntoView({block:'start'});$('title').focus({preventScroll:true})}
     }
