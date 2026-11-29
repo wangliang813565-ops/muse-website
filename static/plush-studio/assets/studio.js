@@ -1538,8 +1538,8 @@ globalThis.SocoPatterns = (() => {
       '.374,.493,-.028,0,0 .358,.521,.002,.041,.040 .325,.565,.023,.050,.052 .289,.627,.044,.055,.057 .253,.701,.064,.050,.057 .222,.767,.083,.046,.052 .200,.821,.103,.044,.054 .178,.861,.123,.054,.058 .149,.885,.137,.055,.051 .117,.894,.140,.033,.034 .094,.896,.132,0,0',
       '.643,.469,-.024,0,0 .670,.495,.003,.043,.040 .706,.539,.031,.047,.048 .736,.591,.063,.050,.054 .754,.642,.099,.057,.057 .765,.668,.136,.055,.060 .755,.688,.154,.058,.063 .732,.708,.157,.037,.044 .710,.711,.147,0,0'],
     '05':[
-      '.351,.496,-.030,0,0 .328,.522,.001,.038,.041 .301,.560,.033,.051,.050 .280,.603,.063,.055,.053 .277,.645,.096,.057,.060 .295,.676,.128,.056,.062 .326,.711,.160,.054,.058 .362,.744,.184,.052,.053 .393,.749,.195,.032,.038 .405,.741,.194,0,0',
-      '.657,.489,-.030,0,0 .685,.512,.000,.038,.040 .711,.551,.030,.050,.051 .735,.594,.062,.052,.054 .746,.630,.097,.055,.058 .737,.662,.133,.057,.061 .711,.699,.162,.054,.057 .679,.730,.182,.051,.052 .651,.747,.191,.029,.038 .638,.743,.189,0,0']
+      '.351,.496,-.03,0,0 .328,.52294,.001,.038897,.041435 .30382,.56376,.033,.055094,.051806 .28752,.60864,.063,.063052,.056492 .2864,.64782,.096,.065884,.064208 .2997,.676,.12944,.063141,.065558 .32224,.70912,.16792,.059865,.060835 .34636,.74024,.2056,.057157,.055365 .36412,.7443,.22776,.035173,.039696 .36626,.7363,.23,0,0',
+      '.657,.489,-.03,0,0 .67654,.51576,0,.039261,.040597 .69126,.55852,.03,.053567,.052637 .7068,.60152,.062,.058687,.057125 .71592,.6347,.097,.062597,.061605 .70974,.66388,.13444,.063786,.064268 .69126,.69994,.16992,.059398,.059564 .66818,.73,.2036,.056098,.054339 .65008,.747,.22376,.032176,.039873 .64348,.743,.225,0,0']
   };
   const lookDirection={'01':[-.05,.005],'02':[.14,-.17],'05':[.015,.12],'08':[.025,-.028]};
   const looks={
@@ -1700,6 +1700,39 @@ globalThis.SocoPatterns = (() => {
     sections.forEach((row,i)=>row.forEach((k,j)=>{xy[k]=widths[i]?mix(left[i],right[i],runs[i][j]/widths[i]):left[i]}));
     return xy;
   }
+  // The palms wrap around both buns, the patty and the folded lettuce. Use their
+  // actual sewn surfaces to keep a shallow, continuous contact on either side.
+  function gripSurface(ctx) {
+    if(ctx.socoBurgerContact)return ctx.socoBurgerContact;
+    const triangles=[];
+    for(const [i,part] of ctx.model.parts.entries()){
+      if(part.construction!=='soft-disc')continue;
+      for(const panel of foodPanels(ctx,part,i))for(const face of panel.faces){
+        const [a,b,c]=face.map(k=>panel.xyz[k]),dy=b[1]-a[1],dz=b[2]-a[2],ey=c[1]-a[1],ez=c[2]-a[2],den=dy*ez-dz*ey;
+        if(Math.abs(den)<1e-8)continue;
+        triangles.push({x:a[0],y:a[1],z:a[2],u:b[0]-a[0],v:c[0]-a[0],dy,dz,ey,ez,den,
+          y0:Math.min(a[1],b[1],c[1]),y1:Math.max(a[1],b[1],c[1]),z0:Math.min(a[2],b[2],c[2]),z1:Math.max(a[2],b[2],c[2])});
+      }
+    }
+    ctx.socoBurgerContact=triangles;
+    return triangles;
+  }
+  function fitPalm(ctx,point,side) {
+    const [x,y,z]=point;let edge=side<0?Infinity:-Infinity;
+    for(const f of gripSurface(ctx)){
+      if(y<f.y0||y>f.y1||z<f.z0||z>f.z1)continue;
+      const u=((y-f.y)*f.ez-(z-f.z)*f.ey)/f.den,v=(f.dy*(z-f.z)-f.dz*(y-f.y))/f.den;
+      if(u<0||v<0||u+v>1)continue;
+      const at=f.x+f.u*u+f.v*v;edge=side<0?Math.min(edge,at):Math.max(edge,at);
+    }
+    if(!Number.isFinite(edge))return point;
+    const inside=(edge-x)*side;
+    if(inside>0){
+      const pad=ctx.H*.004;
+      point[0]+=side*(inside+pad*Math.expm1(-inside/pad));
+    }
+    return point;
+  }
   function curvedArm(ctx,p,i){
     const raw=p.socoForm.stations,controls=raw.map((q,i)=>!i||i===raw.length-1?q:q.map((v,j)=>j<3?.16*raw[i-1][j]+.68*v+.16*raw[i+1][j]:v)),
       steps=(controls.length-1)*3,across=9,tag='K'+(i+1),rot=new THREE.Quaternion();
@@ -1727,6 +1760,7 @@ globalThis.SocoPatterns = (() => {
         else if(pole)for(const j of range(across))faces.push([prev[j],band[0],prev[j+1]]);
         else for(const j of range(across))faces.push([prev[j],band[j],prev[j+1]],[prev[j+1],band[j],band[j+1]]);
       });
+      if(p.socoForm.gripSide)for(const point of xyz)fitPalm(ctx,point,p.socoForm.gripSide);
       const xy=walkRibbon(xyz,sections);
       return {name:p.name+' · '+p.panelNames[h],color:p.color,xyz,xy,faces,intrinsicNet:true,tex:h<2?'front':'back',
         rings:[L.concat(R.slice(1,-1).reverse())],edges:[edge(tag+'-'+(h+1),L),edge(tag+'-'+((h+1)%4+1),R)],
@@ -2078,6 +2112,7 @@ globalThis.SocoPatterns = (() => {
       }
       if(code==='02'&&!k)for(const [j,q] of ss.entries())q[0]+=.016*Math.sin(Math.PI*j/(ss.length-1));
       p.socoForm={type:'arm',stations:ss};p.shapePose={};p.z=0;p.construction='four-gore-arm';
+      if(code==='05')p.socoForm.gripSide=k?1:-1;
       p.panelNames=['桡侧臂掌片','连续臂掌外片','尺侧臂掌片','臂掌内片'];
       p.mount.at=[ss[1][0],ss[1][1],ss[1][2]];p.mount.width=.069;
       const foot=parts[8+k],outline=profile.feet[k],center=avg(outline);
@@ -2102,7 +2137,13 @@ globalThis.SocoPatterns = (() => {
       const a=Math.PI*k/22,v=-Math.cos(a),w=k===0||k===22?0:pr*.965*Math.pow(Math.sin(a),.78);
       return [py+pv*v,px-w,px+w];
     });
-    if(code==='05')for(const p of parts.slice(12,16)){p.discFit=true;p.foodProfile[2]*=1.045;p.foodProfile[3]*=1.13}
+    if(code==='05')for(const p of parts.slice(12,16)){
+      const dx=-.010152,dy=-.00423;
+      p.discFit=true;p.foodProfile[0]+=dx;p.foodProfile[1]+=dy;
+      p.foodProfile[2]*=1.045;p.foodProfile[3]*=1.13;
+      for(const row of p.rows){row[0]+=dy;row[1]+=dx;row[2]+=dx}
+      for(const at of [p.mount.at,p.closure.at]){at[0]+=dx;at[1]+=dy}
+    }
   }
   function create(code,art={}){
     const s=looks[code];if(!s)throw Error('找不到该款 SOCO 坐姿设计。');
