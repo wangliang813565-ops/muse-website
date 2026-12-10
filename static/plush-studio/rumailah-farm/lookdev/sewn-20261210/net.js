@@ -88,9 +88,14 @@
         const name = "models/" + m.prefix + "-" + String(n+1).padStart(2, "0") + ".bin";
         let last;
         for (let i=0; i<3; i++) {
-            signal.throwIfAborted?.();
+            if (signal.aborted) throw new DOMException("Aborted", "AbortError");
+            const attempt = new AbortController();
+            const stop = () => attempt.abort();
+            signal.addEventListener("abort", stop, {once:true});
+            const timeout = setTimeout(stop, 35000);
             try {
-                const response = await fetch(asset(name), {signal, cache: i ? "reload" : "default"});
+                const base = cfg.modelOrigins[i % cfg.modelOrigins.length];
+                const response = await fetch(base + name, {signal:attempt.signal, credentials:"omit", cache:i ? "reload" : "default"});
                 if (!response.ok) throw Error("HTTP " + response.status);
                 const part = new Uint8Array(await response.arrayBuffer());
                 if (part.length !== size) throw Error("Incomplete model segment");
@@ -98,6 +103,9 @@
             } catch (error) {
                 if (signal.aborted) throw error;
                 last = error;
+            } finally {
+                clearTimeout(timeout);
+                signal.removeEventListener("abort", stop);
             }
         }
         throw last;
