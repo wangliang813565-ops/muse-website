@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="查看 Rumailah Farm 三款小牛的三维造型、独立服装与首样裁片，下载 GLB、PDF 和配套工程。"><title>Rumailah Farm · 小牛首样 | MUSE Plush Studio</title>
+<link rel="icon" href="../assets/mark.png"><link rel="stylesheet" href="studio.css?v=225275aa44f8">
+<link rel="canonical" href="https://toys.aimuse.ae/plush-studio/rumailah-farm/"></head>
+<body><header><a href="../" class="brand"><img src="../assets/mark.png" alt="MUSE">Plush Studio</a><a href="../">← 项目首页</a></header>
+<main><div class="title"><div><small>RUMAILAH FARM &nbsp; / &nbsp; JERSEY CALF</small><h1>小牛首样工作室</h1></div>
+<div class="links"><a href="RF-Sampling-Brief.pdf" target="_blank" rel="noopener">工厂 Brief ↗</a><a class="primary" href="RF-Collection.zip" download>三款裁片合集 ↓</a></div></div>
+<nav id="products" aria-label="选择款式"></nav>
+<section><div class="visual"><div class="bar"><span id="mark">RF / B</span><div class="modes"><button id="assembled" class="act">合体</button><button id="explode">拆件</button><button id="ref">原稿</button><button id="compare">对照</button></div></div>
+<div class="dress" aria-label="穿脱及分组检查"><button data-set="all" class="act">穿好</button><button data-set="body">裸偶本体</button><button data-set="outfit">单看衣服</button><button data-set="trim">配件</button></div>
+<div id="stage"><canvas aria-label="三维模型，拖动旋转，滚轮或双指缩放" tabindex="0"></canvas><img id="art" alt="设计原稿" hidden><div id="load" role="status">正在读取三维裁片…</div></div>
+<div class="viewbar"><div class="cam"><button data-angle="0">正面</button><button data-angle="55">斜视</button><button data-angle="90">右侧</button><button data-angle="-90">左侧</button><button data-angle="135">斜后</button><button data-angle="180">背面</button></div><button id="clay" aria-pressed="false">白模</button><button id="reset">↺ 复位</button></div>
+<div id="range"><label for="split">拆解进度</label><input id="split" type="range" min="0" max="100" value="0"><output>0%</output></div>
+<div id="swipe" hidden><label for="match">原稿</label><input id="match" type="range" min="0" max="100" value="50" aria-label="同尺度对照分界"><span>三维模型</span></div></div>
+<aside><div class="meta" id="meta"></div><h2 id="name"></h2><p id="about"></p><div id="counts"></div><div class="select"><label for="piece">分件检查</label><select id="piece"></select></div><p class="note" id="note"></p>
+<div id="net" aria-live="polite" hidden></div>
+<div class="actions"><a href="#" class="primary" id="one" download>下载单款工程包 ↓</a><a id="glb" href="#" download>合体 GLB ↓</a></div>
+<div class="extra"><a id="pdf" href="#" target="_blank" rel="noopener">裸偶纸样 ↗</a><a id="other" href="#" target="_blank" rel="noopener">独立服装纸样 ↗</a><a id="additions" href="#" target="_blank" rel="noopener">辅件套位 ↗</a><a id="special" hidden>面件试配 STL ↓</a><a id="six" target="_blank" rel="noopener">六视图 ↗</a><a id="detailviews" target="_blank" rel="noopener">结构细节 ↗</a><a id="naked" href="#" download>裸偶 GLB ↓</a><a id="dress" href="#" download>服装 GLB ↓</a></div>
+</aside></section>
+<footer><span>纸样按实际大小打印，先实测 50 × 50 mm 校准框。尺寸均为首样打版值。</span><span>拖动旋转 · 滚轮或双指缩放 · 点选裁片</span></footer>
+</main><script src="three.js?v=170c6789f432"></script><script src="data.js?v=de7cbdf1c19e"></script><script src="panels.js?v=36a1fc1a519c"></script><script src="yarn.js?v=97eb46e4476c"></script><script src="studio.js?v=88d7621d2bf7"></script><script src="clipper.js?v=a650c6946682"></script><script src="fflate.js?v=c3b34f2e9f5e"></script><script src="pdf-lib.js?v=0f9a5cad0794"></script><script src="redraft-data.js?v=1bda786f4637"></script><script src="pattern.js?v=2728a2f64218"></script><script src="files.js?v=e51b4dc8c722"></script><script src="cutbox.js?v=58fc97ef069f"></script></body></html>
