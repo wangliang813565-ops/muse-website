@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/>
+<meta content="Inspect three Rumailah Farm calf models, removable outfits and first-sample patterns. Download the GLB models, pattern PDFs and project files." name="description"/><title>Rumailah Farm · Sewing Patterns and Parts | MUSE Plush Studio</title>
+<link href="../assets/mark.png" rel="icon"/><link href="studio.css?v=225275aa44f8" rel="stylesheet"/>
+<link href="https://toys.aimuse.ae/plush-studio/rumailah-farm/patterns.en.html" rel="canonical"/><!--rf-language-head--><link href="https://toys.aimuse.ae/plush-studio/rumailah-farm/patterns.html" hreflang="zh-CN" rel="alternate"/><link href="https://toys.aimuse.ae/plush-studio/rumailah-farm/patterns.en.html" hreflang="en" rel="alternate"/><link href="https://toys.aimuse.ae/plush-studio/rumailah-farm/patterns.html" hreflang="x-default" rel="alternate"/><link href="../assets/rumailah-language/language.css?v=f87d3f51ab74" rel="stylesheet"/><script defer="" src="../assets/rumailah-language/catalog.js?v=04780086fd9f"></script><script defer="" src="../assets/rumailah-language/language.js?v=946535a56300"></script><!--/rf-language-head--></head>
+<body><header><a class="brand" href="/plush-studio/index.en.html?lang=en"><img alt="MUSE" src="../assets/mark.png"/>Plush Studio</a><a href="/plush-studio/rumailah-farm/index.en.html?sku=B&amp;lang=en" id="product-view">View 3D models →</a><!--rf-language-switch--><div aria-label="Language" class="rf-switch" data-rf-switch="" role="group"><a data-rf-lang="zh" href="/plush-studio/rumailah-farm/patterns.html?lang=zh" hreflang="zh-CN" lang="zh-CN">中文</a><a aria-current="true" data-rf-lang="en" href="/plush-studio/rumailah-farm/patterns.en.html?lang=en" hreflang="en" lang="en">English</a></div><!--/rf-language-switch--></header>
+<main><div class="title"><div><small>RUMAILAH FARM   /   JERSEY CALF</small><h1>Patterns &amp; parts</h1></div>
+<div class="links"><a href="RF-Sampling-Brief.pdf" rel="noopener" target="_blank">Sampling brief (Chinese) ↗</a><a class="primary" download="" href="RF-Collection.zip">Download all sewing patterns ↓</a></div></div>
+<nav aria-label="Choose a calf" id="products"></nav>
+<section><div class="visual"><div class="bar"><span id="mark">RF / B</span><div class="modes"><button class="act" id="assembled">Assembled</button><button id="explode">Exploded</button><button id="ref">Artwork</button><button id="compare">Compare</button></div></div>
+<div aria-label="Outfits and part groups" class="dress"><button class="act" data-set="all">Dressed</button><button data-set="body">Body only</button><button data-set="outfit">Outfit only</button><button data-set="trim">Accessories</button></div>
+<div id="stage"><canvas aria-label="3D model. Drag to rotate, scroll or pinch to zoom." tabindex="0"></canvas><img alt="Original artwork" hidden="" id="art"/><div id="load" role="status">Loading 3D pattern pieces…</div></div>
+<div class="viewbar"><div class="cam"><button data-angle="0">Front</button><button data-angle="55">Three-quarter</button><button data-angle="90">Right</button><button data-angle="-90">Left</button><button data-angle="135">Rear three-quarter</button><button data-angle="180">Back</button></div><button aria-pressed="false" id="clay">Clay view</button><button id="reset">↺ Reset</button></div>
+<div id="range"><label for="split">Exploded view</label><input id="split" max="100" min="0" type="range" value="0"/><output>0%</output></div>
+<div hidden="" id="swipe"><label for="match">Artwork</label><input aria-label="Comparison divider" id="match" max="100" min="0" type="range" value="50"/><span>3D model</span></div></div>
+<aside><div class="meta" id="meta"></div><h2 id="name"></h2><p id="about"></p><div id="counts"></div><div class="select"><label for="piece">Inspect a piece</label><select id="piece"></select></div><p class="note" id="note"></p>
+<div aria-live="polite" hidden="" id="net"></div>
+<div class="actions"><a class="primary" download="" href="#" id="one">Download this pattern pack ↓</a><a download="" href="#" id="glb">Assembled pattern GLB ↓</a></div>
+<div class="extra"><a href="#" id="pdf" rel="noopener" target="_blank">Body pattern ↗</a><a href="#" id="other" rel="noopener" target="_blank">Garment pattern ↗</a><a href="#" id="additions" rel="noopener" target="_blank">Accessory placement ↗</a><a hidden="" id="special">Face fit-check STL ↓</a><a id="six" rel="noopener" target="_blank">Six views ↗</a><a id="detailviews" rel="noopener" target="_blank">Construction details ↗</a><a download="" href="#" id="naked">Body GLB ↓</a><a download="" href="#" id="dress">Garment GLB ↓</a></div>
+</aside></section>
+<footer><span>Print at actual size and measure the 50 × 50 mm calibration square first. Dimensions are for the first sample.</span><span>Drag to rotate · Scroll or pinch to zoom · Select a piece</span></footer>
+</main><script src="three.js?v=170c6789f432"></script><script src="data.js?v=de7cbdf1c19e"></script><script src="panels.js?v=36a1fc1a519c"></script><script src="yarn.js?v=97eb46e4476c"></script><script src="studio.js?v=88d7621d2bf7"></script><script src="clipper.js?v=a650c6946682"></script><script src="fflate.js?v=c3b34f2e9f5e"></script><script src="pdf-lib.js?v=0f9a5cad0794"></script><script src="redraft-data.js?v=1bda786f4637"></script><script src="pattern.js?v=2728a2f64218"></script><script src="files.js?v=e51b4dc8c722"></script><script src="cutbox.js?v=58fc97ef069f"></script><script>
+const productView=document.getElementById("product-view");
+function updateProductLink(){
+  const current=document.querySelector("#products [aria-pressed=true]")?.dataset.id || new URLSearchParams(location.search).get("sku") || "B";
+  productView.href="./?sku="+encodeURIComponent(current);
+}
+new MutationObserver(updateProductLink).observe(document.getElementById("products"),{subtree:true,attributes:true,childList:true});
+updateProductLink();
+</script></body></html>

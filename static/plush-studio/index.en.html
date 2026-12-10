@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="light" name="color-scheme"/>
+<title>MUSE Plush Design Studio</title>
+<meta content="Explore MUSE plush projects, original artwork and downloadable patterns for Space Patrol, SOCO and Rumailah Farm." name="description"/>
+<link href="https://toys.aimuse.ae/plush-studio/index.en.html" rel="canonical"/>
+<link href="./assets/mark.png" rel="icon"/>
+<script>
+    const old = new URLSearchParams(location.search);
+    if (old.has('model') || /^soco-(01|02|05|08)$/.test(old.get('source') || '') || ['#studio','#resources','#finished'].includes(location.hash)) {
+      const series = new URL(/^soco-(01|02|05|08)$/.test(old.get('source') || '')?'./workbench/':'./space-patrol/', location.href);
+      series.search = location.search;
+      series.hash = location.hash;
+      location.replace(series.href);
+    }
+  </script>
+<link href="./assets/project-home.css?v=0ffc22fb7a5b" rel="stylesheet"/>
+<!--rf-language-head--><link href="https://toys.aimuse.ae/plush-studio/" hreflang="zh-CN" rel="alternate"/><link href="https://toys.aimuse.ae/plush-studio/index.en.html" hreflang="en" rel="alternate"/><link href="https://toys.aimuse.ae/plush-studio/" hreflang="x-default" rel="alternate"/><link href="./assets/rumailah-language/language.css?v=f87d3f51ab74" rel="stylesheet"/><script defer="" src="./assets/rumailah-language/catalog.js?v=04780086fd9f"></script><script defer="" src="./assets/rumailah-language/language.js?v=946535a56300"></script><!--/rf-language-head--></head>
+<body>
+<header class="top"><a aria-label="MUSE Toys website" class="identity" href="https://toys.aimuse.ae/"><img alt="MUSE" height="48" src="./assets/mark.png" width="54"/></a><span class="site-name">Plush Studio</span><a class="site-home" href="https://toys.aimuse.ae/">MUSE Toys <span aria-hidden="true">↗</span></a><!--rf-language-switch--><div aria-label="Language" class="rf-switch" data-rf-switch="" role="group"><a data-rf-lang="zh" href="/plush-studio/?lang=zh" hreflang="zh-CN" lang="zh-CN">中文</a><a aria-current="true" data-rf-lang="en" href="/plush-studio/index.en.html?lang=en" hreflang="en" lang="en">English</a></div><!--/rf-language-switch--></header>
+<main>
+<div class="intro"><h1>Plush Design Studio</h1><p>From character design to sewing patterns.<br/>Choose a collection to view the designs and download the files.</p></div>
+<div aria-label="Plush design projects" class="projects">
+<a class="project patrol" data-project="space-patrol" href="./space-patrol/">
+<div class="art"><img alt="Space Patrol figures, from left to right: Zipp, Bolt, Luna and Moki." class="cover" fetchpriority="high" height="700" src="./assets/space-patrol-cover.webp" width="1280"/></div>
+<div class="card-copy"><div><p class="collection">MAF × Magic Planet</p><h2>Space Patrol</h2><p class="summary">Three-view drawings, interactive 3D pattern pieces and full-size sewing patterns for four Space Patrol figures.</p></div><span aria-hidden="true" class="arrow">↗</span></div>
+</a>
+<a class="project soco" data-project="soco" href="./soco/">
+<div class="art"><img alt="Two seated SOCO koalas holding a microphone and a burger." class="cover" height="700" src="./soco/media/cover.webp" width="1280"/></div>
+<div class="card-copy"><div><p class="collection">10-inch seated plush</p><h2>SOCO</h2><p class="summary">Explore four poses and expressions, compare the plush toys with their character artwork, and download the 3D models or sample patterns.</p></div><span aria-hidden="true" class="arrow">↗</span></div>
+</a>
+<a class="project" data-project="rumailah-farm" href="/plush-studio/rumailah-farm/index.en.html?lang=en">
+<div class="art"><img alt="Three calves in denim overalls, a white kandura and a forest-green T-shirt." class="cover" height="700" loading="lazy" src="./rumailah-farm/cover.webp?v=9ac21557c050" width="1280"/></div>
+<div class="card-copy"><div><p class="collection">Two blind-box figures and a plush keychain</p><h2>Rumailah Farm</h2><p class="summary">Rotate the three calves, inspect their separate outfits, and download models and first-sample sewing patterns.</p></div><span aria-hidden="true" class="arrow">↗</span></div>
+</a>
+</div>
+</main>
+</body></html>
