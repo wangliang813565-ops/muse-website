@@ -1,0 +1,76 @@
+{{ $ar := eq .Lang "ar" }}
+{{ $book := . }}
+{{ $css := resources.Get "pack-guide.css" | fingerprint }}
+<link rel="stylesheet" href="{{ $css.RelPermalink }}">
+{{ $stories := where .Site.RegularPages "Section" "blog" }}
+{{ if ne (len .Params.series_codes) (len hugo.Data.series) }}{{ errorf "Pack guide needs all series" }}{{ end }}
+{{ if ne (len .Params.series_codes) (len (uniq .Params.series_codes)) }}{{ errorf "Duplicate code in pack guide" }}{{ end }}
+<div class="pg" id="pack-guide">
+  <h2>{{ if $ar }}دليل علب العرض حسب الصنف{{ else }}Find a series and plan your display{{ end }}</h2>
+  <p>{{ if $ar }}توضّح الصور نماذج من كل مجموعة. قد تتكرّر الشخصيات. نؤكد التوافر والحد الأدنى وموعد التسليم لكل طلب.{{ else }}Photos show examples from each series. Characters may repeat. MUSE confirms availability, minimums and delivery for each enquiry.{{ end }}</p>
+  <div class="pg-tools" hidden>
+    <label>{{ if $ar }}اسم المجموعة أو الرمز{{ else }}Series name or code{{ end }}
+      <input type="search" dir="auto" id="pg-find" placeholder="{{ if $ar }}دوميا، كلاود إلف، HX50300{{ else }}Dumia, Cloud Elf, HX50300{{ end }}">
+    </label>
+    <label>{{ if $ar }}القطع في علبة العرض{{ else }}Pieces per display{{ end }}
+      <select id="pg-count"><option value="">{{ if $ar }}الكل{{ else }}All packs{{ end }}</option>
+        {{ range slice 4 6 12 }}<option value="{{ . }}">{{ . }}</option>{{ end }}
+      </select>
+    </label>
+    <button type="button" id="pg-all">{{ if $ar }}إظهار الكل{{ else }}Show all{{ end }}</button>
+    <a href="#pack-review" class="pg-dark">{{ if $ar }}راجع الطلب{{ else }}Review enquiry{{ end }} ↓</a>
+    <output id="pg-found" aria-live="polite"></output>
+  </div>
+  <p id="pg-shared" tabindex="-1" hidden></p>
+  <div class="pg-grid">
+  {{ range $i,$code := .Params.series_codes }}
+    {{ $item := index hugo.Data.series $code }}
+    {{ $photo := images.Config (printf "static%s" $item.image) }}
+    {{ $name := index $item $book.Lang }}
+    {{ $rows := where $stories "Params.series_codes" "intersect" (slice $code) }}
+    {{ if not $rows }}{{ errorf "No story for %s" $code }}{{ end }}
+    {{ $row := index $rows 0 }}
+    <article id="{{ $code }}" class="pg-card" data-display="{{ $item.display }}" data-carton="{{ $item.carton }}" data-names="{{ $item.en }} {{ $item.ar }}" tabindex="-1">
+      <a class="pg-photo" href="{{ $item.image }}"><img src="{{ $item.image }}" alt="{{ $name }} · {{ $code }}" width="{{ $photo.Width }}" height="{{ $photo.Height }}" {{ if ge $i 3 }}loading="lazy"{{ end }}></a>
+      <div class="pg-copy">
+        <a class="pg-code" href="#{{ $code }}"><bdi dir="ltr">{{ $code }}</bdi></a>
+        <h3>{{ $name }}</h3>
+        <p>{{ index $item.caption $book.Lang }}</p>
+        <dl>
+          <dt>{{ if $ar }}مقاس القطعة{{ else }}Item size{{ end }}</dt><dd>{{ $item.size }} {{ if $ar }}سم{{ else }}cm{{ end }}</dd>
+          <dt>{{ if $ar }}القطع في علبة العرض{{ else }}Pieces per display{{ end }}</dt><dd>{{ $item.display }}</dd>
+          <dt>{{ if $ar }}القطع في الكرتون{{ else }}Pieces per carton{{ end }}</dt><dd>{{ $item.carton }}</dd>
+          <dt>{{ if $ar }}أبعاد العلبة بالسم{{ else }}Box in cm{{ end }}</dt><dd>{{ with $item.box }}<bdi dir="ltr">{{ . }}</bdi>{{ else }}{{ if $ar }}عند الطلب{{ else }}Ask MUSE{{ end }}{{ end }}</dd>
+        </dl>
+        <a href="{{ $row.RelPermalink }}#{{ $code }}">{{ if $ar }}تفاصيل المجموعة وطلب السعر{{ else }}Series details and quote{{ end }} ↗</a>
+        <div class="pg-order" hidden>
+          <label>{{ if $ar }}القطع المطلوبة{{ else }}Target pieces{{ end }}
+            <input type="text" inputmode="numeric" dir="ltr" placeholder="0" autocomplete="off" aria-label="{{ if $ar }}القطع المطلوبة{{ else }}Target pieces{{ end }} · {{ $code }}">
+          </label>
+          <output aria-live="polite"></output>
+          <a href="#pack-review">{{ if $ar }}راجع الكميات{{ else }}Review quantities{{ end }} ↓</a>
+        </div>
+      </div>
+    </article>
+  {{ end }}
+  </div>
+  <section id="pack-review" tabindex="-1" hidden>
+    <h2>{{ if $ar }}قائمة طلب السعر لمتجرك{{ else }}Your shop enquiry{{ end }}</h2>
+    <p>{{ if $ar }}نقرّب عدد القطع إلى أقرب علبة عرض كاملة تكفي للطلب لكل رمز على حدة. تبقى الأصناف التي أدخلت لها كمية في القائمة حتى عند إخفائها بالبحث.{{ else }}Each code rounds up to whole displays. Your list includes quantities you entered even when a search hides those items.{{ end }}</p>
+    <p id="pg-total" role="status"></p>
+    <div class="pg-result" hidden>
+      <pre dir="{{ cond $ar "rtl" "ltr" }}"></pre>
+      <div class="pg-buttons">
+        <a href="{{ partial "wa-url.html" . }}" class="pg-dark" target="_blank" rel="noopener noreferrer">{{ if $ar }}راجع الرسالة في واتساب{{ else }}Review in WhatsApp{{ end }} ↗</a>
+        <button type="button" id="pg-copy">{{ if $ar }}انسخ الطلب{{ else }}Copy enquiry{{ end }}</button>
+        <button type="button" id="pg-share">{{ if $ar }}انسخ رابط الأصناف من دون الكميات{{ else }}Copy product link without quantities{{ end }}</button>
+        <button type="button" id="pg-export">{{ if $ar }}نزّل جدول الكميات{{ else }}Download order CSV{{ end }}</button>
+      </div>
+      <input id="pg-link" type="text" dir="ltr" readonly hidden aria-label="{{ if $ar }}رابط الأصناف{{ else }}Product selection link{{ end }}">
+      <p role="status"></p>
+    </div>
+    <a href="#pack-guide">{{ if $ar }}عد إلى الأصناف{{ else }}Back to the catalogue{{ end }} ↑</a>
+  </section>
+</div>
+{{ $script := resources.Get "pack-guide.js" | fingerprint }}
+<script defer src="{{ $script.RelPermalink }}"></script>

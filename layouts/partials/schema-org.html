@@ -95,7 +95,12 @@
     {{ range . }}
       {{ $item := index hugo.Data.series . }}
       {{ $photos = $photos | append ($item.image | absURL) }}
-      {{ $things = $things | append (dict "@type" "Thing" "name" (index $item $.Lang) "identifier" . "url" (printf "%s#%s" $.Permalink .) "image" ($item.image | absURL) "description" (index $item.caption $.Lang)) }}
+      {{ $text := index $item.caption $.Lang }}
+      {{ if $.Params.pack_catalogue }}
+        {{ $pattern := cond (eq $.Lang "ar") "%s مقاس القطعة %v سم، والقطع في علبة العرض %v، والقطع في الكرتون %v." "%s Item size %v cm. Pieces per display %v. Pieces per carton %v." }}
+        {{ $text = printf $pattern $text $item.size $item.display $item.carton }}
+      {{ end }}
+      {{ $things = $things | append (dict "@type" "Thing" "name" (index $item $.Lang) "identifier" . "url" (printf "%s#%s" $.Permalink .) "image" ($item.image | absURL) "description" $text) }}
     {{ end }}
     {{ $article = merge $article (dict "about" $things "image" $photos) }}
   {{ end }}

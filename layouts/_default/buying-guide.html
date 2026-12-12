@@ -9,20 +9,21 @@
   .buying-guide .guide-contact { background: var(--cream-dark); border: 1px solid var(--sand); padding: 1.5rem; margin-block-start: 2rem; border-radius: 4px; }
   .buying-guide .guide-contact .cta { background: var(--taupe); color: var(--white); text-decoration: none; letter-spacing: normal; text-transform: none; min-height: 44px; }
 </style>
-<article class="content buying-guide">
+<article class="content buying-guide{{ if .Params.pack_catalogue }} pack-page{{ end }}">
   <nav class="guide-language" aria-label="{{ if eq .Lang "ar" }}لغة الدليل{{ else }}Guide language{{ end }}">
     {{ range .Translations }}<a href="{{ .RelPermalink }}" lang="{{ .Lang }}" hreflang="{{ .Lang }}">{{ .Language.LanguageName }}</a>{{ end }}
   </nav>
   <h1>{{ .Title }}</h1>
   <p class="guide-summary">{{ .Params.summary }}</p>
   {{ if eq .TranslationKey "corporate-gift-sourcing-dubai" }}{{ partial "quote-comparison.html" . }}{{ end }}
+  {{ if .Params.pack_catalogue }}{{ partial "pack-guide.html" . }}{{ end }}
   {{ .Content }}
   <section aria-labelledby="guide-faq-title">
     <h2 id="guide-faq-title">{{ if eq .Lang "ar" }}أسئلة قبل بدء المشروع{{ else }}Questions before you start{{ end }}</h2>
     {{ range .Params.faq }}<h3>{{ .q }}</h3><p>{{ .a }}</p>{{ end }}
   </section>
   <div class="guide-contact">
-    {{ if eq .TranslationKey "designer-toy-buying-guide-dubai" }}<p>{{ if eq .Lang "ar" }}أرسل رمز المنتج والكمية والمدينة واسأل عن محتويات العبوة.{{ else }}Send the SKU, quantity and city to confirm what comes in the box.{{ end }}</p>{{ else }}
+    {{ if or .Params.pack_catalogue (eq .TranslationKey "designer-toy-buying-guide-dubai") }}<p>{{ if eq .Lang "ar" }}أرسل رمز المنتج والكمية والمدينة واسأل عن محتويات العبوة.{{ else }}Send the SKU, quantity and city to confirm what comes in the box.{{ end }}</p>{{ else }}
     <p>{{ if eq .Lang "ar" }}أرسل المناسبة والمستلمين والكمية وموعد التسليم ومتطلبات العلامة إلى MUSE.{{ else }}Send MUSE your occasion, recipients, quantity, delivery date and branding needs.{{ end }}</p>
     {{ end }}
     <a class="cta" href="{{ partial "wa-url.html" . }}">{{ .Params.cta_label }}</a>
