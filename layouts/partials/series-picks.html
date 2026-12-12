@@ -31,6 +31,9 @@
     </section>
   {{ end }}
   {{ $pack := index .Params.series_codes 0 }}
+  {{ if and (eq .Section "blog") (intersect .Params.series_codes (slice "XK40800" "XK50500" "TE41000")) }}
+    <p><a href="{{ "tags/vinyl-plush/" | relLangURL }}">{{ if $ar }}قارن تعليقتَي كلاود إلف ودمية آريا من حيث المقاس وعدد القطع{{ else }}Compare both Cloud Elf keyrings with Aria by size and pack count{{ end }}</a></p>
+  {{ end }}
   {{ if (index hugo.Data.series $pack).request_only }}{{ $pack = "pack-guide" }}{{ end }}
   <p><a href="{{ "guides/blind-box-display-packs/" | relLangURL }}#{{ $pack }}">{{ if $ar }}قارن تعبئة هذا الصنف مع بقية الأصناف واحسب الكميات{{ else }}Compare this code with other display packs and calculate quantities{{ end }}</a></p>
   <p><a href="{{ "locations/blind-box-wholesale-dubai-uae/" | relLangURL }}">{{ if $ar }}تشتري لمتجر في الإمارات؟ راجع خطوات طلب الجملة وحساب الكميات.{{ else }}Buying for a UAE shop? Check wholesale order quantities and delivery details.{{ end }}</a></p>
