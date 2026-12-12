@@ -51,3 +51,11 @@ enableEmoji = false
 [permalinks]
   blog = '/blog/:slug/'
   products = '/products/:slug/'
+
+# Reuse the public Hala originals for responsive renditions without duplicating sources.
+[[module.mounts]]
+  source = 'assets'
+  target = 'assets'
+[[module.mounts]]
+  source = 'static/images/hala'
+  target = 'assets/hala'

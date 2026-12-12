@@ -1,286 +1,127 @@
 {{ define "main" }}
-
+{{ $ar := eq .Lang "ar" }}{{ $p := .Params }}{{ $gallery := hugo.Data.hala }}
 <style>
-  .ip-hero { position: relative; width: 100%; aspect-ratio: 16/9; overflow: hidden; background: var(--taupe); }
-  .ip-hero img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
-  .ip-hero-overlay {
-    position: absolute; top: 0; left: 0; right: 0; bottom: 0;
-    background: linear-gradient(to right, rgba(58,48,40,0.78) 0%, rgba(58,48,40,0.4) 45%, transparent 75%);
-    display: flex; align-items: center; justify-content: flex-start; padding: 0 6%;
-  }
-  .ip-hero-text { max-width: 420px; color: var(--pearl); text-align: left; }
-  .ip-hero-text h1 {
-    font-family: var(--font-heading);
-    font-size: 2.8rem;
-    color: var(--pearl);
-    margin-bottom: 0.5rem;
-    letter-spacing: 1px;
-  }
-  .ip-hero-text .tagline {
-    font-size: 1.2rem;
-    color: var(--blush);
-    font-style: italic;
-    margin-bottom: 0.5rem;
-  }
-  .ip-hero-text p {
-    font-size: 1rem;
-    color: var(--cream-dark);
-    line-height: 1.7;
-  }
-
-  /* Character intro */
-  .char-intro {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 3rem;
-    max-width: var(--max-width);
-    margin: 3rem auto;
-    padding: 0 2rem;
-    align-items: center;
-  }
-  .char-intro img {
-    width: 100%;
-    border-radius: 8px;
-  }
-  .char-intro .char-details h2 {
-    font-family: var(--font-heading);
-    font-size: 1.6rem;
-    color: var(--taupe);
-    border: none;
-    padding: 0;
-    margin-bottom: 1rem;
-  }
-  .char-intro .char-details p {
-    color: var(--greige);
-    line-height: 1.8;
-  }
-  .char-traits {
-    display: flex;
-    gap: 0.8rem;
-    flex-wrap: wrap;
-    margin-top: 1.2rem;
-  }
-  .char-traits span {
-    background: var(--cream-dark);
-    color: var(--greige);
-    padding: 0.4rem 1rem;
-    border-radius: 20px;
-    font-size: 0.82rem;
-    letter-spacing: 0.5px;
-  }
-
-  /* Costume variants */
-  .costume-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1.5rem;
-    max-width: var(--max-width);
-    margin: 0 auto 3rem;
-    padding: 0 2rem;
-  }
-  .costume-card {
-    background: var(--white);
-    border-radius: 8px;
-    overflow: hidden;
-    text-align: center;
-  }
-  .costume-card img {
-    width: 100%;
-    aspect-ratio: 3/4;
-    object-fit: contain;
-    background: var(--pearl);
-    padding: 1rem;
-  }
-  .costume-card .label {
-    padding: 0.8rem;
-    font-size: 0.85rem;
-    color: var(--greige);
-    letter-spacing: 0.5px;
-  }
-
-  /* Scene gallery */
-  .scene-gallery {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1.2rem;
-    max-width: var(--max-width);
-    margin: 0 auto 3rem;
-    padding: 0 2rem;
-  }
-  .scene-gallery img {
-    width: 100%;
-    aspect-ratio: 1/1;
-    object-fit: cover;
-    border-radius: 6px;
-    transition: transform 0.2s;
-  }
-  .scene-gallery img:hover { transform: scale(1.03); }
-
-  /* Merchandise */
-  .merch-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1.5rem;
-    max-width: var(--max-width);
-    margin: 0 auto 3rem;
-    padding: 0 2rem;
-  }
-  .merch-card {
-    background: var(--white);
-    border-radius: 8px;
-    overflow: hidden;
-    text-align: center;
-    transition: transform 0.2s, box-shadow 0.2s;
-  }
-  .merch-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 8px 24px rgba(58,48,40,0.1);
-  }
-  .merch-card img {
-    width: 100%;
-    aspect-ratio: 1/1;
-    object-fit: contain;
-    background: var(--pearl);
-    padding: 0.8rem;
-  }
-  .merch-card .label {
-    padding: 0.8rem;
-    font-size: 0.85rem;
-    color: var(--greige);
-  }
-
-  /* Emoji strip */
-  .emoji-strip {
-    max-width: 700px;
-    margin: 0 auto 3rem;
-    text-align: center;
-  }
-  .emoji-strip img {
-    width: 100%;
-    border-radius: 8px;
-  }
-
-  @media (max-width: 768px) {
-    .ip-hero { aspect-ratio: 4/3; }
-    .ip-hero-text h1 { font-size: 1.5rem; }
-    .ip-hero-text .tagline { font-size: 1rem; }
-    .ip-hero-text p { font-size: 0.85rem; }
-    .ip-hero-overlay { padding: 2rem 1.2rem; }
-    .char-intro { grid-template-columns: 1fr; gap: 1.5rem; }
-    .costume-grid, .scene-gallery, .merch-grid { grid-template-columns: repeat(2, 1fr); }
-  }
+.hala {--ink:#30261f;--wine:#7c3c27;color:var(--ink);font-size:1.055rem;line-height:1.65}
+.hala :is(h1,h2,h3){color:inherit;letter-spacing:normal;line-height:1.18;font-weight:normal;text-transform:none;text-wrap:balance}
+.hala h1 {font-size:clamp(2.45rem,5.8vw,5.2rem);margin:.3rem 0 1rem}
+.hala h2 {font-size:clamp(1.85rem,3.55vw,3.25rem);margin:0 0 .8rem}
+.hala h3 {font-size:1.35rem;margin:.5rem 0}
+.hala p{color:inherit;font-size:inherit;line-height:inherit;margin:0 0 1.35rem;max-width:67ch}
+.hala figure{margin:0}.hala img{display:block;width:100%;height:auto;border-radius:.65rem}
+.hala .wrap{width:min(90%,1140px);margin:auto;padding-block:clamp(2.6rem,6vw,5rem)}
+.hala .overline{font:600 .77rem/1.5 var(--font-body);letter-spacing:.14em;text-transform:uppercase;color:#f1ca97}
+[dir="rtl"] .hala .overline{letter-spacing:normal;font-size:.95rem}
+.hala .intro{color:#fffaf1;background:#362b23}.hala .intro .wrap{display:grid;grid-template-columns: .95fr 1.3fr;gap:4%;align-items:center}
+.hala .intro img{aspect-ratio:5/4;object-fit:cover;object-position:72% center}
+.hala .controls{display:flex;align-items:center;gap:.65rem 1.2rem;flex-wrap:wrap}
+.hala a:not(.pill){color:inherit;text-decoration:underline;text-underline-offset:.24em;font-weight:600}
+.hala .pill{background:var(--wine);color:white;border:0;border-radius:2rem;display:inline-block;font:600 .95rem/1.45 var(--font-body);padding:.82rem 1.2rem;cursor:pointer;letter-spacing:normal}
+.hala .intro .pill{background:#ffdfa9;color:#362b23}
+.hala a:focus-visible,.hala button:focus-visible{outline:3px solid #e09c43;outline-offset:4px}
+.hala .trio,.hala .goods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem}
+.hala .chapter{display:flex;align-items:baseline;gap:.8rem;margin-block:.95rem;color:#4b392e}
+.hala .chapter b{font-family:Georgia,serif;font-style:italic;color:var(--wine);font-size:1.45rem}
+.hala .race img{background:white;aspect-ratio:1;object-fit:contain}.hala .race .controls{margin-top:1.4rem}
+.hala .race input{width:100%;color:inherit;background:#fff;border:1px solid #96745c;padding:.6rem;border-radius:.3rem;font:inherit}
+.hala [hidden]{display:none!important}
+.hala .portrait{display:grid;grid-template-columns:1fr 1.55fr;gap:5%;align-items:center;border-top:1px solid #d4c6b5}
+.hala .portrait figcaption,.hala .goods figcaption,.hala .scenes figcaption{padding-block:.6rem;font-size:.94rem}
+.hala .scenes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1rem}
+.hala .gallery{background:#eee6d9}
+.hala .art {display:grid;grid-template-columns:1fr 2fr;align-items:center;gap:2rem;margin-top:1.8rem}
+.hala .goods{margin:1.65rem 0}.hala .goods img{aspect-ratio:1;object-fit:contain;background:white}
+.hala .questions{display:grid;grid-template-columns:1fr 1fr;gap:2rem;border-top:1px solid #d4c6b5;padding-top:1.5rem}
+.hala :is(section,div)[id]{scroll-margin-top:1rem}
+@media(max-width:760px){
+.hala .intro .wrap,.hala .portrait,.hala .questions,.hala .art{grid-template-columns:1fr;gap:1.2rem}
+.hala .intro .wrap{padding-block:1.75rem}.hala .intro img{aspect-ratio:16/9}
+.hala .race .trio{grid-template-columns:1fr;gap:.55rem}
+.hala .scenes,.hala .goods{grid-template-columns:repeat(2,minmax(0,1fr));gap:.9rem}
+.hala .looks{gap:.6rem}.hala .portrait>img,.hala .art>.expressions{width:min(100%,20rem);margin:auto}
+.hala .looks figcaption{font-size:.85rem}
+}
 </style>
-
-<!-- Hero -->
-<div class="ip-hero">
-  <img src="{{ "images/hala/hero_scene.png" | relURL }}" alt="Hala — Baby Saker Falcon">
-  <div class="ip-hero-overlay">
-    <div class="ip-hero-text">
-      <h1>{{ .Params.hero_title | default "Meet Hala" }}</h1>
-      <div class="tagline">"A little piece of home"</div>
-      <p>A baby Saker Falcon from Abu Dhabi. Serene, warm, and unmistakably Gulf — MUSE Studio's first original IP character.</p>
+<div class="hala">
+  <section class="intro">
+    <div class="wrap">
+      <div>
+        <span class="overline">{{ if $ar }}حكايات ميوز من أبوظبي{{ else }}MUSE stories · Abu Dhabi{{ end }}</span>
+        <h1>{{ $p.hero_title }}</h1>
+        <p>{{ .Description }}</p>
+        <div class="controls">
+          <a href="#race" class="pill">{{ if $ar }}اقرأ قصة السباق{{ else }}Read the race story{{ end }}</a>
+          <a href="#projects">{{ if $ar }}هدايا وتعاون{{ else }}Gifts and collaborations{{ end }}</a>
+        </div>
+      </div>
+      {{ partial "hala-img.html" (dict "file" "hero_scene.png" "eager" true "sizes" "(max-width:760px) 90vw, 54vw" "alt" (cond $ar "هلا في ساحة مسجد وقت الغروب" "Hala in a mosque courtyard in golden light")) }}
     </div>
-  </div>
-</div>
-
-<!-- Character Introduction -->
-<h2 class="section-title">Character Profile</h2>
-<div class="section-line"></div>
-<div class="char-intro">
-  <img src="{{ "images/hala/hala_main_3d.jpg" | relURL }}" alt="Hala 3D render">
-  <div class="char-details">
-    <h2>Hala (هلا)</h2>
-    <p>In Arabic, "Hala" means welcome — a greeting of warmth. She is a baby Saker Falcon, the noble raptor of the Arabian Peninsula, reimagined as a plump, gentle character in traditional Emirati dress.</p>
-    <p>Hala doesn't speak. But her quiet presence radiates home, comfort, and a pride that needs no words. She embodies the spirit of Gulf hospitality — an invitation to slow down and belong.</p>
-    <div class="char-traits">
-      <span>Serene</span>
-      <span>Warm</span>
-      <span>Gentle</span>
-      <span>Proud</span>
-      <span>Cozy</span>
+  </section>
+  <section class="race wrap" id="race">
+    <h2>{{ $p.story }}</h2>
+    <p>{{ $p.story_intro }}</p>
+    <div class="trio">
+      {{ range $i,$pic := $gallery.story }}
+        {{ $panel := index $p.panels $i }}
+        <figure>
+          {{ partial "hala-img.html" (dict "file" $pic "alt" (index $panel 0) "sizes" "(max-width:760px) 90vw, 365px") }}
+          <figcaption class="chapter"><b aria-hidden="true">0{{ add $i 1 }}</b><span>{{ index $panel 1 }}</span></figcaption>
+        </figure>
+      {{ end }}
     </div>
-  </div>
+    <div class="controls">
+      <button hidden class="pill" type="button" data-copy-story>{{ if $ar }}انسخ رابط القصة{{ else }}Copy story link{{ end }}</button>
+      <a href="{{ $gallery.post }}" rel="noopener">{{ if $ar }}شاهد القصة على إنستغرام{{ else }}View on Instagram{{ end }} ↗</a>
+      <span role="status"></span>
+      <input hidden readonly dir="ltr" value="{{ .Permalink }}#race" aria-label="{{ if $ar }}رابط القصة{{ else }}Story link{{ end }}">
+    </div>
+  </section>
+  <section class="portrait wrap" id="character">
+    {{ partial "hala-img.html" (dict "file" "hala_main_3d.jpg" "alt" (cond $ar "هلا مغمضة العينين وتضم جناحيها" "Hala with her eyes closed and wings folded")) }}
+    <div>
+      <h2>{{ $p.portrait }}</h2><p>{{ $p.portrait_copy }}</p>
+      <div class="trio looks">{{ range $i,$pic := $gallery.looks }}
+        {{ $label := index $p.looks $i }}
+        <figure>{{ partial "hala-img.html" (dict "file" $pic "alt" $label "sizes" "(max-width:760px) 28vw, 200px") }}<figcaption>{{ $label }}</figcaption></figure>
+      {{ end }}</div>
+    </div>
+  </section>
+  <section class="gallery">
+    <div class="wrap">
+      <h2>{{ if $ar }}من عالم هلا{{ else }}Hala’s world{{ end }}</h2>
+      <div class="scenes">{{ range $i,$pic := $gallery.scenes }}
+        {{ $label := index $p.scenes $i }}
+        <figure>{{ partial "hala-img.html" (dict "file" $pic "alt" $label "sizes" "(max-width:760px) 44vw, 220px") }}<figcaption>{{ $label }}</figcaption></figure>
+      {{ end }}</div>
+      <div class="art">
+        {{ partial "hala-img.html" (dict "file" "emoji_pack.png" "class" "expressions" "alt" (cond $ar "تعابير وجه هلا" "Hala’s expressions")) }}
+        {{ partial "hala-img.html" (dict "file" "hala_three_views.jpg" "sizes" "(max-width:760px) 90vw, 740px" "alt" (cond $ar "رسم هلا من الأمام والجانب والخلف" "Hala from the front, side and back")) }}
+      </div>
+    </div>
+  </section>
+  <section class="wrap" id="projects">
+    <h2>{{ $p.project }}</h2><p>{{ $p.project_copy }}</p>
+    <div class="goods">{{ range $i,$pic := $gallery.merch }}
+      {{ $label := index $p.merch $i }}
+      <figure>{{ partial "hala-img.html" (dict "file" $pic "alt" $label "sizes" "(max-width:760px) 44vw, 360px") }}<figcaption>{{ $label }}</figcaption></figure>
+    {{ end }}</div>
+    <div class="questions">
+      {{ range $p.faq }}<div><h3>{{ index . 0 }}</h3><p>{{ index . 1 }}</p></div>{{ end }}
+    </div>
+    <div class="controls">
+      <a class="pill" href="{{ partial "wa-url.html" . }}">{{ if $ar }}ناقش مشروع هلا عبر واتساب{{ else }}Discuss Hala on WhatsApp{{ end }}</a>
+      <a href="{{ "custom/" | relLangURL }}">{{ if $ar }}استخدم شخصية علامتك{{ else }}Use your own mascot{{ end }}</a>
+      <a href="{{ "collaboration/" | relLangURL }}">{{ if $ar }}خيارات التعاون{{ else }}Collaboration options{{ end }}</a>
+    </div>
+  </section>
 </div>
-
-<!-- Costume Variants -->
-<h2 class="section-title">Kandura Collection</h2>
-<div class="section-line"></div>
-<div class="costume-grid">
-  <div class="costume-card">
-    <img src="{{ "images/hala/hala_kandura_white.png" | relURL }}" alt="Hala — White Kandura" loading="lazy">
-    <div class="label">Classic White Kandura</div>
-  </div>
-  <div class="costume-card">
-    <img src="{{ "images/hala/hala_kandura_plain.png" | relURL }}" alt="Hala — Formal Edition" loading="lazy">
-    <div class="label">Formal Edition</div>
-  </div>
-  <div class="costume-card">
-    <img src="{{ "images/hala/hala_kandura_red_check.png" | relURL }}" alt="Hala — Saudi Ghutra" loading="lazy">
-    <div class="label">Red Check Ghutra</div>
-  </div>
-</div>
-
-<!-- Scene Gallery -->
-<h2 class="section-title">Scene Gallery</h2>
-<div class="section-line"></div>
-<div class="scene-gallery">
-  <img src="{{ "images/hala/scenes/scene_courtyard.png" | relURL }}" alt="Hala in Marble Courtyard" loading="lazy">
-  <img src="{{ "images/hala/scenes/scene_coffee.png" | relURL }}" alt="Hala Arabic Coffee Ceremony" loading="lazy">
-  <img src="{{ "images/hala/scenes/scene_souq.png" | relURL }}" alt="Hala in the Spice Souq" loading="lazy">
-  <img src="{{ "images/hala/scenes/scene_rainy_window.png" | relURL }}" alt="Hala — Rainy Day Reverie" loading="lazy">
-  <img src="{{ "images/hala/scenes/scene_plush_pile.png" | relURL }}" alt="Hala — Hide in Plush Pile" loading="lazy">
-  <img src="{{ "images/hala/hala_main_3d.jpg" | relURL }}" alt="Hala — Studio Portrait" loading="lazy">
-</div>
-
-<!-- Emoji Pack -->
-<h2 class="section-title">Expression Pack</h2>
-<div class="section-line"></div>
-<div class="emoji-strip">
-  <img src="{{ "images/hala/emoji_pack.png" | relURL }}" alt="Hala Emoji Pack — 6 expressions" loading="lazy">
-</div>
-
-<!-- Merchandise -->
-<h2 class="section-title">Merchandise Lineup</h2>
-<div class="section-line"></div>
-<div class="merch-grid">
-  <div class="merch-card">
-    <img src="{{ "images/hala/mockups/mockup_blindbox.png" | relURL }}" alt="Hala Blind Box" loading="lazy">
-    <div class="label">Blind Box Series</div>
-  </div>
-  <div class="merch-card">
-    <img src="{{ "images/hala/mockups/mockup_plush.png" | relURL }}" alt="Hala Plush Toy" loading="lazy">
-    <div class="label">Plush Toy</div>
-  </div>
-  <div class="merch-card">
-    <img src="{{ "images/hala/mockups/mockup_keychain.png" | relURL }}" alt="Hala Keychain" loading="lazy">
-    <div class="label">{{ if eq .Lang "ar" }}تعليقة مفاتيح من القطيفة{{ else }}Plush Keychain{{ end }}</div>
-  </div>
-  <div class="merch-card">
-    <img src="{{ "images/hala/mockups/mockup_phonecase.png" | relURL }}" alt="Hala Phone Case" loading="lazy">
-    <div class="label">Phone Case</div>
-  </div>
-  <div class="merch-card">
-    <img src="{{ "images/hala/mockups/mockup_totebag.png" | relURL }}" alt="Hala Tote Bag" loading="lazy">
-    <div class="label">{{ if eq .Lang "ar" }}حقيبة قماشية{{ else }}Canvas Tote Bag{{ end }}</div>
-  </div>
-  <div class="merch-card">
-    <img src="{{ "images/hala/mockups/mockup_stickers.png" | relURL }}" alt="Hala Stickers" loading="lazy">
-    <div class="label">Sticker Set</div>
-  </div>
-</div>
-
-<!-- Three Views -->
-<h2 class="section-title">Production Blueprint</h2>
-<div class="section-line"></div>
-<div style="max-width: 900px; margin: 0 auto 3rem; padding: 0 2rem;">
-  <img src="{{ "images/hala/hala_three_views.jpg" | relURL }}" alt="Hala — Three View Blueprint" style="width:100%; border-radius: 8px;" loading="lazy">
-</div>
-
-<!-- CTA -->
-<div class="about-banner">
-  <h2>Interested in Hala?</h2>
-  <p>Whether you're a retailer, event planner, or brand looking for a co-branded character — Hala is ready to represent the warmth of the Gulf in your next project.</p>
-  <a href="{{ partial "wa-url.html" . }}" class="cta">{{ if eq .Lang "ar" }}تواصل معنا{{ else }}Get in Touch{{ end }}</a>
-</div>
-
+<script>
+(()=>{
+ const button=document.querySelector('[data-copy-story]'),input=button.parentNode.querySelector('input'),status=button.parentNode.querySelector('[role=status]');
+ button.hidden=false;
+ button.addEventListener('click',async()=>{
+    try{await navigator.clipboard.writeText(input.value);input.hidden=true;status.textContent={{ if $ar }}"تم نسخ الرابط"{{ else }}"Link copied"{{ end }};}
+    catch{input.hidden=false;input.select();status.textContent={{ if $ar }}"انسخ الرابط المحدد"{{ else }}"Copy the selected link"{{ end }};}
+ });
+})();
+</script>
 {{ end }}

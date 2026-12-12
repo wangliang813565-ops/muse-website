@@ -1,0 +1,10 @@
+{{- $original := resources.Get (printf "hala/%s" .) -}}
+{{- if not $original }}{{ errorf "Missing Hala source %q" . }}{{ end -}}
+{{- $stem := printf "images/hala-web/%s" (strings.TrimSuffix (path.Ext .) .) -}}
+{{- $small := $original.Resize "400x webp q83" | resources.Copy (printf "%s-400.webp" $stem) -}}
+{{- $wide := $original.Resize "768x webp q84" | resources.Copy (printf "%s-768.webp" $stem) -}}
+{{- $full := $wide -}}
+{{- if in (slice "hero_scene.png" "hala_three_views.jpg" "emoji_pack.png") . -}}
+  {{- $full = $original.Resize "1440x webp q85" | resources.Copy (printf "%s-1440.webp" $stem) -}}
+{{- end -}}
+{{- return (dict "small" $small "wide" $wide "full" $full) -}}

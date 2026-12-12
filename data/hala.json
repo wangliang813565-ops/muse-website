@@ -1,0 +1,28 @@
+{
+  "story": [
+    "steps/step1-design.png",
+    "steps/step2-concept.png",
+    "steps/step3-prototype.png"
+  ],
+  "looks": [
+    "hala_kandura_white.png",
+    "hala_kandura_plain.png",
+    "hala_kandura_red_check.png"
+  ],
+  "scenes": [
+    "scenes/scene_courtyard.png",
+    "scenes/scene_coffee.png",
+    "scenes/scene_souq.png",
+    "scenes/scene_rainy_window.png",
+    "scenes/scene_plush_pile.png"
+  ],
+  "merch": [
+    "mockups/mockup_blindbox.png",
+    "mockups/mockup_plush.png",
+    "mockups/mockup_keychain.png",
+    "mockups/mockup_phonecase.png",
+    "mockups/mockup_totebag.png",
+    "mockups/mockup_stickers.png"
+  ],
+  "post": "https://www.instagram.com/p/Dg2KlLalMar/"
+}

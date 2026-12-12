@@ -1,0 +1,2 @@
+{{- $m := partialCached "hala-photo.html" .file .file -}}
+<img src="{{ $m.wide.RelPermalink }}" srcset="{{ $m.small.RelPermalink }} 400w, {{ $m.wide.RelPermalink }} 768w{{ if gt $m.full.Width 768 }}, {{ $m.full.RelPermalink }} 1440w{{ end }}" sizes="{{ .sizes | default "(max-width: 680px) 92vw, (max-width: 1199px) 31vw, 380px" }}" alt="{{ .alt }}" width="{{ $m.wide.Width }}" height="{{ $m.wide.Height }}"{{ with .class }} class="{{ . }}"{{ end }}{{ if .eager }} fetchpriority="high"{{ else }} loading="lazy" decoding="async"{{ end }}>

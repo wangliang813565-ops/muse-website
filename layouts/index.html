@@ -14,6 +14,7 @@
     background: var(--taupe);
   }
   .hala-spotlight-img {
+    object-position:72% center;
     width: 100%;
     height: 100%;
     object-fit: cover;
@@ -242,13 +243,13 @@
 
 <!-- Hala IP Spotlight -->
 <div class="hala-spotlight">
-  <img src="{{ "images/hala/hero_scene.png" | relURL }}" alt="Hala — Baby Saker Falcon" class="hala-spotlight-img" loading="lazy">
+  {{ partial "hala-img.html" (dict "file" "hero_scene.png" "alt" (cond (eq .Lang "ar") "هلا في الساحة" "Hala in the courtyard") "sizes" "(max-width:768px) 100vw, 50vw" "class" "hala-spotlight-img") }}
   <div class="hala-spotlight-text">
     <div class="tagline">{{ if eq .Lang "ar" }}شخصية أصلية من MUSE{{ else }}MUSE Original IP{{ end }}</div>
-    <h2>{{ if eq .Lang "ar" }}تعرّف إلى هالا{{ else }}Meet Hala{{ end }}</h2>
+    <h2>{{ if eq .Lang "ar" }}تعرّف إلى هلا{{ else }}Meet Hala{{ end }}</h2>
     <div class="subtitle">{{ if eq .Lang "ar" }}«قطعة صغيرة من الوطن»{{ else }}"A little piece of home"{{ end }}</div>
-    <p>{{ if eq .Lang "ar" }}هالا شخصية صقر حر صغير من أبوظبي ابتكرتها MUSE بالزي الإماراتي التقليدي.{{ else }}Hala is MUSE’s original baby Saker Falcon from Abu Dhabi, dressed in traditional Emirati clothing.{{ end }}</p>
-    <a href="{{ "hala/" | relLangURL }}" class="cta-outline">{{ if eq .Lang "ar" }}اكتشف هالا{{ else }}Discover Hala{{ end }}</a>
+    <p>{{ if eq .Lang "ar" }}هلا صقر صغير من أبوظبي والأخت الصغرى في حكايات ميوز. تحدّتها أختها في سباق، فأمسكت بالقلم.{{ else }}Hala is MUSE’s little falcon from Abu Dhabi. Her big sister challenged her to a race. Hala reached for a pencil.{{ end }}</p>
+    <a href="{{ "hala/" | relLangURL }}#race" class="cta-outline">{{ if eq .Lang "ar" }}اقرأ قصة السباق{{ else }}Read the race story{{ end }}</a>
   </div>
 </div>
 
@@ -257,7 +258,7 @@
 <div class="section-line"></div>
 <div class="ip-services">
   <div class="ip-service-card">
-    <img src="{{ "images/hala/collab/hala-cacao-master.png" | relURL }}" alt="IP Collaboration" loading="lazy">
+    {{ partial "hala-img.html" (dict "file" "collab/hala-cacao-master.png" "alt" (cond (eq .Lang "ar") "هلا مع هدية شوكولاتة" "Hala with a chocolate gift") "sizes" "(max-width:768px) 92vw, 32vw") }}
     <div class="ip-service-overlay">
       <h3>{{ if eq .Lang "ar" }}التعاون في تصميم الشخصيات{{ else }}IP Collaboration{{ end }}</h3>
       <p>{{ if eq .Lang "ar" }}صناديق مفاجآت وشخصيات تجمع بين علامتين.{{ else }}Co-branded blind boxes and themed character crossovers for your brand.{{ end }}</p>
@@ -265,15 +266,15 @@
     </div>
   </div>
   <div class="ip-service-card">
-    <img src="{{ "images/hala/mockups/mockup_blindbox.png" | relURL }}" alt="Hala IP Licensing" loading="lazy">
+    {{ partial "hala-img.html" (dict "file" "mockups/mockup_blindbox.png" "alt" (cond (eq .Lang "ar") "هلا في علبة هدية" "Hala in a gift box") "sizes" "(max-width:768px) 92vw, 32vw") }}
     <div class="ip-service-overlay">
-      <h3>{{ if eq .Lang "ar" }}ترخيص شخصية هالا{{ else }}Hala IP Licensing{{ end }}</h3>
-      <p>{{ if eq .Lang "ar" }}ناقش استخدام هالا في الحملات والمنتجات ومساحات العرض في الخليج.{{ else }}Marketing license, brand collab, product license, space license — across GCC.{{ end }}</p>
-      <a href="{{ "hala/" | relLangURL }}">{{ if eq .Lang "ar" }}تعرّف إلى هالا &larr;{{ else }}Explore &rarr;{{ end }}</a>
+      <h3>{{ if eq .Lang "ar" }}ترخيص شخصية هلا{{ else }}Hala IP Licensing{{ end }}</h3>
+      <p>{{ if eq .Lang "ar" }}ناقش استخدام هلا في الحملات والمنتجات ومساحات العرض في الخليج.{{ else }}Marketing license, brand collab, product license, space license — across GCC.{{ end }}</p>
+      <a href="{{ "hala/" | relLangURL }}#projects">{{ if eq .Lang "ar" }}ناقش مشروعاً &larr;{{ else }}Explore Hala gifts &rarr;{{ end }}</a>
     </div>
   </div>
   <div class="ip-service-card">
-    <img src="{{ "images/hala/merch/keychain.jpg" | relURL }}" alt="Custom Merchandise" loading="lazy">
+    {{ partial "hala-img.html" (dict "file" "merch/keychain.jpg" "alt" (cond (eq .Lang "ar") "تعليقة مفاتيح بشخصية مصمّمة" "Character keychain") "sizes" "(max-width:768px) 92vw, 32vw") }}
     <div class="ip-service-overlay">
       <h3>{{ if eq .Lang "ar" }}منتجات مخصصة{{ else }}Custom Merchandise{{ end }}</h3>
       <p>{{ if eq .Lang "ar" }}تعليقات مفاتيح وحقائب قماشية وأكواب ومجسّمات بهوية علامتك.{{ else }}From concept to delivery — keychains, tote bags, mugs, figures, and more.{{ end }}</p>
@@ -283,14 +284,14 @@
 </div>
 
 <!-- Scene Gallery Strip -->
-<h2 class="section-title">{{ if eq .Lang "ar" }}مشاهد من عالم هالا{{ else }}Scenes from Hala's World{{ end }}</h2>
+<h2 class="section-title">{{ if eq .Lang "ar" }}مشاهد من عالم هلا{{ else }}Scenes from Hala's World{{ end }}</h2>
 <div class="section-line"></div>
 <div class="scene-strip">
-  <img src="{{ "images/hala/scenes/scene_courtyard.png" | relURL }}" alt="Marble Courtyard" loading="lazy">
-  <img src="{{ "images/hala/scenes/scene_coffee.png" | relURL }}" alt="Arabic Coffee Ceremony" loading="lazy">
-  <img src="{{ "images/hala/scenes/scene_souq.png" | relURL }}" alt="The Spice Souq" loading="lazy">
-  <img src="{{ "images/hala/scenes/scene_rainy_window.png" | relURL }}" alt="Rainy Day Reverie" loading="lazy">
-  <img src="{{ "images/hala/scenes/scene_plush_pile.png" | relURL }}" alt="Plush Pile" loading="lazy">
+  {{ partial "hala-img.html" (dict "file" "scenes/scene_courtyard.png" "alt" (cond (eq .Lang "ar") "في الساحة الرخامية" "In the marble courtyard") "sizes" "(max-width:768px) 48vw, 20vw") }}
+  {{ partial "hala-img.html" (dict "file" "scenes/scene_coffee.png" "alt" (cond (eq .Lang "ar") "وقت القهوة" "Coffee time") "sizes" "(max-width:768px) 48vw, 20vw") }}
+  {{ partial "hala-img.html" (dict "file" "scenes/scene_souq.png" "alt" (cond (eq .Lang "ar") "في سوق التوابل" "At the spice souq") "sizes" "(max-width:768px) 48vw, 20vw") }}
+  {{ partial "hala-img.html" (dict "file" "scenes/scene_rainy_window.png" "alt" (cond (eq .Lang "ar") "المطر خلف النافذة" "Rain at the window") "sizes" "(max-width:768px) 48vw, 20vw") }}
+  {{ partial "hala-img.html" (dict "file" "scenes/scene_plush_pile.png" "alt" (cond (eq .Lang "ar") "بين الدمى المحشوّة" "Hiding among the plush toys") "sizes" "(max-width:768px) 48vw, 20vw") }}
 </div>
 
 <!-- Product Showcase -->

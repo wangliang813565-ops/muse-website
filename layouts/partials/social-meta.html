@@ -12,6 +12,13 @@
   {{- $photo = $item.image -}}
   {{- $alt = printf "%s · %s" (index $item $.Lang) (index . 0) -}}
 {{- end -}}
+{{- if and .IsSection (eq .Section "hala") -}}
+  {{- $hero := resources.Get "hala/hero_scene.png" -}}
+  {{- $share := $hero.Resize "1200x jpg q86" | resources.Copy "images/hala-web/hala-share.jpg" -}}
+  {{- $media = dict "full" $share -}}
+  {{- $photo = $share.RelPermalink -}}
+  {{- $alt = cond (eq .Lang "ar") "هلا في الساحة وقت الغروب" "Hala in the courtyard in golden light" -}}
+{{- end -}}
 {{- if and (not $photo) .IsHome -}}
   {{- $photo = "/images/hero-seaside-wide.jpg" -}}
 {{- else if and (not $photo) (or .IsSection (eq .Section "locations")) -}}

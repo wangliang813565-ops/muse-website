@@ -44,6 +44,15 @@
     {{ end }}
   {{ end }}
   {{ $page = merge $page (dict "about" $item "mainEntity" (dict "@id" (printf "%s#item" .Permalink))) }}
+{{ else if and (eq .Section "hala") .IsSection }}
+  {{ $character := dict "@type" "Thing" "@id" (absURL "hala/#character") "name" "Hala" "alternateName" (slice "هلا" "هالا") "description" .Description "image" (absURL "images/hala-web/hala_main_3d-768.webp") }}
+  {{ $images := slice }}
+  {{ range hugo.Data.hala.story }}
+    {{ $pic := partialCached "hala-photo.html" . . }}
+    {{ $images = $images | append $pic.wide.Permalink }}
+  {{ end }}
+  {{ $story := dict "@type" "CreativeWork" "@id" (printf "%s#race" .Permalink) "url" (printf "%s#race" .Permalink) "name" .Params.story "about" (dict "@id" (absURL "hala/#character")) "author" $org "inLanguage" .Lang "description" .Params.story_intro "image" $images }}
+  {{ $page = merge $page (dict "@type" "WebPage" "mainEntity" $character "hasPart" $story "relatedLink" hugo.Data.hala.post "dateModified" (.Lastmod.Format "2006-01-02")) }}
 {{ else if and .IsPage (eq .RelPermalink (relLangURL "about/")) }}
   {{ $page = merge $page (dict "@type" "AboutPage" "mainEntity" $org) }}
 {{ else if and (eq .Section "locations") .IsPage }}
