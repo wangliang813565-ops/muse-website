@@ -13,7 +13,7 @@ Designer toys have always borrowed from pop culture, but food-themed collectible
 
 The premise is delightfully simple: each character in the series personifies a food category. There is the **Sweet Beast**, whose frosting-like crown and pastel colourway suggest a creature born from a bakery window. Its counterpart, the **Savory Beast**, comes in warmer, earthier tones — think toasted sesame, golden crust, the deep amber of slow-cooked caramel. Together they form a yin-and-yang of culinary design that feels both whimsical and oddly sophisticated.
 
-![Tales of the Sweet and Savory Beasts Blind Box](/static/images/hx50900-beast-story-whitbg.jpg)
+![Tales of the Sweet and Savory Beasts Blind Box](/images/hx50900-beast-story-whitbg.jpg)
 
 ## The Design Language
 

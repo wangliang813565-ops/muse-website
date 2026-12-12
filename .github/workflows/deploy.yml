@@ -21,6 +21,8 @@ defaults:
 jobs:
   build:
     runs-on: ubuntu-latest
+    outputs:
+      changed_urls: ${{ steps.changes.outputs.urls }}
     env:
       HUGO_VERSION: 0.159.2
     steps:
@@ -46,6 +48,22 @@ jobs:
           TZ: Asia/Dubai
         run: hugo --gc --minify --baseURL "${{ steps.pages.outputs.base_url }}/"
 
+      - name: Compare published pages in both languages
+        id: changes
+        if: github.event_name == 'push'
+        continue-on-error: true
+        env:
+          BEFORE: ${{ github.event.before }}
+          HUGO_ENVIRONMENT: production
+          TZ: Asia/Dubai
+          SITE_URL: ${{ steps.pages.outputs.base_url }}
+        run: |
+          previous=$(mktemp -d)
+          git archive "$BEFORE" | tar -x -C "$previous"
+          hugo --source "$previous" --minify --baseURL "$SITE_URL/" --destination "$previous/public"
+          urls=$(python3 scripts/indexnow_changes.py "$previous/public" public)
+          echo "urls=$urls" >> "$GITHUB_OUTPUT"
+
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
@@ -64,17 +82,19 @@ jobs:
 
       - name: Notify IndexNow (Bing + Yandex + Microsoft AI Search)
         if: success() && github.ref == 'refs/heads/main'
+        env:
+          URLS: ${{ needs.build.outputs.changed_urls }}
         run: |
           KEY="d935af2161e6d47a33c5e7d056cdc59f"
           HOST="toys.aimuse.ae"
-          # Pull sitemap URLs (max 10K per IndexNow request, we send up to 100 critical URLs)
-          URLS=$(curl -s "https://$HOST/en/sitemap.xml" | grep -oE '<loc>[^<]+' | sed 's|<loc>||' | head -100 | jq -R . | jq -c -s .) || true
+          # Send only the changed URLs after the Pages deployment succeeds.
           if [ -z "$URLS" ] || [ "$URLS" = "[]" ]; then
-            URLS='["https://toys.aimuse.ae/"]'
+            echo "No changed URLs supplied. Skipping IndexNow."
+            exit 0
           fi
           BODY=$(jq -n --arg host "$HOST" --arg key "$KEY" --arg loc "https://$HOST/$KEY.txt" --argjson urls "$URLS" \
             '{host: $host, key: $key, keyLocation: $loc, urlList: $urls}')
-          echo "Submitting $(echo $URLS | jq length) URLs to IndexNow..."
+          echo "Submitting $(jq length <<< "$URLS") changed URLs to IndexNow, including $(jq '[.[] | select(startswith("https://toys.aimuse.ae/ar/"))] | length' <<< "$URLS") Arabic URLs"
           curl -fsSL -X POST 'https://api.indexnow.org/indexnow' \
             -H 'Content-Type: application/json' \
             -d "$BODY" \

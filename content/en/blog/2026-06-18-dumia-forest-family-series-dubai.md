@@ -13,7 +13,7 @@ The Dumia universe has always been about storytelling — each series a new chap
 
 The Forest Family Series features a cast of woodland-inspired vinyl plush figures, each designed as part of an extended forest-dwelling family. There is the wise elder raccoon who carries a lantern through twilight groves, the curious fox cub clutching an acorn twice the size of its paw, and the gentle bear mother whose expression alone tells you she has seen many seasons pass. These are not standalone collectibles — they are characters that live in relation to one another, and that is precisely what makes this series feel different.
 
-![Dumia Forest Family Series Blind Box](/static/images/sl40900-forest-family-whitbg.jpg)
+![Dumia Forest Family Series Blind Box](/images/sl40900-forest-family-whitbg.jpg)
 
 ## The Craft of Vinyl Plush
 
