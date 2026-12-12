@@ -17,16 +17,21 @@
         <h3>{{ $name }}</h3>
         <bdi dir="ltr">{{ $code }}</bdi>
         <dl>
-          <dt>{{ if $ar }}مقاس القطعة{{ else }}Item size{{ end }}</dt><dd>{{ $item.size }} {{ if $ar }}سم{{ else }}cm{{ end }}</dd>
+          {{ with $item.size }}<dt>{{ if $ar }}مقاس القطعة{{ else }}Item size{{ end }}</dt><dd>{{ $item.size }} {{ if $ar }}سم{{ else }}cm{{ end }}</dd>{{ end }}
           {{ with $item.box }}<dt>{{ if $ar }}أبعاد العلبة بالسنتيمتر{{ else }}Individual box in cm{{ end }}</dt><dd><bdi dir="ltr">{{ . }}</bdi></dd>{{ end }}
+          {{ if not $item.request_only }}
           <dt>{{ if $ar }}عدد القطع في علبة العرض{{ else }}Pieces per display{{ end }}</dt><dd>{{ $item.display }}</dd>
           <dt>{{ if $ar }}عدد القطع في الكرتون{{ else }}Pieces per carton{{ end }}</dt><dd>{{ $item.carton }}</dd>
+          {{ end }}
         </dl>
+        {{ if $item.request_only }}<p>{{ if $ar }}اطلب صورة ملصق الدفعة لتأكيد عدد القطع في علبة العرض والكرتون قبل حساب الإجمالي.{{ else }}Ask for a photo of the batch label to confirm pieces per display and carton before calculating a total.{{ end }}</p>{{ end }}
         {{ if not $item.box }}<p>{{ if $ar }}اطلب مقاس العبوة قبل تخطيط مساحة العرض.{{ else }}Ask for the packed dimensions before planning shelf space.{{ end }}</p>{{ end }}
         <a class="series-quote" href="{{ partial "wa-url.html" (dict "Lang" $page.Lang "Site" $page.Site "Permalink" $page.Permalink "Params" (dict "cta_message" $msg)) }}">{{ if $ar }}اسأل عبر واتساب عن{{ else }}Ask on WhatsApp about{{ end }} <bdi>{{ $code }}</bdi> ↗</a>
       </div>
     </section>
   {{ end }}
-  <p><a href="{{ "guides/blind-box-display-packs/" | relLangURL }}#{{ index .Params.series_codes 0 }}">{{ if $ar }}قارن تعبئة هذا الصنف مع بقية الأصناف واحسب الكميات{{ else }}Compare this code with other display packs and calculate quantities{{ end }}</a></p>
+  {{ $pack := index .Params.series_codes 0 }}
+  {{ if (index hugo.Data.series $pack).request_only }}{{ $pack = "pack-guide" }}{{ end }}
+  <p><a href="{{ "guides/blind-box-display-packs/" | relLangURL }}#{{ $pack }}">{{ if $ar }}قارن تعبئة هذا الصنف مع بقية الأصناف واحسب الكميات{{ else }}Compare this code with other display packs and calculate quantities{{ end }}</a></p>
   <p><a href="{{ "locations/blind-box-wholesale-dubai-uae/" | relLangURL }}">{{ if $ar }}تشتري لمتجر في الإمارات؟ راجع خطوات طلب الجملة وحساب الكميات.{{ else }}Buying for a UAE shop? Check wholesale order quantities and delivery details.{{ end }}</a></p>
 </section>

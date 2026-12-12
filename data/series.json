@@ -307,5 +307,66 @@
     "carton": 72,
     "box": "17 × 12 × 6",
     "image": "/images/series/mt30600.jpg"
+  },
+  "TE41000": {
+    "en": "Aria Snow Whisper vinyl plush",
+    "ar": "دمية آريا سنو ويسبر من الفينيل والقطيفة",
+    "caption": {
+      "en": "A winged character hovers above four hooded figures on a sofa.",
+      "ar": "شخصية مجنّحة فوق أربع دمى بأغطية رأس على أريكة."
+    },
+    "size": 17,
+    "display": 4,
+    "carton": 36,
+    "box": "13 × 10.5 × 17",
+    "image": "/images/series/te41000.jpg"
+  },
+  "TE50100": {
+    "en": "Aria Snow Whisper crossbody bag",
+    "ar": "حقيبة كتف آريا سنو ويسبر",
+    "caption": {
+      "en": "Five star-shaped bags with character faces and strings of beads.",
+      "ar": "خمس حقائب على شكل نجوم بوجوه شخصيات وسلاسل من الخرز."
+    },
+    "size": 20,
+    "display": 4,
+    "carton": 36,
+    "box": "20 × 9 × 20",
+    "image": "/images/series/te50100.jpg"
+  },
+  "TE50300": {
+    "en": "Dumia Aria handheld mirror",
+    "ar": "مرآة يد دوميا آريا",
+    "caption": {
+      "en": "A pink long-eared design above four mirrors with plush handles.",
+      "ar": "تصميم وردي بأذنين طويلتين فوق أربع مرايا بمقابض مغطاة بالقطيفة."
+    },
+    "size": 21,
+    "display": 4,
+    "carton": 72,
+    "box": "10 × 8 × 20",
+    "image": "/images/series/te50300.jpg"
+  },
+  "AI51000": {
+    "en": "LULUYA Stress Release Duck",
+    "ar": "بطّة لولويا من سلسلة Stress Release Duck",
+    "caption": {
+      "en": "Orange beaks and feet stand out against a circle of pastel and black plush costumes.",
+      "ar": "مناقير وأقدام برتقالية وسط حلقة من أزياء القطيفة بألوان فاتحة وأسود."
+    },
+    "display": 6,
+    "carton": 108,
+    "image": "/images/series/ai51000.jpg"
+  },
+  "AI50800": {
+    "en": "LULUYA AI blind box",
+    "ar": "علبة مفاجآت لولويا الذكية",
+    "caption": {
+      "en": "A duck in a bee costume above the park bench, scooter and shopping trolley.",
+      "ar": "بطّة بزيّ نحلة فوق مقعد الحديقة والدرّاجة وعربة التسوّق."
+    },
+    "size": 15,
+    "request_only": true,
+    "image": "/images/series/ai50800.jpg"
   }
 }

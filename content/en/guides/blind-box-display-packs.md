@@ -1,12 +1,13 @@
 ---
 title: "Dumia and Cloud Elf blind boxes: display packs and cartons"
-description: "Compare 24 collectible codes by photo, size, display pack and carton. Plan whole displays for a Dubai or GCC shop and request a quote by code."
+description: "Compare Dumia, Aria and LULUYA codes by photo, size, display pack and carton. Plan whole displays for a Dubai or GCC shop and request a quote by code."
 date: 2026-12-12T19:27:00+04:00
+lastmod: 2026-12-12T19:42:00+04:00
 layout: buying-guide
 translationKey: blind-box-display-packs
 pack_catalogue: true
-series_codes: ["HX50800","TE50700","XK50500","XK50700","YW41200","HX50300","HX41200","HX40900","XK40800","XK40900","ZX50700","NY50700","NY50800","HX50920","MR50900","TE50830","HX41100","SL40900","MT41200","MT40800","HX31200","HX40200","MT30300","MT30600"]
-summary: "For 25 pieces of Dumia Fairyland Grove, five displays of six give you 30 pieces. For 25 Miracle Park pieces, seven displays of four give you 28. Both list 36 pieces per carton. Use the photos and codes to compare 24 options for your shop."
+series_codes: ["HX50800","TE50700","XK50500","XK50700","YW41200","HX50300","HX41200","HX40900","XK40800","XK40900","ZX50700","NY50700","NY50800","HX50920","MR50900","TE50830","HX41100","SL40900","MT41200","MT40800","HX31200","HX40200","MT30300","MT30600","TE41000","TE50100","TE50300","AI51000"]
+summary: "For 25 pieces of Dumia Fairyland Grove, five displays of six give you 30 pieces. For 25 Miracle Park pieces, seven displays of four give you 28. Both list 36 pieces per carton. Use the photos and codes to compare the options for your shop."
 cta_label: "Ask MUSE about packing"
 cta_message: "Hello MUSE, please confirm the display and carton options for code __. Target pieces __, city __, date __."
 faq:

@@ -5,7 +5,7 @@
   <h1>{{ .Title }}</h1>
   <p class="buyer-answer">{{ .Description }}</p>
   {{ .Content }}
-  {{ if .Params.wholesale }}<p><a href="{{ "guides/blind-box-display-packs/" | relLangURL }}">{{ if eq .Lang "ar" }}قارن ٢٤ صنفاً بالصور واحسب علب العرض لمتجرك{{ else }}Compare 24 codes by photo and calculate full displays for your shop{{ end }}</a></p>{{ partial "wholesale.html" . }}{{ end }}
+  {{ if .Params.wholesale }}<p><a href="{{ "guides/blind-box-display-packs/" | relLangURL }}">{{ if eq .Lang "ar" }}قارن الأصناف بالصور واحسب علب العرض لمتجرك{{ else }}Compare series by photo and calculate full displays for your shop{{ end }}</a></p>{{ partial "wholesale.html" . }}{{ end }}
   <p><a href="{{ .Parent.RelPermalink }}#restock">{{ if $ar }}احسب الكمية الناقصة وعدد الكراتين والفائض{{ else }}Calculate order quantity, full cartons and surplus{{ end }}</a></p>
   {{ if not .Params.wholesale }}{{ partial "gcc-order.html" . }}{{ end }}
 </article>

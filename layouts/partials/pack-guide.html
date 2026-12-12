@@ -3,7 +3,13 @@
 {{ $css := resources.Get "pack-guide.css" | fingerprint }}
 <link rel="stylesheet" href="{{ $css.RelPermalink }}">
 {{ $stories := where .Site.RegularPages "Section" "blog" }}
-{{ if ne (len .Params.series_codes) (len hugo.Data.series) }}{{ errorf "Pack guide needs all series" }}{{ end }}
+{{ range $code, $item := hugo.Data.series }}
+  {{ if $item.request_only }}
+    {{ if in $book.Params.series_codes $code }}{{ errorf "Unconfirmed packing must stay outside the calculator: %s" $code }}{{ end }}
+  {{ else if or (not (in $book.Params.series_codes $code)) (not $item.display) (not $item.carton) }}
+    {{ errorf "Missing series or packing quantities: %s" $code }}
+  {{ end }}
+{{ end }}
 {{ if ne (len .Params.series_codes) (len (uniq .Params.series_codes)) }}{{ errorf "Duplicate code in pack guide" }}{{ end }}
 <div class="pg" id="pack-guide">
   <h2>{{ if $ar }}دليل علب العرض حسب الصنف{{ else }}Find a series and plan your display{{ end }}</h2>
@@ -37,7 +43,7 @@
         <h3>{{ $name }}</h3>
         <p>{{ index $item.caption $book.Lang }}</p>
         <dl>
-          <dt>{{ if $ar }}مقاس القطعة{{ else }}Item size{{ end }}</dt><dd>{{ $item.size }} {{ if $ar }}سم{{ else }}cm{{ end }}</dd>
+          <dt>{{ if $ar }}مقاس القطعة{{ else }}Item size{{ end }}</dt><dd>{{ with $item.size }}{{ . }} {{ if $ar }}سم{{ else }}cm{{ end }}{{ else }}{{ if $ar }}عند الطلب{{ else }}Ask MUSE{{ end }}{{ end }}</dd>
           <dt>{{ if $ar }}القطع في علبة العرض{{ else }}Pieces per display{{ end }}</dt><dd>{{ $item.display }}</dd>
           <dt>{{ if $ar }}القطع في الكرتون{{ else }}Pieces per carton{{ end }}</dt><dd>{{ $item.carton }}</dd>
           <dt>{{ if $ar }}أبعاد العلبة بالسم{{ else }}Box in cm{{ end }}</dt><dd>{{ with $item.box }}<bdi dir="ltr">{{ . }}</bdi>{{ else }}{{ if $ar }}عند الطلب{{ else }}Ask MUSE{{ end }}{{ end }}</dd>
