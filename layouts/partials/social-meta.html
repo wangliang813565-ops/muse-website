@@ -12,6 +12,9 @@
   {{- $photo = $item.image -}}
   {{- $alt = printf "%s · %s" (index $item $.Lang) (index . 0) -}}
 {{- end -}}
+{{- if and .IsSection (eq .Section "custom") -}}
+  {{- $alt = cond (eq .Lang "ar") "منتجات بهوية ميوز" "MUSE branded merchandise" -}}
+{{- end -}}
 {{- if and .IsSection (eq .Section "hala") -}}
   {{- $hero := resources.Get "hala/hero_scene.png" -}}
   {{- $share := $hero.Resize "1200x jpg q86" | resources.Copy "images/hala-web/hala-share.jpg" -}}

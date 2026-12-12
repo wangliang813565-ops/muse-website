@@ -1,264 +1,103 @@
 {{ define "main" }}
-
-<style>
-  .custom-hero { position: relative; width: 100%; aspect-ratio: 16/9; overflow: hidden; background: var(--taupe); }
-  .custom-hero img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
-  .custom-hero-overlay {
-    position: absolute; top: 0; left: 0; right: 0; bottom: 0;
-    background: linear-gradient(to left, rgba(42,36,32,0.78) 0%, rgba(42,36,32,0.4) 45%, transparent 75%);
-    display: flex; align-items: center; justify-content: flex-end; padding: 0 6%;
-  }
-  .custom-hero-text { max-width: 500px; text-align: right; }
-  .custom-hero h1 { font-family: var(--font-heading); font-size: 2.6rem; color: var(--pearl); margin-bottom: 1rem; letter-spacing: 2px; }
-  .custom-hero p { color: var(--blush); font-size: 1.05rem; line-height: 1.8; }
-
-  /* Full-width product overview */
-  .products-overview {
-    max-width: 960px;
-    margin: 0 auto 1rem;
-    padding: 0 2rem;
-  }
-  .products-overview img {
-    width: 100%;
-    border-radius: 10px;
-    box-shadow: 0 8px 32px rgba(58,48,40,0.08);
-  }
-  .products-overview-caption {
-    text-align: center;
-    color: var(--greige);
-    font-size: 0.85rem;
-    margin-top: 0.8rem;
-    letter-spacing: 0.5px;
-    margin-bottom: 2rem;
-  }
-
-  /* Merch grid */
-  .merch-showcase {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 1.2rem;
-    max-width: var(--max-width);
-    margin: 0 auto 3rem;
-    padding: 0 2rem;
-  }
-  .merch-item {
-    background: var(--white);
-    border-radius: 10px;
-    overflow: hidden;
-    transition: transform 0.3s, box-shadow 0.3s;
-  }
-  .merch-item:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 12px 36px rgba(58,48,40,0.12);
-  }
-  .merch-item img {
-    width: 100%;
-    aspect-ratio: 1/1;
-    object-fit: cover;
-    display: block;
-  }
-  .merch-item .merch-label {
-    padding: 0.6rem 0.8rem;
-    text-align: center;
-  }
-  .merch-item .merch-name {
-    font-family: var(--font-heading);
-    font-size: 0.85rem;
-    color: var(--taupe);
-    margin-bottom: 0.15rem;
-  }
-  .merch-item .merch-moq {
-    font-size: 0.72rem;
-    color: var(--sand);
-    letter-spacing: 0.5px;
-    text-transform: uppercase;
-  }
-
-  /* Specs table */
-  .spec-table {
-    max-width: 900px;
-    margin: 0 auto 3rem;
-    padding: 0 2rem;
-  }
-  .spec-table table { width: 100%; border-collapse: collapse; }
-  .spec-table th {
-    text-align: left;
-    font-family: var(--font-heading);
-    font-size: 0.85rem;
-    color: var(--taupe);
-    padding: 0.8rem 1rem;
-    border-bottom: 2px solid var(--sand);
-    letter-spacing: 1px;
-    text-transform: uppercase;
-  }
-  .spec-table td {
-    padding: 0.8rem 1rem;
-    font-size: 0.9rem;
-    color: var(--greige);
-    border-bottom: 1px solid var(--cream-dark);
-  }
-
-  /* Use cases */
-  .use-cases {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 1.5rem;
-    max-width: var(--max-width);
-    margin: 0 auto 3rem;
-    padding: 0 2rem;
-  }
-  .use-case {
-    text-align: center;
-    padding: 2rem 1rem;
-    background: var(--cream-dark);
-    border-radius: 8px;
-  }
-  .use-case .uc-icon { font-size: 2rem; margin-bottom: 0.8rem; display: block; }
-  .use-case h3 {
-    font-family: var(--font-heading);
-    font-size: 0.95rem;
-    color: var(--taupe);
-    margin-bottom: 0.5rem;
-  }
-  .use-case p { font-size: 0.82rem; color: var(--greige); line-height: 1.5; }
-
-  @media (max-width: 900px) {
-    .merch-showcase { grid-template-columns: repeat(2, 1fr); }
-    .use-cases { grid-template-columns: repeat(2, 1fr); }
-  }
-  @media (max-width: 768px) {
-    .custom-hero { aspect-ratio: 4/3; }
-    .custom-hero h1 { font-size: 1.5rem; }
-    .custom-hero p { font-size: 0.88rem; }
-    .custom-hero-overlay { padding: 2rem 1.2rem; }
-  }
-</style>
-
-<!-- Hero -->
-<div class="custom-hero">
-  <img src="{{ "images/custom_hero.jpg" | relURL }}" alt="MUSE Custom Merchandise">
-  <div class="custom-hero-overlay">
-    <div class="custom-hero-text">
-      <h1>{{ .Params.hero_title | default "IP Merchandise Customization" }}</h1>
-      <p>{{ if eq .Lang "ar" }}نطوّر هدايا وشخصيات ومنتجات لعلامتك، بدءاً بالمستلمين والاستخدام والتغليف وآلية اعتماد العينة.{{ else }}We develop character merchandise and gifts around your recipients, intended use, packaging and sample approval.{{ end }}</p>
-    </div>
+{{ $p := .Params }}{{ $ar := eq .Lang "ar" }}
+{{ $css := resources.Get "custom.css" | fingerprint }}
+{{ $js := resources.Get "custom.js" | fingerprint }}
+<link rel="stylesheet" href="{{ $css.RelPermalink }}">
+<script defer src="{{ $js.RelPermalink }}"></script>
+<div class="custom-page">
+ <section class="cm-intro cm-wrap">
+  <div>
+   <span class="cm-eyebrow">{{ if $ar }}ميوز · الإمارات العربية المتحدة{{ else }}MUSE · United Arab Emirates{{ end }}</span>
+   <h1>{{ .Title }}</h1>
+   <p>{{ .Description }}</p>
+   <div class="cm-links"><a class="cm-action" href="#brief">{{ if $ar }}جهّز طلب التسعير{{ else }}Build a quote request{{ end }}</a>
+    <a href="#samples">{{ if $ar }}راجع العيّنة{{ else }}Check a sample{{ end }}</a></div>
   </div>
+  <figure><img src="/images/custom_hero.jpg" fetchpriority="high" alt="{{ if $ar }}منتجات بهوية ميوز{{ else }}MUSE branded merchandise{{ end }}">
+  <figcaption>{{ if $ar }}من الرسم إلى منتج يحمل هوية علامتك{{ else }}From character artwork to branded merchandise{{ end }}</figcaption></figure>
+ </section>
+ <section class="cm-panel" id="plush">
+  <div class="cm-wrap">
+   <h2>{{ if $ar }}كيف يتحوّل رسم الشخصية إلى دمية أو تعليقة؟{{ else }}From mascot drawing to plush toy or bag charm{{ end }}</h2>
+   <p>{{ $p.lead }}</p>
+   <div class="cm-three">
+    <figure>
+     {{ partial "hala-img.html" (dict "file" "hala_three_views.jpg" "alt" (cond $ar "هلا من الأمام والخلف والجانب" "Front, back and side views of Hala")) }}
+     <figcaption><h3>{{ if $ar }}١ · زوايا الشخصية{{ else }}01 · Character views{{ end }}</h3>
+      {{ if $ar }}في شخصية هلا، يحدّد الرسم الأمامي شكل المنقار وتظهر أطراف الجناحين من الخلف. حدّد ملامح شخصيتك الأساسية بالأسلوب نفسه.{{ else }}For Hala, the front view fixes the beak shape. The back shows where the dark wingtips meet. Mark those essential details on your own mascot.{{ end }}</figcaption>
+    </figure>
+    <figure>
+     {{ partial "hala-img.html" (dict "file" "mockups/mockup_plush.png" "alt" (cond $ar "دمية هلا المحشوّة في وضع الجلوس" "Hala in a seated plush design")) }}
+     <figcaption><h3>{{ if $ar }}٢ · مقاس الدمية{{ else }}02 · Plush size{{ end }}</h3>
+      {{ if $ar }}للدمية الجالسة، قِس الارتفاع من القاعدة إلى أعلى الرأس. حدّد ما إذا كانت الأذنان أو الزينة تدخل في القياس.{{ else }}For a seated mascot, measure from the base to the top of the head. Note whether ears or accessories count towards that height.{{ end }}</figcaption>
+    </figure>
+    <figure>
+     {{ partial "hala-img.html" (dict "file" "mockups/mockup_keychain.png" "alt" (cond $ar "تصميم هلا مع مشبك ذهبي" "Hala charm with a gold clip")) }}
+     <figcaption><h3>{{ if $ar }}٣ · تثبيت التعليقة{{ else }}03 · Keychain attachment{{ end }}</h3>
+      {{ if $ar }}وضّح نوع المشبك وطول التعليقة بالكامل. اطلب صورة وهي معلّقة لتتأكد من اتجاه الوجه ووضوح الشعار.{{ else }}Specify the clip and overall drop. Ask for a photo of the sample hanging from a bag to see which way the face and logo turn.{{ end }}</figcaption>
+    </figure>
+   </div>
+   <div class="cm-links"><a href="{{ "hala/" | relLangURL }}#projects">{{ if $ar }}شاهد هدايا هلا{{ else }}Explore Hala gifts{{ end }}</a>
+    <a href="{{ "collaboration/" | relLangURL }}#brief">{{ if $ar }}حدّد نطاق استخدام الشخصية{{ else }}Define character usage rights{{ end }}</a></div>
+  </div>
+ </section>
+ <section id="brief" class="cm-wrap">
+  <h2>{{ if $ar }}طلب تسعير حسب التصميم{{ else }}Request a quote by design{{ end }}</h2>
+  <p>{{ if $ar }}خصّص سطراً لكل تصميم أو لون. أضف اسم اللون ومدينة التسليم والموعد في رسالتك قبل إرسالها.{{ else }}Use one line per design or colour. Add colour names, delivery city and required date in your message before sending.{{ end }}</p>
+  <form hidden id="cm-builder" autocomplete="off">
+   <template id="cm-line">
+    <fieldset>
+     <legend>{{ if $ar }}التصميم{{ else }}Design{{ end }} <span></span></legend>
+     <label>{{ if $ar }}المنتج{{ else }}Product{{ end }}<select data-item>
+      <option>{{ index $p.extra 0 }}</option>
+      {{ range $p.labels }}<option>{{ . }}</option>{{ end }}
+      {{ range after 1 $p.extra }}<option>{{ . }}</option>{{ end }}
+     </select></label>
+     <label>{{ if $ar }}المقاس بالسنتيمتر، اختياري{{ else }}Size in cm, optional{{ end }}<input type="text" inputmode="decimal" data-size dir="ltr"></label>
+     <label>{{ if $ar }}عدد القطع{{ else }}Pieces{{ end }}<input type="text" inputmode="numeric" data-qty dir="ltr" required></label>
+     <button type="button" data-remove>{{ if $ar }}احذف{{ else }}Remove{{ end }}</button>
+    </fieldset>
+   </template>
+   <div data-rows></div>
+   <div class="cm-links"><button type="button" data-add>{{ if $ar }}+ أضف تصميماً{{ else }}+ Add a design{{ end }}</button><output aria-live="polite"></output></div>
+   <div class="cm-options">
+    <label>{{ if $ar }}حالة الرسم{{ else }}Artwork{{ end }}<select data-art><option>{{ if $ar }}نحدّدها لاحقاً{{ else }}To be confirmed{{ end }}</option>{{ range $p.art }}<option>{{ . }}</option>{{ end }}</select></label>
+    <label>{{ if $ar }}التغليف{{ else }}Packaging{{ end }}<select data-pack>{{ range $p.pack }}<option>{{ . }}</option>{{ end }}</select></label>
+   </div>
+   <div class="cm-links"><button type="submit" class="cm-action">{{ if $ar }}حضّر مسوّدة الطلب{{ else }}Prepare request{{ end }}</button><button type="reset">{{ if $ar }}ابدأ من جديد{{ else }}Start over{{ end }}</button></div>
+   <div hidden data-result>
+    <pre dir="{{ if $ar }}rtl{{ else }}ltr{{ end }}"></pre>
+    <div class="cm-links"><button type="button" data-copy>{{ if $ar }}انسخ الطلب{{ else }}Copy request{{ end }}</button>
+     <a data-chat class="cm-action" href="{{ partial "wa-url.html" . }}">{{ if $ar }}راجع في واتساب{{ else }}Review on WhatsApp{{ end }}</a>
+     <span role="status"></span></div>
+   </div>
+  </form>
+  <a data-basic class="cm-action" href="{{ partial "wa-url.html" . }}">{{ if $ar }}أكمل طلبك على واتساب{{ else }}Fill in a request on WhatsApp{{ end }}</a>
+ </section>
+ <section class="cm-panel"><div class="cm-wrap">
+  <h2 id="spec-choice-title">{{ if $ar }}مواصفات الهدايا المخصّصة{{ else }}What to specify for branded gifts{{ end }}</h2>
+  <div class="cm-grid">{{ range $i,$pic := $p.photos }}
+   <figure>
+    {{ $label := index $p.labels $i }}
+    {{ partial "hala-img.html" (dict "file" $pic "alt" $label "sizes" "(max-width:680px) 43vw, 265px") }}
+    <figcaption><h3>{{ $label }}</h3>{{ index $p.notes $i }}</figcaption>
+   </figure>
+  {{ end }}</div>
+  <p><a href="https://gifts.aimuse.ae/{{ if $ar }}ar/{{ end }}guides/corporate-gift-customisation/#sample-checklist">{{ if $ar }}افتح قائمة فحص العيّنة والتغليف القابلة للطباعة{{ else }}Open the printable sample and packaging checklist{{ end }}</a></p>
+ </div></section>
+ <section class="cm-wrap" id="samples">
+  <h2>{{ if $ar }}العيّنات والكميات ومدة الإنتاج{{ else }}Samples, minimum orders and production time{{ end }}</h2>
+  {{ range $p.faq }}<div class="cm-faq"><h3>{{ .q }}</h3><p>{{ .a }}</p></div>{{ end }}
+  <div class="cm-links">
+   <a href="{{ "terms/" | relLangURL }}">{{ if $ar }}شروط الطلب{{ else }}Order terms{{ end }}</a>
+   <a href="{{ "products/" | relLangURL }}">{{ if $ar }}تصفّح الكتالوج{{ else }}Browse existing products{{ end }}</a>
+   <a href="{{ "guides/corporate-gift-sourcing-dubai/" | relLangURL }}#compare-quotes" id="gift-route-guide">{{ if $ar }}قارن التكلفة بعد التسليم{{ else }}Compare two delivered costs{{ end }}</a>
+  </div>
+ </section>
+ <section class="cm-last"><div class="cm-wrap">
+  <h2>{{ if $ar }}للمتاجر والفعاليات وهدايا رمضان والعيد{{ else }}For retail, events and Ramadan or Eid gifts{{ end }}</h2>
+  <p>{{ if $ar }}للمتجر حدّد أبعاد الرف ومكان الباركود. للفعالية حدّد عدد القطع لكل موقع وتاريخ تجهيزها. للهدايا الموسمية أرفق نص البطاقة باللغتين.{{ else }}For retail, share the shelf dimensions and barcode position. For an event, give a count and handover date per venue. For seasonal gifts, include the card wording in both languages.{{ end }}</p>
+  <a href="{{ partial "wa-url.html" . }}" class="cm-action">{{ if $ar }}ناقش مشروعك على واتساب{{ else }}Discuss your project on WhatsApp{{ end }}</a>
+ </div></section>
 </div>
-
-<!-- Product Showcase -->
-<h2 class="section-title">{{ if eq .Lang "ar" }}منتجاتنا{{ else }}What We Make{{ end }}</h2>
-<div class="section-line"></div>
-<div class="merch-showcase">
-  <div class="merch-item">
-    <img src="{{ "images/hala/merch/keychain.jpg" | relURL }}" alt="Hala Plush Keychain" loading="lazy">
-    <div class="merch-label">
-      <div class="merch-name">{{ if eq .Lang "ar" }}تعليقة مفاتيح من القطيفة{{ else }}Plush Keychain{{ end }}</div>
-      <div class="merch-moq">{{ if eq $.Lang "ar" }}كمية بحسب المشروع{{ else }}Quantity agreed per project{{ end }}</div>
-    </div>
-  </div>
-  <div class="merch-item">
-    <img src="{{ "images/hala/merch/tote-bag.jpg" | relURL }}" alt="Hala Canvas Tote Bag" loading="lazy">
-    <div class="merch-label">
-      <div class="merch-name">{{ if eq .Lang "ar" }}حقيبة قماشية{{ else }}Canvas Tote Bag{{ end }}</div>
-      <div class="merch-moq">{{ if eq $.Lang "ar" }}كمية بحسب المشروع{{ else }}Quantity agreed per project{{ end }}</div>
-    </div>
-  </div>
-  <div class="merch-item">
-    <img src="{{ "images/hala/merch/mug.jpg" | relURL }}" alt="Hala Ceramic Mug" loading="lazy">
-    <div class="merch-label">
-      <div class="merch-name">{{ if eq .Lang "ar" }}كوب سيراميك{{ else }}Ceramic Mug{{ end }}</div>
-      <div class="merch-moq">{{ if eq $.Lang "ar" }}كمية بحسب المشروع{{ else }}Quantity agreed per project{{ end }}</div>
-    </div>
-  </div>
-  <div class="merch-item">
-    <img src="{{ "images/hala/merch/tumbler.jpg" | relURL }}" alt="Hala Insulated Tumbler" loading="lazy">
-    <div class="merch-label">
-      <div class="merch-name">{{ if eq .Lang "ar" }}كوب حراري{{ else }}Insulated Tumbler{{ end }}</div>
-      <div class="merch-moq">{{ if eq $.Lang "ar" }}كمية بحسب المشروع{{ else }}Quantity agreed per project{{ end }}</div>
-    </div>
-  </div>
-  <div class="merch-item">
-    <img src="{{ "images/hala/merch/phone-stand.jpg" | relURL }}" alt="Hala Phone Stand" loading="lazy">
-    <div class="merch-label">
-      <div class="merch-name">{{ if eq .Lang "ar" }}حامل هاتف{{ else }}Phone Stand{{ end }}</div>
-      <div class="merch-moq">{{ if eq $.Lang "ar" }}كمية بحسب المشروع{{ else }}Quantity agreed per project{{ end }}</div>
-    </div>
-  </div>
-  <div class="merch-item">
-    <img src="{{ "images/hala/merch/wireless-charger.jpg" | relURL }}" alt="Hala Wireless Charger" loading="lazy">
-    <div class="merch-label">
-      <div class="merch-name">{{ if eq .Lang "ar" }}شاحن لاسلكي{{ else }}Wireless Charger{{ end }}</div>
-      <div class="merch-moq">{{ if eq $.Lang "ar" }}كمية بحسب المشروع{{ else }}Quantity agreed per project{{ end }}</div>
-    </div>
-  </div>
-  <div class="merch-item">
-    <img src="{{ "images/hala/merch/notebook.jpg" | relURL }}" alt="Hala Notebook" loading="lazy">
-    <div class="merch-label">
-      <div class="merch-name">{{ if eq .Lang "ar" }}دفتر بغلاف صلب{{ else }}Hardcover Notebook{{ end }}</div>
-      <div class="merch-moq">{{ if eq $.Lang "ar" }}كمية بحسب المشروع{{ else }}Quantity agreed per project{{ end }}</div>
-    </div>
-  </div>
-  <div class="merch-item">
-    <img src="{{ "images/hala/merch/fridge-magnet.png" | relURL }}" alt="Hala Fridge Magnet" loading="lazy">
-    <div class="merch-label">
-      <div class="merch-name">{{ if eq .Lang "ar" }}مغناطيس ثلاجة{{ else }}Fridge Magnet{{ end }}</div>
-      <div class="merch-moq">{{ if eq $.Lang "ar" }}كمية بحسب المشروع{{ else }}Quantity agreed per project{{ end }}</div>
-    </div>
-  </div>
-</div>
-
-<!-- Buyer specification checklist -->
-<section class="content" aria-labelledby="spec-choice-title">
-  <h2 id="spec-choice-title">{{ if eq .Lang "ar" }}ما الذي نحدده قبل الإنتاج؟{{ else }}What do we agree before production?{{ end }}</h2>
-  <p>{{ if eq .Lang "ar" }}حدّد المستلمين والاستخدام والأبعاد والخامات والتشطيب والعلامة ومحتويات العبوة. اعتمد التصميم والعينة معاً، ثم أكّد الكمية والتكلفة وجدول التسليم للمشروع المختار.{{ else }}Define recipients and use, dimensions, materials, finish, branding and package contents. Approve artwork and the physical sample together, then confirm quantity, complete price and delivery schedule for the selected project.{{ end }}</p>
-</section>
-<section class="content">
-  <h2>{{ if eq .Lang "ar" }}التسعير والإنتاج{{ else }}Pricing and production{{ end }}</h2>
-  {{ range .Params.faq }}<h3>{{ .q }}</h3><p>{{ .a }}</p>{{ end }}
-  <p><a href="{{ "terms/" | relLangURL }}">{{ if eq .Lang "ar" }}شروط الطلب{{ else }}Order terms{{ end }}</a> · <a href="{{ "products/" | relLangURL }}">{{ if eq .Lang "ar" }}قارن منتجات الكتالوج{{ else }}Compare catalogue items{{ end }}</a> · <a href="{{ "collaboration/" | relLangURL }}">{{ if eq .Lang "ar" }}التعاون في تصميم الشخصيات{{ else }}Character collaboration{{ end }}</a></p>
-</section>
-<!-- Use Cases -->
-<h2 class="section-title">{{ if eq .Lang "ar" }}أفكار للمناسبات والمتاجر{{ else }}Popular Use Cases{{ end }}</h2>
-<div class="section-line"></div>
-<div class="use-cases">
-  <div class="use-case">
-    <span class="uc-icon">&#9788;</span>
-    <h3>{{ if eq .Lang "ar" }}هدايا رمضان والعيد{{ else }}Ramadan & Eid Gifts{{ end }}</h3>
-    <p>{{ if eq .Lang "ar" }}مقتنيات موسمية بتغليف يحمل شعار شركتك.{{ else }}Branded collectibles for seasonal corporate gifting. Custom packaging with your company logo.{{ end }}</p>
-  </div>
-  <div class="use-case">
-    <span class="uc-icon">&#9733;</span>
-    <h3>{{ if eq .Lang "ar" }}منتجات بشخصية العلامة{{ else }}Brand Mascot Merch{{ end }}</h3>
-    <p>{{ if eq .Lang "ar" }}حوّل شخصية علامتك إلى سلسلة صناديق مفاجآت أو دمى قماشية أو مجسّمات من الفينيل.{{ else }}Turn your brand mascot into a blind box series, plush line, or limited-edition vinyl figure.{{ end }}</p>
-  </div>
-  <div class="use-case">
-    <span class="uc-icon">&#9998;</span>
-    <h3>{{ if eq .Lang "ar" }}هدايا الفعاليات{{ else }}Event Giveaways{{ end }}</h3>
-    <p>{{ if eq .Lang "ar" }}اختر مقتنيات يسهل حملها من المؤتمرات والمعارض وفعاليات إطلاق المنتجات.{{ else }}Conferences, exhibitions, and product launches. Memorable collectibles that people keep, not throw away.{{ end }}</p>
-  </div>
-  <div class="use-case">
-    <span class="uc-icon">&#9830;</span>
-    <h3>{{ if eq .Lang "ar" }}علامة المتجر الخاصة{{ else }}Retail Private Label{{ end }}</h3>
-    <p>{{ if eq .Lang "ar" }}حدّد أبعاد الرف وموضع الباركود وعدد القطع في الكرتون لمتجرك.{{ else }}Specify shelf dimensions, barcode placement and units per carton for your store.{{ end }}</p>
-  </div>
-</div>
-
-<!-- CTA with Phantom Banner -->
-<section class="content" aria-labelledby="gift-route-guide">
-  <h2 id="gift-route-guide">{{ if eq .Lang "ar" }}أي مسار يناسب هديتك؟{{ else }}Which gift route fits your project?{{ end }}</h2>
-  <p><a href="{{ "guides/corporate-gift-sourcing-dubai/" | relLangURL }}#compare-quotes">{{ if eq .Lang "ar" }}قارن عرضين واحسب تكلفة القطعة بعد التسليم{{ else }}Compare two quotes by delivered cost per item{{ end }}</a></p>
-  <p>{{ if eq .Lang "ar" }}قارن المنتجات الموجودة والتغليف بعلامتك ومشاريع الشخصيات الأصلية حسب المستلمين والموعد ومتطلبات التصميم.{{ else }}Compare existing products, branded presentation and original character projects by recipient, deadline and design needs.{{ end }}</p>
-  <a href="{{ "guides/corporate-gift-sourcing-dubai/" | relLangURL }}" style="color:var(--taupe);text-decoration:underline;display:inline-block;padding:.75rem 0;">{{ if eq .Lang "ar" }}اقرأ دليل اختيار هدايا الشركات{{ else }}Read the corporate gift buying guide{{ end }}</a>
-</section>
-<div style="position:relative; width:100%; min-height:400px; overflow:hidden; margin-top:2rem;">
-  <img src="{{ "images/hala/phantom-banner.png" | relURL }}" alt="" style="width:100%; height:100%; object-fit:cover; object-position:left center; position:absolute; top:0; left:0;" loading="lazy">
-  <div style="position:absolute; top:0; left:0; right:0; bottom:0; background:linear-gradient(to right, rgba(10,10,10,0.2) 0%, rgba(10,10,10,0.6) 45%, rgba(10,10,10,0.85) 100%); display:flex; align-items:center; justify-content:flex-end; padding:0 8%;">
-    <div style="max-width:420px; text-align:right;">
-      <h2 style="font-family:var(--font-heading); font-size:2rem; color:var(--sand); margin-bottom:1rem; letter-spacing:2px; border:none; padding:0;">{{ if eq .Lang "ar" }}هل نبدأ مشروعك؟{{ else }}Ready to Create?{{ end }}</h2>
-      <p style="color:var(--blush); font-size:1rem; line-height:1.8; margin-bottom:1.5rem;">{{ if eq .Lang "ar" }}أرسل المناسبة والمستلمين والكمية والموعد والوجهة ومتطلبات العلامة لنناقش المسار المناسب.{{ else }}Send the occasion, recipients, quantity, required date and destination, and branding needs to discuss the right route.{{ end }}</p>
-      <a href="{{ partial "wa-url.html" . }}" class="cta">{{ if eq .Lang "ar" }}ابدأ مشروعك{{ else }}Start Your Project{{ end }}</a>
-    </div>
-  </div>
-</div>
-
 {{ end }}

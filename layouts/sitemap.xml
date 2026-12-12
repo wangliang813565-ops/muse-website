@@ -19,6 +19,13 @@
     <image:image><image:loc>{{ $photo.wide.Permalink }}</image:loc></image:image>
       {{- end }}
     {{- end }}
+    {{- if and .IsSection (eq .Section "custom") }}
+    <image:image><image:loc>{{ absURL "images/custom_hero.jpg" }}</image:loc></image:image>
+      {{- range (slice "hala_three_views.jpg" "mockups/mockup_plush.png" "mockups/mockup_keychain.png") | append .Params.photos }}
+        {{- $photo := partialCached "hala-photo.html" . . }}
+    <image:image><image:loc>{{ $photo.wide.Permalink }}</image:loc></image:image>
+      {{- end }}
+    {{- end }}
     {{- if .IsTranslated }}
       {{- range .AllTranslations }}
         {{- if not .Sitemap.Disable }}
