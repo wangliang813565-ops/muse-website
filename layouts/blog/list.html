@@ -1,18 +1,25 @@
 {{ define "main" }}
 
 <style>
+  .blog-routes { max-width: 48rem; margin-inline: auto; }
+  .blog-routes ul { padding-inline-start: 1.2em; }
+  .blog-routes li { margin-block: 1em; line-height: 1.7; }
+  .blog-routes a { color: var(--taupe); text-decoration: underline; text-underline-offset: .18em; }
   .blog-hero { position: relative; width: 100%; aspect-ratio: 16/9; overflow: hidden; background: var(--taupe); }
   .blog-hero img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
   .blog-hero-overlay {
     position: absolute; top: 0; left: 0; right: 0; bottom: 0;
-    background: linear-gradient(to right, rgba(58,48,40,0.78) 0%, rgba(58,48,40,0.4) 45%, transparent 75%);
+    background: linear-gradient(to right, rgba(58,48,40,.9) 0%, rgba(58,48,40,.72) 56%, rgba(58,48,40,.4));
     display: flex; align-items: center; justify-content: flex-start; padding: 0 6%;
   }
+  [dir="rtl"] .blog-hero-overlay { background: linear-gradient(to left,rgba(58,48,40,.9),rgba(58,48,40,.65)); }
   .blog-hero-text { max-width: 500px; }
-  .blog-hero-text h1 { font-family: var(--font-heading); font-size: 2.6rem; color: var(--pearl); margin-bottom: 0.8rem; letter-spacing: 2px; }
-  .blog-hero-text p { color: var(--blush); font-size: 1.05rem; line-height: 1.8; }
-  @media (max-width: 768px) {
-    .blog-hero { aspect-ratio: 4/3; }
+  .blog-hero-text h1 { font-family: var(--font-heading); font-size: 2.6rem; color: var(--pearl); margin-bottom: 0.8rem; letter-spacing: normal; line-height: 1.22; }
+  .blog-hero-text p { color: var(--pearl); font-size: 1.05rem; line-height: 1.8; }
+  @media (max-width: 950px) {
+    .blog-hero { aspect-ratio: auto; min-height: 19rem; }
+    .blog-hero img { position:absolute; inset:0; }
+    .blog-hero-overlay { position:relative; min-height:19rem; background:rgba(58,48,40,.8); }
     .blog-hero-text h1 { font-size: 1.5rem; }
     .blog-hero-text p { font-size: 0.88rem; }
     .blog-hero-overlay { padding: 2rem 1.2rem; }
@@ -21,7 +28,7 @@
 
 <!-- Hero -->
 <div class="blog-hero">
-  <img src="{{ "images/blog_hero.jpg" | relURL }}" alt="MUSE Blog">
+  <img src="{{ "images/blog_hero.jpg" | relURL }}" alt="">
   <div class="blog-hero-overlay">
     <div class="blog-hero-text">
       <h1>{{ .Params.hero_title | default .Title }}</h1>
@@ -31,7 +38,7 @@
 </div>
 
 <div class="content">
-  {{ .Content }}
+  <div class="blog-routes">{{ .Content }}</div>
   <div class="blog-list">
     {{ range .Pages.ByDate.Reverse }}
     <article>

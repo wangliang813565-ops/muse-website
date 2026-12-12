@@ -1,0 +1,1 @@
+{{- return (and (eq .Kind "term") (not (strings.TrimSpace .RawContent)) (le (len .Pages) 1)) -}}

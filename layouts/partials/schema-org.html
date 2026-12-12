@@ -14,7 +14,7 @@
 {{ else }}
   {{ $crumbs := slice }}
   {{ range .Ancestors.Reverse | append . }}
-    {{ $crumbs = $crumbs | append (dict "@type" "ListItem" "position" (add 1 (len $crumbs)) "name" .Title "item" .Permalink) }}
+    {{ $crumbs = $crumbs | append (dict "@type" "ListItem" "position" (add 1 (len $crumbs)) "name" (cond .IsSection .LinkTitle .Title) "item" .Permalink) }}
   {{ end }}
   <script type="application/ld+json">{{ dict "@context" "https://schema.org" "@type" "BreadcrumbList" "itemListElement" $crumbs | jsonify | safeJS }}</script>
 {{ end }}
@@ -23,9 +23,11 @@
 {{ $page := dict "@context" "https://schema.org" "@type" $kind "@id" (printf "%s#webpage" .Permalink)
   "url" .Permalink "name" .Title "inLanguage" .Lang "isPartOf" $site "publisher" $org }}
 {{ with .Description }}{{ $page = merge $page (dict "description" .) }}{{ end }}
+{{ if or (ne .Kind "term") (strings.TrimSpace .RawContent) }}
 {{ range .Translations }}
   {{ $relation := cond (eq $.Lang "ar") "translationOfWork" "workTranslation" }}
   {{ $page = merge $page (dict $relation (dict "@id" (printf "%s#webpage" .Permalink) "inLanguage" .Lang "url" .Permalink)) }}
+{{ end }}
 {{ end }}
 {{ if and (eq .Section "products") .IsPage }}
   {{/* Enquiry catalogue. No price, stock, rating or offer inferred. */}}
