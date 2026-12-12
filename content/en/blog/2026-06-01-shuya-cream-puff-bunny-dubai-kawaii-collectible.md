@@ -1,4 +1,5 @@
 ---
+cta: true
 title: "SHUYA Cream Puff Bunny Joy: Dubai's Sweetest Designer Toy Obsession in 2026"
 date: 2026-06-01
 draft: false
@@ -31,7 +32,7 @@ Several forces are at work here. First, the GCC's young, digitally native collec
 
 Second, kawaii designer toys occupy a uniquely giftable position. They are charming without being childish, sophisticated without being austere. A Cream Puff Bunny makes sense as a birthday gesture, an Eid gift, or a spontaneous "thinking of you" present in ways that darker, more aggressive designer figures might not.
 
-Third, and this is specific to MUSE's position in the market, the Dubai ready-stock advantage transforms the buying experience. When a collector in Riyadh or Abu Dhabi can order a SHUYA blind box and have it arrive in two to five days — versus the three-to-five-week wait from overseas retailers — the impulse-to-ownership loop tightens dramatically. Fast delivery turns casual curiosity into repeat collecting.
+Third, the format matters. A collector may want a figure for a shelf, while someone choosing a bag charm needs to see the attachment.
 
 ## The Joy Variant and the Mood Variant: Two Flavours of Bunny
 
@@ -57,10 +58,10 @@ Whatever display approach you choose, keep direct sunlight off the figures. Viny
 
 ## Where to Find SHUYA in the GCC
 
-The SHUYA Cream Puff Bunny Joy blind box series is available now through MUSE, the GCC's first dedicated designer toy channel. With ready stock in Dubai, deliveries across the UAE, Saudi Arabia, Kuwait, Qatar, Bahrain, and Oman typically arrive within two to five business days.
+Ask for the SHUYA Cream Puff Bunny Joy edition by name. A photo of the box helps distinguish it from the Mood keychain.
 
-That delivery speed changes the collecting dynamic. Instead of waiting a month for an overseas order — tracking number in hand, refreshing the shipment page daily — GCC collectors can open their blind boxes within the same week they order. For a product category built on the thrill of the unboxing, that immediacy is everything.
+For a birthday or Eid gift, confirm the expected arrival date before ordering.
 
 ---
 
-*Explore the full SHUYA Cream Puff Bunny collection and other designer toys at [MUSE Trendy Toy](https://musetrendytoy.com/). For inquiries, reach out on WhatsApp at +971 52 568 2660.*
+[Browse the MUSE catalogue](/products/). For availability and a delivery estimate, send the series name, quantity, city and required date on WhatsApp.

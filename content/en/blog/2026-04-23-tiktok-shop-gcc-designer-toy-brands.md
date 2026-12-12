@@ -147,7 +147,7 @@ The Gulf is watching. The algorithm is listening. The storefront is coming.
 
 ---
 
-**Ready to position your brand for the social commerce era?** [Contact MUSE](/contact) to learn how we partner with designer toy brands to build market presence across the GCC's fastest-growing digital channels.
+**Ready to position your brand for the social commerce era?** [Contact MUSE](/collaboration/) to learn how we partner with designer toy brands to build market presence across the GCC's fastest-growing digital channels.
 
 ---
 

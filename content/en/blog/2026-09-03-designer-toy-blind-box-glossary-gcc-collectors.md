@@ -31,7 +31,7 @@ Whether you are buying your first blind box in Dubai or building a shelf of viny
 
 ## Rarity: What Makes One Figure Worth Chasing
 
-- **Chase figure** — a rarer figure deliberately hidden in a blind-box series, produced in smaller numbers than the standard cast. It is the piece most collectors hunt for. For a deeper look at why the sealed format works so well, see our piece on [blind box culture in the GCC](/blog/blind-box-culture-gcc-collectors-trend/).
+- **Chase figure** — a rarer figure deliberately hidden in a blind-box series, produced in smaller numbers than the standard cast. It is the piece most collectors hunt for. For a deeper look at why the sealed format works so well, see our piece on [blind box culture in the GCC](/blog/the-rise-of-blind-box-culture-in-the-gcc-why-middle-east-collectors-are-hooked/).
 - **Secret figure** — another name for a hidden, unlisted figure that may not appear on the series checklist at all.
 - **Full set** — one of every regular figure in a series, usually without the chase or secret figures.
 - **Complete set** — the full lineup including any chase or secret figures. This is the highest tier of a series.

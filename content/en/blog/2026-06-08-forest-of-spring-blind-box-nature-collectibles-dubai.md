@@ -52,6 +52,6 @@ The everyday function of these figures should not be underestimated. Unlike limi
 
 ### Where to Find Forest of Spring in Dubai
 
-The Forest of Spring Blind Box is available through MUSE, with Dubai-ready stock shipping within two to five business days across the GCC. Each blind box is sealed to preserve the surprise element, and the series is designed so that multiple purchases build toward a complete woodland display.
+For a Forest of Spring display, check the figure size against your shelf depth and ask how many boxes come in a display carton.
 
-For collectors who want to explore the full range of nature-inspired and character-driven designer toys available in Dubai, the [MUSE product catalogue](https://musetrendytoy.com/products/) offers a curated selection that spans multiple series, sizes, and aesthetics. Forest of Spring is one piece of a larger collecting ecosystem — and a beautiful place to start.
+[Browse the MUSE catalogue](/products/). For availability and a delivery estimate, send the series name, quantity, city and required date on WhatsApp.

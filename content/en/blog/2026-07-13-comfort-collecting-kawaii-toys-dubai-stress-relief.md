@@ -1,4 +1,5 @@
 ---
+cta: true
 title: "The Comfort Collector: How Kawaii Designer Toys Became Dubai's Favorite Stress Relief"
 date: 2026-07-13
 draft: false
@@ -7,7 +8,7 @@ tags: ["stress relief toys dubai", "kawaii collectibles uae", "comfort collectib
 description: "From SHUYA Cream Puff Bunny to Dreamy Utopia, cute designer toys are becoming Dubai's unexpected wellness essential. Discover the comfort collecting trend reshaping GCC culture."
 ---
 
-![SHUYA Cream Puff Bunny](/static/images/ny50700-shuya-creampuff-bunny.jpg)
+![SHUYA Cream Puff Bunny](/images/ny50700-shuya-creampuff-bunny.jpg)
 
 ## The Quiet Revolution on Dubai's Office Desks
 
@@ -31,7 +32,7 @@ The objects themselves share certain characteristics:
 
 These are not toys in the traditional sense. They are not played with. They are placed, displayed, held briefly during a stressful meeting, and looked at when the eyes need something restful to land on.
 
-![SHUYA Cream Puff Mood Series](/static/images/ny50800-shuya-creampuff-mood.jpg)
+![SHUYA Cream Puff Mood Series](/images/ny50800-shuya-creampuff-mood.jpg)
 
 ## The SHUYA Cream Puff Bunny: A Case Study in Calm Design
 
@@ -53,7 +54,7 @@ The design language pulls from a tradition of contemplative illustration — the
 
 For collectors who want their comfort objects to carry a slightly richer visual narrative — something to look at for more than a passing glance — Dreamy Utopia delivers that depth without sacrificing the core appeal: gentleness, beauty, and the absence of urgency.
 
-![Dreamy Utopia Vinyl Plush](/static/images/te50830-dreamy-utopia.jpg)
+![Dreamy Utopia Vinyl Plush](/images/te50830-dreamy-utopia.jpg)
 
 ## Why This Trend Resonates in the Gulf Specifically
 
@@ -87,4 +88,4 @@ Comfort collectibles require none of these things. They are passive wellness inf
 
 This is not pseudoscience. Environmental psychology has long established that visual access to soft forms, warm colours, and non-threatening imagery reduces physiological stress markers. The comfort collecting trend is, in essence, a grassroots adoption of environmental design principles — arrived at intuitively by people who noticed that certain objects make their spaces feel calmer and their days slightly more bearable.
 
-MUSE stocks the full SHUYA Cream Puff Bunny range, Dreamy Utopia vinyl plush series, and other comfort-focused designer toys with ready delivery across Dubai, Abu Dhabi, Riyadh, Doha, and the wider GCC. Explore the [full collection](https://musetrendytoy.com/) or contact us on WhatsApp at +971 52 568 2660 for wholesale enquiries.
+[Browse the MUSE catalogue](/products/). For availability and a delivery estimate, send the series name, quantity, city and required date on WhatsApp.

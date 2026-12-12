@@ -1,17 +1,18 @@
 ---
+cta: true
 title: "Starlight Academy & Animal Body: Maytree Enters the Action Figure Arena — Now in Dubai"
 date: 2026-06-22
 draft: false
 categories: ["Designer Toys"]
 tags: ["dubai", "collectibles", "maytree", "blind-box", "action-figure", "starlight-academy", "animal-body", "designer-toys-uae"]
-description: "Maytree breaks into action figures with Starlight Academy and Animal Body — two anime-inspired blind box series that prove the brand can do more than plush. Shipping now from Dubai."
+description: "Maytree breaks into action figures with Starlight Academy and Animal Body — two anime-inspired blind box series that prove the brand can do more than plush."
 ---
 
 ## Beyond Plush: Maytree's Action Figure Pivot
 
 Maytree built its name on vinyl plush — the hybrid format that gives Dumia figures their signature tactile quality. But the two newest blind box series, **Starlight Academy** and **Animal Body**, use a different material language entirely. These are 13.5 cm action figures in the classic sense: solid PVC construction, articulated joints, accessories that swap and combine. For a brand that has spent years perfecting soft-touch collectibles, this is not an iteration. It is a deliberate expansion into a category that demands different engineering, different aesthetics, and a different kind of collector.
 
-![Starlight Academy Action Figure Blind Box](/static/images/mt31100-starlight-academy-whitbg.jpg)
+![Starlight Academy Action Figure Blind Box](/images/mt31100-starlight-academy-whitbg.jpg)
 
 ## Starlight Academy: Anime Aesthetics, Blind Box Format
 
@@ -25,7 +26,7 @@ At 13.5 cm, these figures scale well next to other anime-style collectibles on t
 
 If Starlight Academy leans into narrative, **Animal Body** leans into concept. Each figure in this series combines human-form silhouettes with animal anatomical elements — not as costumes, but as integrated features. A character might have articulated feline ears emerging from a human hairstyle, or scaled forearms that transition seamlessly into human hands, or avian wing structures that read as fashion pieces and functional limbs simultaneously.
 
-![Maytree Animal Body Blind Box](/static/images/mt31000-animal-body-whitbg.jpg)
+![Maytree Animal Body Blind Box](/images/mt31000-animal-body-whitbg.jpg)
 
 This is a riskier design choice than it sounds. The line between "creative hybrid" and "unsettling chimera" is thin, and many designer toy lines have stumbled across it. Animal Body walks that line with confidence. The integration is subtle enough that a casual observer might see interesting fashion choices before registering the anatomical twist. A closer look reveals the intention: these are not monsters, but characters exploring what it means to carry animal traits in a human world.
 
@@ -56,9 +57,9 @@ For collectors picking up figures from both Starlight Academy and Animal Body, h
 - **Use risers.** At 13.5 cm, these figures benefit from tiered display. A three-step acrylic riser lets you show six figures across two rows without blocking sightlines.
 - **Light from above at 45 degrees.** Action figure sculpts — especially the hybrid anatomical details on Animal Body — reward directional lighting. Flat overhead light flattens the sculpt; angled light defines it.
 
-## Available Now in Dubai
+## Checking availability in Dubai
 
-Both **Starlight Academy** and **Animal Body** blind boxes are in stock at MUSE Trendy Toy, shipping from Dubai with GCC delivery in two to five days. No pre-order delays, no international shipping roulette. Browse the collection [online](https://musetrendytoy.com/) or visit us to see these figures in person.
+[Browse the MUSE catalogue](/products/). For availability and a delivery estimate, send the series name, quantity, city and required date on WhatsApp.
 
 ---
 
