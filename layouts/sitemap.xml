@@ -10,6 +10,9 @@
       {{- $media := partialCached "catalogue-photo.html" . . }}
     <image:image><image:loc>{{ $media.full.Permalink }}</image:loc></image:image>
     {{- end }}
+    {{- range .Params.series_codes }}
+    <image:image><image:loc>{{ (index hugo.Data.series .).image | absURL }}</image:loc></image:image>
+    {{- end }}
     {{- if .IsTranslated }}
       {{- range .AllTranslations }}
         {{- if not .Sitemap.Disable }}

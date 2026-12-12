@@ -2,7 +2,7 @@
 title: "Toy Photography for GCC Collectors: How to Shoot Your Designer Toys Like a Pro"
 slug: "designer-toy-photography-gcc-collectors-guide"
 date: 2026-08-24
-lastmod: 2026-08-24
+lastmod: 2026-12-12
 draft: false
 description: "A practical guide to photographing designer toys and vinyl plush with your phone — lighting, backgrounds and composition tips for GCC collectors sharing on Instagram."
 categories: ["Designer Toys", "Collectors Guide"]
@@ -31,7 +31,9 @@ A busy background competes with your figure. The cleanest approach is a neutral 
 - Add a single accent colour only if it echoes something in the figure itself.
 - Sweep a sheet of paper from wall to table to create a seamless backdrop with no corner line.
 
-![Dumia Fairyland Grove vinyl plush on a neutral backdrop](/images/hx50300-fairyland-grove-whitbg.jpg)
+![Dumia Fairyland Grove · A winged figure sits on a swing above the woodland characters.](/images/series/hx50300.jpg)
+
+[View HX50300 · Dumia Fairyland Grove](/blog/dumia-fairyland-grove-vinyl-plush-blind-box-dubai/#HX50300)
 
 This is where **Dumia Fairyland Grove** and **Aria Snow Whisper** shine — their softer palettes read beautifully against a clean background, which is exactly the look that performs well on a collector's grid.
 

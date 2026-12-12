@@ -66,6 +66,15 @@
   {{ if eq .Layout "buying-guide" }}{{ $article = merge $article (dict "abstract" .Params.summary) }}{{ end }}
   {{ with .Date }}{{ $article = merge $article (dict "datePublished" (.Format "2006-01-02T15:04:05Z07:00")) }}{{ end }}
   {{ with .Lastmod }}{{ $article = merge $article (dict "dateModified" (.Format "2006-01-02T15:04:05Z07:00")) }}{{ end }}
+  {{- with .Params.series_codes }}
+    {{ $things := slice }}{{ $photos := slice }}
+    {{ range . }}
+      {{ $item := index hugo.Data.series . }}
+      {{ $photos = $photos | append ($item.image | absURL) }}
+      {{ $things = $things | append (dict "@type" "Thing" "name" (index $item $.Lang) "identifier" . "url" (printf "%s#%s" $.Permalink .) "image" ($item.image | absURL) "description" (index $item.caption $.Lang)) }}
+    {{ end }}
+    {{ $article = merge $article (dict "about" $things "image" $photos) }}
+  {{ end }}
   {{ $page = merge $page (dict "mainEntity" $article) }}
 {{ end }}
 <script type="application/ld+json">{{ $page | jsonify | safeJS }}</script>

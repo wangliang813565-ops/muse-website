@@ -1,0 +1,132 @@
+{
+  "HX50800": {
+    "en": "Dumia Forest of Wandering Stars",
+    "ar": "تعليقة دوميا غابة النجوم المتجوّلة",
+    "caption": {
+      "en": "A pale blue character hangs from a gold ring beside a woodland swing.",
+      "ar": "شخصية زرقاء فاتحة تتدلّى من حلقة ذهبية بجوار أرجوحة في الغابة."
+    },
+    "size": 12,
+    "display": 4,
+    "carton": 108,
+    "box": "10 × 8 × 12",
+    "image": "/images/series/hx50800.jpg"
+  },
+  "TE50700": {
+    "en": "Dumia Whispers of Heartbeat",
+    "ar": "تعليقة دوميا همسات القلب",
+    "caption": {
+      "en": "A grey bunny with a pink fringe sits on the steps under a rainbow.",
+      "ar": "شخصية بأذني أرنب رماديتين وغرّة وردية على الدرج تحت قوس قزح."
+    },
+    "size": 12,
+    "display": 4,
+    "carton": 108,
+    "box": "10 × 8 × 12",
+    "image": "/images/series/te50700.jpg"
+  },
+  "XK50500": {
+    "en": "Shining Cardsprites Cloud Elf vinyl plush keyring",
+    "ar": "تعليقة كلاود إلف من الفينيل والقطيفة",
+    "caption": {
+      "en": "A green character holds a flower above the picnic blanket.",
+      "ar": "شخصية خضراء تحمل زهرة فوق بساط النزهة."
+    },
+    "size": 18,
+    "display": 6,
+    "carton": 108,
+    "box": "10 × 8 × 12",
+    "image": "/images/series/xk50500.jpg"
+  },
+  "XK50700": {
+    "en": "Shining Cardsprites Cloud Elf coin purse",
+    "ar": "محفظة نقود كلاود إلف",
+    "caption": {
+      "en": "Small animal purses with clips and pink front windows.",
+      "ar": "محافظ صغيرة بمشابك ونوافذ وردية في الواجهة."
+    },
+    "size": 10,
+    "display": 4,
+    "carton": 108,
+    "box": "13 × 4.5 × 12",
+    "image": "/images/series/xk50700.jpg"
+  },
+  "YW41200": {
+    "en": "Dumia Waltz",
+    "ar": "مجموعة دوميا فالس",
+    "caption": {
+      "en": "A blue elephant and a brown bear stand beside a miniature shopping trolley.",
+      "ar": "فيل أزرق ودب بني بجوار عربة تسوّق صغيرة."
+    },
+    "size": 18,
+    "display": 4,
+    "carton": 36,
+    "box": "13 × 10.5 × 17",
+    "image": "/images/series/yw41200.jpg"
+  },
+  "HX50300": {
+    "en": "Dumia Fairyland Grove",
+    "ar": "مجموعة دوميا فيريلاند غروف",
+    "caption": {
+      "en": "A winged figure sits on a swing above the woodland characters.",
+      "ar": "شخصية مجنّحة على أرجوحة فوق شخصيات الغابة."
+    },
+    "size": 17,
+    "display": 6,
+    "carton": 36,
+    "box": "12 × 10.3 × 17",
+    "image": "/images/series/hx50300.jpg"
+  },
+  "HX41200": {
+    "en": "Dumia Miracle Park",
+    "ar": "مجموعة دوميا ميراكل بارك",
+    "caption": {
+      "en": "A blue bow and a black top hat frame the group in front of a Ferris wheel.",
+      "ar": "شخصيات بفيونكة زرقاء وقبعة سوداء أمام عجلة الملاهي."
+    },
+    "size": 24,
+    "display": 4,
+    "carton": 36,
+    "box": "13 × 13 × 20",
+    "image": "/images/series/hx41200.jpg"
+  },
+  "HX40900": {
+    "en": "Dumia Wandering Mountains and Seas",
+    "ar": "دمية دوميا الجبال والبحار",
+    "caption": {
+      "en": "Colourful horned plush characters with a black and white figure at the back.",
+      "ar": "شخصيات قطيفة بقرون ملونة وخلفها شخصية بالأبيض والأسود."
+    },
+    "size": 24,
+    "display": 6,
+    "carton": 36,
+    "box": "13 × 13 × 20",
+    "image": "/images/series/hx40900.jpg"
+  },
+  "XK40800": {
+    "en": "Cloud Elf PVC plush keychain",
+    "ar": "تعليقة مفاتيح كلاود إلف من القطيفة وPVC",
+    "caption": {
+      "en": "Round faces and fluffy tails on a wooden tray.",
+      "ar": "وجوه مستديرة وذيول كثيفة على صينية خشبية."
+    },
+    "size": 11,
+    "display": 6,
+    "carton": 108,
+    "box": "10 × 8 × 12",
+    "image": "/images/series/xk40800.jpg"
+  },
+  "XK40900": {
+    "en": "Cloud Elf crossbody bag",
+    "ar": "حقيبة كلاود إلف بحزام كتف مائل",
+    "caption": {
+      "en": "Pastel animal faces with beaded straps among the flowers.",
+      "ar": "حقائب بوجوه حيوانات وأحزمة من الخرز بين الأزهار."
+    },
+    "size": 40,
+    "display": 6,
+    "carton": 36,
+    "box": "12 × 10.3 × 17",
+    "image": "/images/series/xk40900.jpg"
+  }
+}

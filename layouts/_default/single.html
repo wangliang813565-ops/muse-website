@@ -16,6 +16,9 @@
       {{ else }}{{ with .Params.categories }} · {{ delimit . ", " }}{{ end }}{{ end }}
       {{ with .ReadingTime }} · {{ . }} {{ if eq $.Lang "ar" }}دقيقة للقراءة{{ else }}min read{{ end }}{{ end }}
     </div>
+    {{- if .Params.series_codes }}
+    {{ partial "series-picks.html" . }}
+    {{ end }}
     {{ .Content }}
     {{ if .Params.cta }}
     <a href="{{ partial "wa-url.html" . }}" class="cta">{{ if eq .Lang "ar" }}تواصل معنا{{ else }}Get in Touch{{ end }}</a>

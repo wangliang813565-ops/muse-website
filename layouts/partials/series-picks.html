@@ -1,0 +1,30 @@
+{{- $page := . -}}
+{{- $ar := eq .Lang "ar" -}}
+<section class="series-picks" aria-labelledby="series-picks-title">
+  <h2 id="series-picks-title">{{ if $ar }}اختيار الصنف والعبوة{{ else }}Match the photo to the order code{{ end }}</h2>
+  <p>{{ if $ar }}توضح الصور تصاميم السلسلة. عند طلب شخصية بعينها، أرفق صورتها واسأل إن كانت متاحة بالاختيار. عدد القطع يبيّن طريقة التعبئة ولا يضمن الحصول على شخصيات مختلفة. نؤكد تفاصيل الدفعة المتاحة وموعد الوصول عند التسعير.{{ else }}The photos show designs in each series. For a particular character, send a screenshot and ask if it can be selected. Pack counts describe quantities. A full display can still contain repeats. We confirm packing, availability and arrival for each order.{{ end }}</p>
+  {{ range .Params.series_codes }}
+    {{ $code := . }}{{ $item := index hugo.Data.series $code }}
+    {{ $name := index $item $page.Lang }}
+    {{ $config := images.Config (printf "static%s" $item.image) }}
+    {{ $msg := printf (cond $ar "مرحباً ميوز، أود الاستفسار عن %s (%s). الكمية __، المدينة __، التاريخ __. هل يمكن اختيار الشخصية؟ يرجى تأكيد التعبئة والتوافر والسعر شاملاً التوصيل." "Hello MUSE, I am looking for %s (%s). Pieces __, city __, date __. Can I choose a character? Please confirm packing, availability and the delivered price.") $name $code }}
+    <section class="series-item" id="{{ $code }}">
+      <figure>
+        <a href="{{ $item.image }}" aria-label="{{ if $ar }}عرض صورة{{ else }}Open photo of{{ end }} {{ $name }}"><img src="{{ $item.image }}" alt="{{ $name }} · {{ $code }}" width="{{ $config.Width }}" height="{{ $config.Height }}"></a>
+        <figcaption>{{ index $item.caption $page.Lang }}</figcaption>
+      </figure>
+      <div>
+        <h3>{{ $name }}</h3>
+        <bdi dir="ltr">{{ $code }}</bdi>
+        <dl>
+          <dt>{{ if $ar }}مقاس القطعة{{ else }}Item size{{ end }}</dt><dd>{{ $item.size }} {{ if $ar }}سم{{ else }}cm{{ end }}</dd>
+          <dt>{{ if $ar }}أبعاد العلبة بالسنتيمتر{{ else }}Individual box in cm{{ end }}</dt><dd><bdi dir="ltr">{{ $item.box }}</bdi></dd>
+          <dt>{{ if $ar }}عدد القطع في علبة العرض{{ else }}Pieces per display{{ end }}</dt><dd>{{ $item.display }}</dd>
+          <dt>{{ if $ar }}عدد القطع في الكرتون{{ else }}Pieces per carton{{ end }}</dt><dd>{{ $item.carton }}</dd>
+        </dl>
+        <a class="series-quote" href="{{ partial "wa-url.html" (dict "Lang" $page.Lang "Site" $page.Site "Permalink" $page.Permalink "Params" (dict "cta_message" $msg)) }}">{{ if $ar }}اسأل عبر واتساب عن{{ else }}Ask on WhatsApp about{{ end }} <bdi>{{ $code }}</bdi> ↗</a>
+      </div>
+    </section>
+  {{ end }}
+  <p><a href="{{ "locations/blind-box-wholesale-dubai-uae/" | relLangURL }}">{{ if $ar }}تشتري لمتجر في الإمارات؟ راجع خطوات طلب الجملة وحساب الكميات.{{ else }}Buying for a UAE shop? Check wholesale order quantities and delivery details.{{ end }}</a></p>
+</section>

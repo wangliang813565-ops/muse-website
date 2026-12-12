@@ -7,6 +7,11 @@
   {{- $photo = $media.full.RelPermalink -}}
   {{- $alt = $.Params.photo_alt -}}
 {{- end -}}
+{{- with .Params.series_codes -}}
+  {{- $item := index hugo.Data.series (index . 0) -}}
+  {{- $photo = $item.image -}}
+  {{- $alt = printf "%s · %s" (index $item $.Lang) (index . 0) -}}
+{{- end -}}
 {{- if and (not $photo) .IsHome -}}
   {{- $photo = "/images/hero-seaside-wide.jpg" -}}
 {{- else if and (not $photo) (or .IsSection (eq .Section "locations")) -}}
