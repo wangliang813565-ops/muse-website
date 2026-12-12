@@ -1,9 +1,11 @@
 ---
-title: "Inside the Dumia Forest Galaxy Tales Collection — Dubai's Most Versatile Designer Toy Series"
+title: "Dumia Forest Galaxy Tales in Dubai | Three Formats and Pack Sizes"
 slug: "dumia-forest-galaxy-tales-collection-guide"
 date: 2026-05-21
-lastmod: 2026-05-27
-description: "One IP, three formats, endless display possibilities. A complete guide to the Dumia Forest Galaxy Tales collection — from blind boxes to movable vinyl plush to the crossbody bag that collectors cannot stop talking about."
+lastmod: 2026-12-12
+showBuyerAnswer: true
+series_codes: ["HX41100","HX31200","HX40200"]
+description: "Forest Galaxy Tales comes in three formats. Compare the 17 cm Season 2 plush, 18 cm movable plush and 21 cm crossbody bag by code before ordering."
 categories: ["Designer Toys", "Collector's Guide"]
 tags: ["dumia forest dubai", "galaxy tales blind box", "designer toy collection guide", "dumia plush gcc", "crossbody bag blind box", "movable vinyl plush uae"]
 keywords: ["dumia forest galaxy tales dubai", "dumia blind box gcc", "designer toy collection guide uae", "dumia crossbody bag", "movable vinyl plush dubai", "dumia forest series guide"]
@@ -50,8 +52,8 @@ The three-format architecture means there is no single "correct" way to collect 
 
 **The lifestyle integrator** starts with the crossbody bag. They wear it, receive comments, and discover that carrying a designer toy into the world is more enjoyable than displaying one at home. From there, they might add a movable edition for their desk and a blind box for the bookshelf — not as a "collection" in the traditional sense but as an ecosystem of objects that follow them through their day.
 
-None of these approaches is more valid than the others. The point is that the Galaxy Tales architecture supports all of them, which is precisely what makes it the most versatile product line currently available through MUSE in Dubai.
+## Building a mixed order
 
-## The Dubai Advantage
+Each of these three codes packs six pieces per display and 36 per carton. For a shop testing two formats, one display of HX31200 and one of HX40200 adds up to 12 pieces. Keep them on separate lines so the supplier can confirm each one.
 
-All Galaxy Tales formats are available with Dubai ready stock, meaning GCC delivery in two to five days. For collectors accustomed to waiting three to five weeks for international shipments — a timeline that is standard when ordering directly from East Asian manufacturers — the difference is transformative. A collection that might take six months to build through international channels can be assembled in weeks through MUSE. In a collecting culture that moves as fast as Dubai's, that speed matters.
+[Plan a display order](/guides/blind-box-display-packs/#HX31200) and include the destination city and required date.

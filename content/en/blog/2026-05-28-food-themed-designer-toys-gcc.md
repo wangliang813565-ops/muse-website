@@ -2,8 +2,10 @@
 title: "A Feast for the Eyes: How Food-Themed Designer Toys Became the GCC's Sweetest Collecting Obsession"
 slug: "food-themed-designer-toys-gcc"
 date: 2026-05-28
-lastmod: 2026-05-28
-description: "From cream puff bunnies to fruit park figures, food-themed designer toys are having a moment in Dubai. Here is why GCC collectors cannot get enough of these deliciously designed collectibles."
+lastmod: 2026-12-12
+showBuyerAnswer: true
+series_codes: ["NY50700","NY50800"]
+description: "SHUYA Cream Puff Bunny Joy is a 12 cm collectible. Mood is a 7 cm keychain. Each display holds six pieces, so the two formats need separate order lines."
 categories: ["Designer Toys", "Trends"]
 tags: ["food themed designer toys", "kawaii collectibles dubai", "food blind box uae", "cream puff bunny toy", "fruit designer toys gcc"]
 keywords: ["food themed designer toys dubai", "cute collectibles uae", "food blind box gcc", "cream puff bunny collectible", "fruit plush toys dubai"]
@@ -22,9 +24,9 @@ But the GCC market adds its own layer to this appeal. This is a region where foo
 
 ### The Stars of the Menu
 
-Several series currently available through MUSE are driving the food-themed wave in Dubai, and each brings a distinct flavour to the category.
+The same cream puff motif works on a desk and on a bag. The difference is easiest to see in the two SHUYA designs.
 
-**SHUYA Cream Puff Bunny** is perhaps the purest expression of the trend. Available as both a **12CM blind box figure** and a **7CM vinyl plush keychain**, SHUYA takes the universally beloved form of a cream puff and gives it a personality. The character design is deceptively simple — round, soft, with expressive features that suggest shyness and warmth — but the execution is precise. The cream puff "shell" texture is rendered in vinyl with a matte finish that mimics the real pastry, while the bunny elements are integrated so naturally that you stop seeing the food reference and start seeing a character.
+Choose **Joy NY50700** for a shelf or **Mood NY50800** for a keyring. Both have 108 pieces per carton, or 18 displays per code.
 
 What makes SHUYA work so well in the GCC context is its versatility. The 7CM keychain version becomes a bag charm for a weekend brunch at a Dubai café — a piece of wearable whimsy that starts conversations. The 12CM version belongs on a desk or a dressing table, a small moment of sweetness in the middle of a workday.
 
@@ -60,4 +62,4 @@ The table is set. The guests are arriving. All that is left is to start collecti
 
 ---
 
-*Explore the full range of food-themed designer toys — including SHUYA Cream Puff Bunny, Dumia Food Talk, and Fruit and Vegetable Park series — at MUSE Trendy Toy. All items available with Dubai ready stock, delivered across the GCC in 2-5 days. [Shop the collection](/products/) or reach out via WhatsApp for personalised curation.*
+[Plan a SHUYA order](/guides/blind-box-display-packs/#NY50700). For example, two displays of Joy and one of Mood give you 12 shelf pieces and six keychains.
