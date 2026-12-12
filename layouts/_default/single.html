@@ -9,25 +9,18 @@
     </div>
     {{ .Content }}
     {{ if .Params.cta }}
-    <a href="{{ partial "wa-url.html" . }}" class="cta">Get in Touch</a>
+    <a href="{{ partial "wa-url.html" . }}" class="cta">{{ if eq .Lang "ar" }}تواصل معنا{{ else }}Get in Touch{{ end }}</a>
     {{ end }}
   </article>
 
-  {{/* Internal links: Related products */}}
-  {{ $products := where .Site.Pages "Section" "products" }}
-  {{ if and (eq .Section "blog") (gt (len $products) 0) }}
+  {{ if eq .Section "blog" }}
   <div style="margin-top:3rem; padding-top:2rem; border-top:1px solid var(--cream-dark);">
-    <h3 style="font-family:var(--font-heading); font-size:1.2rem; color:var(--taupe); margin-bottom:1.2rem; letter-spacing:1px;">Explore Our Collection</h3>
-    <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:1rem;">
-      {{ range first 4 (shuffle $products) }}
-      <a href="{{ .Permalink }}" style="text-decoration:none;">
-        <div class="product-card">
-          {{ with .Params.image }}<img src="{{ . }}" alt="{{ $.Title }}" loading="lazy">{{ end }}
-          <div class="product-name">{{ .Title }}</div>
-        </div>
-      </a>
-      {{ end }}
-    </div>
+    <h2>{{ if eq .Lang "ar" }}اختر حسب احتياجاتك{{ else }}Buying for a store or an event?{{ end }}</h2>
+    <ul style="padding-inline-start:1.25rem;line-height:2">
+      <li><a href="{{ "products/" | relLangURL }}#retail">{{ if eq .Lang "ar" }}اختر تشكيلة من المجسّمات والتعليقات لمتجرك{{ else }}Plan a retail mix of figures and bag charms{{ end }}</a></li>
+      <li><a href="{{ "custom/" | relLangURL }}">{{ if eq .Lang "ar" }}جهّز طلب منتجات بشخصية علامتك التجارية{{ else }}Brief a custom character project{{ end }}</a></li>
+      <li><a href="{{ "guides/corporate-gift-sourcing-dubai/" | relLangURL }}#compare-quotes">{{ if eq .Lang "ar" }}احسب تكلفة الهدية بعد التسليم بالدرهم{{ else }}Compare delivered costs per gift in AED{{ end }}</a></li>
+    </ul>
   </div>
   {{ end }}
 </div>

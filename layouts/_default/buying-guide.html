@@ -15,6 +15,7 @@
   </nav>
   <h1>{{ .Title }}</h1>
   <p class="guide-summary">{{ .Params.summary }}</p>
+  {{ if eq .TranslationKey "corporate-gift-sourcing-dubai" }}{{ partial "quote-comparison.html" . }}{{ end }}
   {{ .Content }}
   <section aria-labelledby="guide-faq-title">
     <h2 id="guide-faq-title">{{ if eq .Lang "ar" }}أسئلة قبل بدء المشروع{{ else }}Questions before you start{{ end }}</h2>

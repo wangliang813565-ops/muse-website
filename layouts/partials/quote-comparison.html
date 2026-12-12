@@ -1,0 +1,58 @@
+{{ $ar := eq .Lang "ar" }}
+<section id="compare-quotes" aria-labelledby="quote-title">
+  <style>
+    #compare-quotes { background:var(--cream-dark);padding:clamp(1rem,3vw,2rem);margin:2rem 0;border-radius:12px;scroll-margin-top:6rem }
+    #compare-quotes h2 { margin:0 0 .8rem;line-height:1.25 }
+    #compare-quotes .offers { display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:1rem;margin-block:1rem }
+    #compare-quotes fieldset { border:1px solid var(--sand);padding:1rem;min-inline-size:0;margin:0;border-radius:8px }
+    #compare-quotes legend { font-weight:bold;padding-inline:.5rem }
+    #compare-quotes label { display:block;font-size:1rem;margin-block:.4rem }
+    #compare-quotes input { display:block;border:1px solid var(--greige);color:var(--taupe);border-radius:5px;padding:.55rem;font:inherit;inline-size:100%;min-width:0;box-sizing:border-box;background:white }
+    #compare-quotes .qty { max-width:18rem }
+    #compare-quotes output { display:block;font-weight:bold;margin-block:1rem;white-space:pre-line }
+    #compare-quotes button { border:1px solid var(--taupe);border-radius:6px;background:var(--taupe);color:white;padding:.7rem 1.2rem;font:inherit;cursor:pointer }
+  </style>
+  <h2 id="quote-title">{{ if $ar }}قارن تكلفة الهدية الواحدة بالدرهم{{ else }}Compare two gift quotes in AED{{ end }}</h2>
+  <p>{{ if $ar }}استخدم الكمية والمواصفات وموقع التسليم نفسها للعرضين. اجمع تكاليف العينة والقالب والشحن والضرائب غير المشمولة في سعر القطعة. أدخل صفراً إذا كان كل شيء مشمولاً.{{ else }}Use the same quantity, specification and delivery address for both quotes. Add up any sample, tooling, freight and tax charges outside the packed unit price. Enter zero if everything is included.{{ end }}</p>
+  <p>{{ if $ar }}تكلفة الهدية بعد التسليم تساوي سعر القطعة المغلّفة مضافاً إليه مجموع التكاليف الإضافية مقسوماً على عدد الهدايا.{{ else }}Delivered cost per gift = packed unit price + extra charges divided by the number of gifts.{{ end }}</p>
+  <form hidden autocomplete="off">
+    <label class="qty">{{ if $ar }}عدد الهدايا{{ else }}Number of gifts{{ end }}<input type="number" min="1" step="1" required inputmode="numeric"></label>
+    <div class="offers">
+      {{ range slice "A" "B" }}
+      <fieldset><legend>{{ if $ar }}العرض{{ else }}Quote{{ end }} <bdi>{{ . }}</bdi></legend>
+        <label>{{ if $ar }}سعر القطعة مع التغليف{{ else }}Packed price per gift{{ end }}<input type="number" min="0" step="0.01" required inputmode="decimal"></label>
+        <label>{{ if $ar }}إجمالي التكاليف الإضافية للطلب{{ else }}Extra charges for the whole order{{ end }}<input type="number" min="0" step="0.01" required inputmode="decimal"></label>
+      </fieldset>
+      {{ end }}
+    </div>
+    <button type="submit">{{ if $ar }}احسب التكلفة{{ else }}Compare costs{{ end }}</button>
+    <output aria-live="polite"></output>
+    <small>{{ if $ar }}تبقى الأرقام على جهازك ولا تُرسل مع طلب عرض السعر.{{ else }}Figures stay on your device and are left out of your enquiry.{{ end }}</small>
+  </form>
+  <script>
+  (() => {
+    const form = document.querySelector('#compare-quotes form');
+    const result = form.querySelector('output');
+    const ar = document.documentElement.lang === 'ar';
+    const money = new Intl.NumberFormat(ar ? 'ar-AE' : 'en-AE', {style:'currency',currency:'AED'});
+    function total(q, unit, extra) {
+      return q * Math.round(unit * 100) + Math.round(extra * 100);
+    }
+    form.addEventListener('input', () => { result.textContent = ''; });
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      const [q, a, x, b, y] = Array.from(form.querySelectorAll('input'), el => el.valueAsNumber);
+      const costs = [total(q,a,x),total(q,b,y)];
+      if (!costs.every(Number.isSafeInteger) || !Number.isSafeInteger(q) || q < 1) {
+        result.textContent = ar ? 'تحقّق من الكمية والمبالغ.' : 'Check your quantities and amounts.';
+        return;
+      }
+      const lines = costs.map((c,i) => (i ? 'B' : 'A') + ' · ' + money.format(c/100) +
+        (ar ? ' للطلب، ' : ' total, ') + money.format(c/(q*100)) + (ar ? ' للهدية' : ' per gift'));
+      lines.push((ar ? 'فرق التكلفة للطلب بالكامل · ' : 'Difference for the full order · ') + money.format(Math.abs(costs[0]-costs[1])/100));
+      result.textContent = lines.join('\n');
+    });
+    form.hidden = false;
+  })();
+  </script>
+</section>
