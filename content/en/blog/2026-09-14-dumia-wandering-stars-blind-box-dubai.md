@@ -4,10 +4,9 @@ date: 2026-09-14
 draft: false
 categories: ["Designer Toys"]
 tags: ["dubai", "blind-box", "maytree", "dumia", "collectibles", "gulf", "plush"]
-description: "Explore Maytree's Dumia Wandering Stars blind box series — cosmic-themed plush collectibles that blend celestial storytelling with vinyl artistry, available with Dubai ready stock."
+description: "Dumia Wandering Stars (HX40900) combines celestial motifs with vinyl and plush details. Confirm whether you are buying a sealed surprise box or a specific character before ordering."
+showBuyerAnswer: true
 ---
-
-# Dumia Wandering Stars: A Celestial Blind Box Collection for Dubai's Night Sky Dreamers
 
 There is something about the desert night sky that captures the imagination. Step outside Dubai on a clear evening, look up past the city lights, and you will find a canopy of stars so dense it feels personal. Maytree's **Dumia Wandering Stars** series takes that feeling — the wonder of cosmic exploration — and distills it into a blind box collection that speaks to the dreamer in every collector.
 

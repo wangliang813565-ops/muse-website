@@ -23,11 +23,15 @@
 {{ $page := dict "@context" "https://schema.org" "@type" $kind "@id" (printf "%s#webpage" .Permalink)
   "url" .Permalink "name" .Title "inLanguage" .Lang "isPartOf" $site "publisher" $org }}
 {{ with .Description }}{{ $page = merge $page (dict "description" .) }}{{ end }}
+{{ range .Translations }}
+  {{ $relation := cond (eq $.Lang "ar") "translationOfWork" "workTranslation" }}
+  {{ $page = merge $page (dict $relation (dict "@id" (printf "%s#webpage" .Permalink) "inLanguage" .Lang "url" .Permalink)) }}
+{{ end }}
 {{ if and (eq .Section "products") .IsPage }}
   {{/* Enquiry catalogue. No price, stock, rating or offer inferred. */}}
   {{ $item := dict "@type" (cond (eq .Params.sku "DXD-ACP-GROUP") "Thing" "Product") "@id" (printf "%s#item" .Permalink) "name" .Title (cond (eq .Params.sku "DXD-ACP-GROUP") "identifier" "sku") .Params.sku "description" .Description "url" .Permalink }}
   {{ with .Params.image }}{{ $item = merge $item (dict "image" (. | absURL)) }}{{ end }}
-  {{ $page = merge $page (dict "about" $item) }}
+  {{ $page = merge $page (dict "about" $item "mainEntity" (dict "@id" (printf "%s#item" .Permalink))) }}
 {{ else if and (eq .Section "products") .IsSection }}
   {{ $items := slice }}
   {{ range $i, $p := .Pages }}
@@ -36,8 +40,10 @@
   {{ $page = merge $page (dict "mainEntity" (dict "@type" "ItemList" "name" .Title "numberOfItems" (len $items) "itemListElement" $items)) }}
 {{ else if in (slice "custom" "collaboration") .Section }}
   {{ $page = merge $page (dict "@type" "WebPage" "mainEntity" (dict "@type" "Service" "provider" $org "name" .Title "description" .Description "url" .Permalink)) }}
-{{ else if and (eq .Section "blog") .IsPage }}
-  {{ $article := dict "@type" "Article" "headline" .Title "description" .Description "publisher" $org "mainEntityOfPage" .Permalink "inLanguage" .Lang }}
+{{ else if and (in (slice "blog" "guides") .Section) .IsPage }}
+  {{ $article := dict "@type" "Article" "@id" (printf "%s#article" .Permalink) "url" .Permalink "headline" .Title "description" .Description "publisher" $org "mainEntityOfPage" (dict "@id" (printf "%s#webpage" .Permalink)) "inLanguage" .Lang }}
+  {{ if .Params.showBuyerAnswer }}{{ $article = merge $article (dict "abstract" .Description) }}{{ end }}
+  {{ if eq .Layout "buying-guide" }}{{ $article = merge $article (dict "abstract" .Params.summary) }}{{ end }}
   {{ with .Date }}{{ $article = merge $article (dict "datePublished" (.Format "2006-01-02T15:04:05Z07:00")) }}{{ end }}
   {{ with .Lastmod }}{{ $article = merge $article (dict "dateModified" (.Format "2006-01-02T15:04:05Z07:00")) }}{{ end }}
   {{ $page = merge $page (dict "mainEntity" $article) }}
