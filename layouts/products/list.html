@@ -10,12 +10,15 @@
   }
   .products-hero-text { max-width: 600px; text-align: center; }
   .products-hero-text h1 { font-family: var(--font-heading); font-size: 2.6rem; color: var(--pearl); margin-bottom: 0.8rem; letter-spacing: 2px; }
-  .products-hero-text p { color: var(--blush); font-size: 1.05rem; line-height: 1.8; }
+  .products-hero-text p { color: var(--pearl); font-size: 1.05rem; line-height: 1.8; }
+  .products-hero-text a { color: inherit; text-decoration: underline; text-underline-offset: .2em; }
+  .products-hero-overlay { background: linear-gradient(#221b17e6, #221b17b3 48%, transparent); }
   @media (max-width: 768px) {
-    .products-hero { aspect-ratio: 4/3; }
+    .products-hero { aspect-ratio: auto; }
+    .products-hero img { display: block; aspect-ratio: 16/9; height: auto; }
     .products-hero-text h1 { font-size: 1.5rem; }
-    .products-hero-text p { font-size: 0.88rem; }
-    .products-hero-overlay { padding: 2rem 1.2rem; }
+    .products-hero-text p { font-size: 1rem; }
+    .products-hero-overlay { position: static; background: var(--taupe); padding: 1.4rem 1.2rem; }
   }
 </style>
 
@@ -25,7 +28,7 @@
   <div class="products-hero-overlay">
     <div class="products-hero-text">
       <h1>{{ .Params.hero_title | default .Title }}</h1>
-      <p>{{ .Description }}</p>
+      <p>{{ if eq .Lang "ar" }}للعرض على الرف، قارن{{ else }}Compare the soft vinyl and plush{{ end }} <a href="{{ "products/dxd-acp-panda/" | relLangURL }}">{{ if eq .Lang "ar" }}مجسّم باندا الخيزران من الفينيل المرن والقطيفة{{ else }}Bamboo Panda figure{{ end }}</a> (8–10 {{ if eq .Lang "ar" }}سم{{ else }}cm{{ end }}) {{ if eq .Lang "ar" }}مع{{ else }}with the smaller{{ end }} <a href="{{ "products/dxd-acp-kc-panda/" | relLangURL }}">{{ if eq .Lang "ar" }}تعليقة الحقيبة القطيفة الأصغر{{ else }}plush bag charm{{ end }}</a> (5–6 {{ if eq .Lang "ar" }}سم{{ else }}cm{{ end }}). {{ if eq .Lang "ar" }}المقاسات تقريبية. إذا أردت شخصية محددة، اسأل عن توافرها قبل اختيار صندوق مفاجآت عشوائي.{{ else }}Sizes are approximate. Ask whether a specific character is available before selecting a sealed random box.{{ end }}</p>
     </div>
   </div>
 </div>
@@ -34,14 +37,19 @@
   <h2 id="collection-choice-title">{{ if eq .Lang "ar" }}للعرض أم للحمل أم لهدية؟{{ else }}Display, carry or give?{{ end }}</h2>
   <p>{{ if eq .Lang "ar" }}قارن شكل المنتج وأبعاده وخاماته ومحتويات العبوة والعناية قبل اختيار الإصدار.{{ else }}Compare format, dimensions, materials, package contents and care before choosing the variant.{{ end }}</p>
   <a href="{{ "guides/designer-toy-buying-guide-dubai/" | relLangURL }}">{{ if eq .Lang "ar" }}اقرأ دليل اختيار المقتنيات{{ else }}Read the designer toy buying guide{{ end }}</a>
+  <h2 id="retail">{{ if eq .Lang "ar" }}هل تشتري لمتجر في الخليج؟{{ else }}Buying for a GCC store?{{ end }}</h2>
+  <p>{{ if eq .Lang "ar" }}أرسل رمز كل صنف وكميته ومدينة المتجر وموعد بدء العرض. قارن الحد الأدنى لكل صنف وعدد القطع في الكرتون وتوزيع الشخصيات وتكلفة الشحن. للعرض المعلّق، اطلب ارتفاع العبوة وأبعاد الخطاف.{{ else }}Send the SKU and quantity for each format, store city and first shelf date. Compare the minimum order per SKU, units per carton, assortment and freight. For a hanging display, ask for the packed height and hook dimensions.{{ end }}</p>
+  <a class="cta" href="{{ partial "wa-url.html" . }}">{{ if eq .Lang "ar" }}اطلب عرض سعر لمتجرك عبر واتساب{{ else }}Request a retail quote on WhatsApp{{ end }}</a>
+  <p><a href="{{ "custom/" | relLangURL }}">{{ if eq .Lang "ar" }}منتجات بعلامة متجرك{{ else }}Explore private label merchandise{{ end }}</a> · <a href="{{ "terms/" | relLangURL }}">{{ if eq .Lang "ar" }}شروط الطلب{{ else }}Ordering terms{{ end }}</a></p>
 </section>
 <div class="product-grid" style="max-width:var(--max-width); margin:2rem auto; padding:0 1rem;">
   {{ range .Pages }}
+  {{ $title := .Title }}
   <a href="{{ .Permalink }}" class="product-card" style="text-decoration:none;">
     {{ with .Params.image }}
-    <img src="{{ . }}" alt="{{ $.Title }}" loading="lazy">
+    <img src="{{ . }}" alt="{{ $title }}" loading="lazy">
     {{ end }}
-    <div class="product-name">{{ .Title }}</div>
+    <div class="product-name">{{ .Title }}<br><bdi dir="ltr">{{ .Params.sku }}</bdi></div>
     {{ with .Params.name_zh }}<div style="font-size:0.75rem; color:var(--greige); text-align:center; padding:0 0.8rem 0.6rem;">{{ . }}</div>{{ end }}
   </a>
   {{ end }}

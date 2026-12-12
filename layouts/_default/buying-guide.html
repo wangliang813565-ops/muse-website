@@ -21,8 +21,10 @@
     {{ range .Params.faq }}<h3>{{ .q }}</h3><p>{{ .a }}</p>{{ end }}
   </section>
   <div class="guide-contact">
+    {{ if eq .TranslationKey "designer-toy-buying-guide-dubai" }}<p>{{ if eq .Lang "ar" }}أرسل رمز المنتج والكمية والمدينة واسأل عن محتويات العبوة.{{ else }}Send the SKU, quantity and city to confirm what comes in the box.{{ end }}</p>{{ else }}
     <p>{{ if eq .Lang "ar" }}أرسل المناسبة والمستلمين والكمية وموعد التسليم ومتطلبات العلامة إلى MUSE.{{ else }}Send MUSE your occasion, recipients, quantity, delivery date and branding needs.{{ end }}</p>
-    <a class="cta" href="https://wa.me/{{ .Site.Params.whatsapp }}?text={{ .Params.cta_message | urlquery }}">{{ .Params.cta_label }}</a>
+    {{ end }}
+    <a class="cta" href="{{ partial "wa-url.html" . }}">{{ .Params.cta_label }}</a>
   </div>
 </article>
 {{ end }}

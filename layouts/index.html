@@ -193,11 +193,12 @@
     <div class="hero-text">
       <h1>{{ .Params.hero_title | default "Designer Toys for the Gulf Market" }}</h1>
       <p>{{ .Params.hero_subtitle | default "Designer toys, collectibles and corporate gifts, chosen around the recipient and occasion." }}</p>
-      <a href="https://wa.me/{{ .Site.Params.whatsapp }}" class="cta">{{ .Params.hero_cta_text }}</a>
+      <a href="{{ partial "wa-url.html" . }}" class="cta">{{ .Params.hero_cta_text }}</a>
     </div>
   </div>
 </div>
 
+<p class="studio-entry"><a href="{{ "products/" | relLangURL }}">{{ if eq .Lang "ar" }}قارن المجسّمات والتعليقات{{ else }}Compare figures and keychains{{ end }}</a> · <a href="{{ "products/" | relLangURL }}#retail">{{ if eq .Lang "ar" }}التوريد للمتاجر{{ else }}Retail distribution{{ end }}</a> · <a href="{{ "custom/" | relLangURL }}">{{ if eq .Lang "ar" }}هدايا مخصصة{{ else }}Custom gifts{{ end }}</a></p>
 <!-- Stats Bar -->
 <div class="stats-bar">
   <div class="stat-item">
@@ -206,7 +207,7 @@
   </div>
   <div class="stat-item">
     <div class="stat-num">6</div>
-    <div class="stat-label">GCC Countries</div>
+    <div class="stat-label">{{ if eq .Lang "ar" }}دول مجلس التعاون{{ else }}GCC Countries{{ end }}</div>
   </div>
   <div class="stat-item">
     <div class="stat-num">{{ if eq .Lang "ar" }}هدايا{{ else }}Gift{{ end }}</div>
@@ -214,12 +215,12 @@
   </div>
   <div class="stat-item">
     <div class="stat-num">1</div>
-    <div class="stat-label">Original IP</div>
+    <div class="stat-label">{{ if eq .Lang "ar" }}شخصية أصلية{{ else }}Original IP{{ end }}</div>
   </div>
 </div>
 
 <!-- Value Propositions -->
-<h2 class="section-title">Why MUSE</h2>
+<h2 class="section-title">{{ if eq .Lang "ar" }}لماذا MUSE؟{{ else }}Why MUSE{{ end }}</h2>
 <div class="section-line"></div>
 <div class="values">
   <div class="value-card">
@@ -243,46 +244,46 @@
 <div class="hala-spotlight">
   <img src="{{ "images/hala/hero_scene.png" | relURL }}" alt="Hala — Baby Saker Falcon" class="hala-spotlight-img" loading="lazy">
   <div class="hala-spotlight-text">
-    <div class="tagline">MUSE Original IP</div>
-    <h2>Meet Hala</h2>
-    <div class="subtitle">"A little piece of home"</div>
-    <p>A baby Saker Falcon from Abu Dhabi — the UAE's noble national bird, reimagined as a serene, cozy character in traditional Emirati dress. Hala embodies Gulf hospitality: warm, proud, and quietly healing.</p>
-    <a href="{{ "hala/" | relURL }}" class="cta-outline">Discover Hala</a>
+    <div class="tagline">{{ if eq .Lang "ar" }}شخصية أصلية من MUSE{{ else }}MUSE Original IP{{ end }}</div>
+    <h2>{{ if eq .Lang "ar" }}تعرّف إلى هالا{{ else }}Meet Hala{{ end }}</h2>
+    <div class="subtitle">{{ if eq .Lang "ar" }}«قطعة صغيرة من الوطن»{{ else }}"A little piece of home"{{ end }}</div>
+    <p>{{ if eq .Lang "ar" }}هالا شخصية صقر حر صغير من أبوظبي ابتكرتها MUSE بالزي الإماراتي التقليدي.{{ else }}Hala is MUSE’s original baby Saker Falcon from Abu Dhabi, dressed in traditional Emirati clothing.{{ end }}</p>
+    <a href="{{ "hala/" | relLangURL }}" class="cta-outline">{{ if eq .Lang "ar" }}اكتشف هالا{{ else }}Discover Hala{{ end }}</a>
   </div>
 </div>
 
 <!-- IP Services -->
-<h2 class="section-title">What We Do</h2>
+<h2 class="section-title">{{ if eq .Lang "ar" }}خدماتنا{{ else }}What We Do{{ end }}</h2>
 <div class="section-line"></div>
 <div class="ip-services">
   <div class="ip-service-card">
     <img src="{{ "images/hala/collab/hala-cacao-master.png" | relURL }}" alt="IP Collaboration" loading="lazy">
     <div class="ip-service-overlay">
-      <h3>IP Collaboration</h3>
-      <p>Co-branded blind boxes and themed character crossovers for your brand.</p>
-      <a href="{{ "collaboration/" | relURL }}">Learn More &rarr;</a>
+      <h3>{{ if eq .Lang "ar" }}التعاون في تصميم الشخصيات{{ else }}IP Collaboration{{ end }}</h3>
+      <p>{{ if eq .Lang "ar" }}صناديق مفاجآت وشخصيات تجمع بين علامتين.{{ else }}Co-branded blind boxes and themed character crossovers for your brand.{{ end }}</p>
+      <a href="{{ "collaboration/" | relLangURL }}">{{ if eq .Lang "ar" }}خيارات التعاون &larr;{{ else }}Learn More &rarr;{{ end }}</a>
     </div>
   </div>
   <div class="ip-service-card">
     <img src="{{ "images/hala/mockups/mockup_blindbox.png" | relURL }}" alt="Hala IP Licensing" loading="lazy">
     <div class="ip-service-overlay">
-      <h3>Hala IP Licensing</h3>
-      <p>Marketing license, brand collab, product license, space license — across GCC.</p>
-      <a href="{{ "hala/" | relURL }}">Explore &rarr;</a>
+      <h3>{{ if eq .Lang "ar" }}ترخيص شخصية هالا{{ else }}Hala IP Licensing{{ end }}</h3>
+      <p>{{ if eq .Lang "ar" }}ناقش استخدام هالا في الحملات والمنتجات ومساحات العرض في الخليج.{{ else }}Marketing license, brand collab, product license, space license — across GCC.{{ end }}</p>
+      <a href="{{ "hala/" | relLangURL }}">{{ if eq .Lang "ar" }}تعرّف إلى هالا &larr;{{ else }}Explore &rarr;{{ end }}</a>
     </div>
   </div>
   <div class="ip-service-card">
     <img src="{{ "images/hala/merch/keychain.jpg" | relURL }}" alt="Custom Merchandise" loading="lazy">
     <div class="ip-service-overlay">
-      <h3>Custom Merchandise</h3>
-      <p>From concept to delivery — keychains, tote bags, mugs, figures, and more.</p>
-      <a href="{{ "custom/" | relURL }}">Start a Project &rarr;</a>
+      <h3>{{ if eq .Lang "ar" }}منتجات مخصصة{{ else }}Custom Merchandise{{ end }}</h3>
+      <p>{{ if eq .Lang "ar" }}تعليقات مفاتيح وحقائب قماشية وأكواب ومجسّمات بهوية علامتك.{{ else }}From concept to delivery — keychains, tote bags, mugs, figures, and more.{{ end }}</p>
+      <a href="{{ "custom/" | relLangURL }}">{{ if eq .Lang "ar" }}ابدأ مشروعك &larr;{{ else }}Start a Project &rarr;{{ end }}</a>
     </div>
   </div>
 </div>
 
 <!-- Scene Gallery Strip -->
-<h2 class="section-title">Scenes from Hala's World</h2>
+<h2 class="section-title">{{ if eq .Lang "ar" }}مشاهد من عالم هالا{{ else }}Scenes from Hala's World{{ end }}</h2>
 <div class="section-line"></div>
 <div class="scene-strip">
   <img src="{{ "images/hala/scenes/scene_courtyard.png" | relURL }}" alt="Marble Courtyard" loading="lazy">
@@ -293,7 +294,7 @@
 </div>
 
 <!-- Product Showcase -->
-<h2 class="section-title">Our Collection</h2>
+<h2 class="section-title">{{ if eq .Lang "ar" }}مجموعتنا{{ else }}Our Collection{{ end }}</h2>
 <div class="section-line"></div>
 <div class="product-grid">
   <div class="product-card">
@@ -318,10 +319,10 @@
 
 <!-- About / CTA Banner -->
 <div class="about-banner">
-  <h2>The GCC's Designer Toy Partner</h2>
+  <h2>{{ if eq .Lang "ar" }}شريكك في الخليج لمقتنيات المصممين{{ else }}The GCC's Designer Toy Partner{{ end }}</h2>
   <p>{{ if eq .Lang "ar" }}تجمع MUSE في دبي بين مقتنيات المصممين ومشاريع هدايا الشركات. أخبرنا بالجمهور والاستخدام والوجهة لنناقش المنتج وطريقة تقديمه.{{ else }}MUSE brings designer toys and corporate gift projects together in Dubai. Tell us the audience, intended use and destination to discuss the product and presentation.{{ end }}</p>
   <p>{{ if eq .Lang "ar" }}نؤكّد المواصفات والكمية والتكلفة وجدول التسليم للمشروع المحدد.{{ else }}We confirm specifications, quantity, complete price and delivery schedule for the specific project.{{ end }}</p>
-  <a href="https://wa.me/{{ .Site.Params.whatsapp }}" class="cta">WhatsApp Us</a>
+  <a href="{{ partial "wa-url.html" . }}" class="cta">{{ if eq .Lang "ar" }}راسلنا عبر واتساب{{ else }}WhatsApp Us{{ end }}</a>
 </div>
 
 <section class="content" aria-labelledby="buyer-guides-title">
@@ -332,7 +333,7 @@
 <!-- Buyer questions: visible answers and FAQ schema share frontmatter -->
 {{ with .Params.faq }}
 <section style="max-width: var(--content-width); margin: 0 auto; padding: 3rem 2rem;">
-  <h2 class="section-title" style="margin-top: 0;">Frequently Asked Questions</h2>
+  <h2 class="section-title" style="margin-top: 0;">{{ if eq $.Lang "ar" }}الأسئلة الشائعة{{ else }}Frequently Asked Questions{{ end }}</h2>
   <div class="section-line"></div>
   {{ range . }}
   <details style="margin-bottom: 1rem; border-bottom: 1px solid var(--cream-dark); padding-bottom: 1rem;">
@@ -346,7 +347,7 @@
 <!-- Blog Section -->
 {{ $blogs := where .Site.RegularPages "Section" "blog" }}
 {{ if $blogs }}
-<h2 class="section-title">From the Blog</h2>
+<h2 class="section-title">{{ if eq .Lang "ar" }}من المدونة{{ else }}From the Blog{{ end }}</h2>
 <div class="section-line"></div>
 <div class="blog-list">
   {{ range first 3 $blogs.ByDate.Reverse }}

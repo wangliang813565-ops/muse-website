@@ -191,34 +191,34 @@
   <div class="collab-hero-overlay">
     <div class="collab-hero-text">
       <h1>{{ .Params.hero_title | default "IP Collaboration" }}</h1>
-      <p>Partner with MUSE to bring your brand into the world of designer toys. From themed character crossovers to co-branded collections, we create collectibles that resonate with the Gulf market.</p>
+      <p>{{ .Params.hero_subtitle }}</p>
     </div>
   </div>
 </div>
 
-<!-- Collaboration Models -->
-<h2 class="section-title">Collaboration Models</h2>
+<p class="content"><a href="{{ "hala/" | relLangURL }}">{{ if eq .Lang "ar" }}تعرّف إلى هالا{{ else }}Meet Hala{{ end }}</a> · <a href="{{ "custom/" | relLangURL }}">{{ if eq .Lang "ar" }}قارن المنتجات المخصصة{{ else }}Compare merchandise formats{{ end }}</a></p>
+<h2 class="section-title">{{ if eq .Lang "ar" }}خيارات التعاون{{ else }}Collaboration Models{{ end }}</h2>
 <div class="section-line"></div>
 <div class="collab-models">
   <div class="collab-model-card">
     <span class="icon">&#9830;</span>
-    <h3>Character Crossover</h3>
-    <p>Your brand identity meets our original IP. We redesign Hala or other characters in your brand's theme — from chocolate houses to fashion labels.</p>
+    <h3>{{ if eq .Lang "ar" }}تخصيص شخصية{{ else }}Character Crossover{{ end }}</h3>
+    <p>{{ if eq .Lang "ar" }}اختر هالا وحدّد عناصر هويتك التي تريد إبرازها في ملابس الشخصية أو إكسسواراتها.{{ else }}Choose Hala and identify how your colours or motifs should appear on the character’s outfit or accessories.{{ end }}</p>
   </div>
   <div class="collab-model-card">
     <span class="icon">&#9733;</span>
-    <h3>Co-Branded Collection</h3>
-    <p>A full product line — blind boxes, plush, keychains — carrying both brands. Joint marketing, shared audience, dual distribution.</p>
+    <h3>{{ if eq .Lang "ar" }}مجموعة بعلامتين{{ else }}Co-Branded Collection{{ end }}</h3>
+    <p>{{ if eq .Lang "ar" }}اختر صناديق مفاجآت أو دمى قماشية أو تعليقات. اتفق على موضع الشعارين وقنوات التوزيع.{{ else }}Choose blind boxes, plush toys or keychains. Agree where each logo appears and which retail channels will carry the collection.{{ end }}</p>
   </div>
   <div class="collab-model-card">
     <span class="icon">&#9998;</span>
-    <h3>Custom IP Development</h3>
-    <p>We design an entirely new character from your brief. Full ownership transfer available. From sketch to 3D to mass production.</p>
+    <h3>{{ if eq .Lang "ar" }}ابتكار شخصية جديدة{{ else }}Custom IP Development{{ end }}</h3>
+    <p>{{ if eq .Lang "ar" }}نبتكر شخصية من موجزك. اتفق على الملكية والأسواق والاستخدامات المسموحة قبل اعتماد العينة.{{ else }}We design a new character from your brief. Agree ownership, territories and permitted uses before sample approval.{{ end }}</p>
   </div>
 </div>
 
 <!-- Case Study: Chocolate Collection -->
-<h2 class="section-title">Case Study: Dama Chocolate Collection</h2>
+<h2 class="section-title">{{ if eq .Lang "ar" }}مجموعة داما للشوكولاتة{{ else }}Case Study: Dama Chocolate Collection{{ end }}</h2>
 <div class="section-line"></div>
 
 <!-- Spotlight: hero image + text -->
@@ -307,44 +307,44 @@
 </div>
 
 <!-- Process -->
-<h2 class="section-title">How We Work</h2>
+<h2 class="section-title">{{ if eq .Lang "ar" }}خطوات المشروع{{ else }}How We Work{{ end }}</h2>
 <div class="section-line"></div>
 <div class="process-flow">
   <div class="flow-step">
     <img src="{{ "images/hala/steps/step1-design.png" | relURL }}" alt="Design" loading="lazy">
     <span class="flow-num">01</span>
-    <h3>Brief</h3>
-    <p>Your vision, our pen</p>
+    <h3>{{ if eq .Lang "ar" }}الموجز{{ else }}Brief{{ end }}</h3>
+    <p>{{ if eq .Lang "ar" }}أهداف المشروع{{ else }}Your vision, our pen{{ end }}</p>
   </div>
   <div class="flow-step">
     <img src="{{ "images/hala/steps/step2-concept.png" | relURL }}" alt="Concept Art" loading="lazy">
     <span class="flow-num">02</span>
-    <h3>Concept</h3>
-    <p>Character design</p>
+    <h3>{{ if eq .Lang "ar" }}الفكرة{{ else }}Concept{{ end }}</h3>
+    <p>{{ if eq .Lang "ar" }}تصميم الشخصية{{ else }}Character design{{ end }}</p>
   </div>
   <div class="flow-step">
     <img src="{{ "images/hala/steps/step3-prototype.png" | relURL }}" alt="Prototype" loading="lazy">
     <span class="flow-num">03</span>
-    <h3>Prototype</h3>
-    <p>Blueprint & sampling</p>
+    <h3>{{ if eq .Lang "ar" }}النموذج الأولي{{ else }}Prototype{{ end }}</h3>
+    <p>{{ if eq .Lang "ar" }}المخطط والعينة{{ else }}Blueprint & sampling{{ end }}</p>
   </div>
   <div class="flow-step">
     <img src="{{ "images/hala/steps/step4-production.png" | relURL }}" alt="Production" loading="lazy">
     <span class="flow-num">04</span>
-    <h3>Production</h3>
-    <p>Factory & QC</p>
+    <h3>{{ if eq .Lang "ar" }}الإنتاج{{ else }}Production{{ end }}</h3>
+    <p>{{ if eq .Lang "ar" }}التصنيع وفحص الجودة{{ else }}Factory & QC{{ end }}</p>
   </div>
   <div class="flow-step">
     <img src="{{ "images/hala/steps/step5-logistics.png" | relURL }}" alt="Logistics" loading="lazy">
     <span class="flow-num">05</span>
-    <h3>Logistics</h3>
-    <p>GCC-wide delivery</p>
+    <h3>{{ if eq .Lang "ar" }}الشحن{{ else }}Logistics{{ end }}</h3>
+    <p>{{ if eq .Lang "ar" }}التسليم في الخليج{{ else }}GCC-wide delivery{{ end }}</p>
   </div>
   <div class="flow-step">
     <img src="{{ "images/hala/steps/step6-retail.png" | relURL }}" alt="Retail Launch" loading="lazy">
     <span class="flow-num">06</span>
-    <h3>Launch</h3>
-    <p>On shelf, on brand</p>
+    <h3>{{ if eq .Lang "ar" }}الإطلاق{{ else }}Launch{{ end }}</h3>
+    <p>{{ if eq .Lang "ar" }}العرض في المتاجر{{ else }}On shelf, on brand{{ end }}</p>
   </div>
 </div>
 
@@ -353,9 +353,9 @@
   <img src="{{ "images/hala/phantom-banner.png" | relURL }}" alt="" style="width:100%; height:100%; object-fit:cover; object-position:left center; position:absolute; top:0; left:0;" loading="lazy">
   <div style="position:absolute; top:0; left:0; right:0; bottom:0; background:linear-gradient(to right, rgba(10,10,10,0.2) 0%, rgba(10,10,10,0.6) 45%, rgba(10,10,10,0.85) 100%); display:flex; align-items:center; justify-content:flex-end; padding:0 8%;">
     <div style="max-width:420px; text-align:right;">
-      <h2 style="font-family:var(--font-heading); font-size:2rem; color:var(--sand); margin-bottom:1rem; letter-spacing:2px; border:none; padding:0;">Start a Collaboration</h2>
-      <p style="color:var(--blush); font-size:1rem; line-height:1.8; margin-bottom:1.5rem;">Tell us about your brand and what you envision. Our team in Dubai will get back to you within 24 hours.</p>
-      <a href="https://wa.me/{{ .Site.Params.whatsapp }}" class="cta">WhatsApp Us</a>
+      <h2 style="font-family:var(--font-heading); font-size:2rem; color:var(--sand); margin-bottom:1rem; letter-spacing:2px; border:none; padding:0;">{{ if eq .Lang "ar" }}ابدأ التعاون{{ else }}Start a Collaboration{{ end }}</h2>
+      <p style="color:var(--blush); font-size:1rem; line-height:1.8; margin-bottom:1.5rem;">{{ if eq .Lang "ar" }}أرسل تفاصيل الشخصية والسوق المستهدف وقنوات البيع وموعد الإطلاق.{{ else }}Share the character, target market, sales channels and launch date.{{ end }}</p>
+      <a href="{{ partial "wa-url.html" . }}" class="cta">{{ if eq .Lang "ar" }}راسلنا عبر واتساب{{ else }}WhatsApp Us{{ end }}</a>
     </div>
   </div>
 </div>

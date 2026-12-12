@@ -4,6 +4,9 @@
 
 ## Key Pages
 
+- [Detailed buying information](https://toys.aimuse.ae/llms-full.txt) — catalogue codes, retail orders, custom production and terms
+- [العربية](https://toys.aimuse.ae/ar/) — [كتالوج المنتجات](https://toys.aimuse.ae/ar/products/) · [منتجات مخصصة](https://toys.aimuse.ae/ar/custom/) · [التعاون](https://toys.aimuse.ae/ar/collaboration/) · [هالا](https://toys.aimuse.ae/ar/hala/)
+
 - [Homepage](https://toys.aimuse.ae/) — Overview of MUSE, value propositions, and product showcase
 - [Products](https://toys.aimuse.ae/products/) — Full catalog of designer toys, blind boxes, and collectible figures
 - [Hala IP](https://toys.aimuse.ae/hala/) — Our original IP: Hala, a baby Saker Falcon character inspired by UAE heritage
@@ -39,8 +42,8 @@ MUSE brings designer toys, blind boxes, figures, plush keychains and corporate g
 ### Where does MUSE deliver?
 We serve buyers across the GCC: UAE, Saudi Arabia, Qatar, Kuwait, Bahrain, and Oman. Confirm availability, shipping route and delivery schedule for the specific order.
 
-### How is MUSE different from Pop Mart?
-MUSE combines a GCC-focused designer toy collection with corporate gifting and custom merchandise services. Compare the actual product, branding options and confirmed delivery proposal rather than assuming a universal delivery time for either business.
+### How can a retailer request an assortment?
+Send the SKU, quantity per format, store city and required shelf date. Confirm carton sizes, assortment, minimum order and freight.
 
 ### Does MUSE do corporate gifts?
 Yes. Start with the occasion, recipients, quantity, required date and destination, and branding needs. Materials, packaging, sample approval, pricing and delivery are agreed for each project.

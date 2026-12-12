@@ -9,6 +9,8 @@ summary: "Start with the recipient and required delivery date. Choose an existin
 cta_label: "Discuss your gift brief"
 cta_message: "Hello MUSE, I would like to discuss a corporate gift brief. Occasion: __. Recipients: __. Quantity: __. Delivery date and city: __. Branding: __."
 faq:
+  - q: "How do I compare two quotes for mascot keychains?"
+    a: "Match the dimensions, fabric, attachment, artwork and packaging for the same quantity. Add sample, tooling, freight and applicable taxes to each quote, then divide each total by the number of finished pieces."
   - q: "Which route should I choose for a fixed event date?"
     a: "Start by checking the exact product, quantity and delivery destination. Compare an existing product with simple packaging against the time needed to approve and produce a custom item. Confirm a schedule for your selected route before ordering."
   - q: "Can an existing collectible carry our company branding?"

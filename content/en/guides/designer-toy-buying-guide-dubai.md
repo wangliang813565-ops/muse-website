@@ -36,7 +36,7 @@ A collector may want a named series or a particular character. A gift buyer need
 
 **Plush keychain or hanging accessory:** check the attachment and size for the intended bag or display. Ask for material and care information, including any rigid details or detachable components.
 
-Our catalogue includes DaiXiaoDai Animal Carnival figures and keychain variants. Use the exact variant name in your enquiry so the figure and its keychain version are not treated as the same item.
+Compare the [Bamboo Panda figure](/products/dxd-acp-panda/) (DXD-ACP-PANDA, about 8–10 cm) with the [Bamboo Panda keychain](/products/dxd-acp-kc-panda/) (DXD-ACP-KC-PANDA, about 5–6 cm). The same character appears in both formats. Ask for the SKU and whether the box is random before ordering.
 
 ## Ask about materials and the experience of using it
 

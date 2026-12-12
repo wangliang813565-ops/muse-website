@@ -9,7 +9,7 @@
     </div>
     {{ .Content }}
     {{ if .Params.cta }}
-    <a href="https://wa.me/{{ .Site.Params.whatsapp }}" class="cta">Get in Touch</a>
+    <a href="{{ partial "wa-url.html" . }}" class="cta">Get in Touch</a>
     {{ end }}
   </article>
 

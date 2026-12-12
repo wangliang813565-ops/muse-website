@@ -56,7 +56,7 @@
   }
   .product-cta {
     display: inline-block;
-    background: var(--sand);
+    background: var(--taupe);
     color: var(--white);
     padding: 0.8rem 2.5rem;
     border-radius: 2px;
@@ -81,11 +81,13 @@
   <div class="product-info">
     <h1>{{ .Title }}</h1>
     {{ with .Params.name_zh }}<div class="name-zh">{{ . }}</div>{{ end }}
-    {{ with .Params.category }}<span class="category-badge">{{ . }}</span>{{ end }}
+    {{ with .Params.category }}<span class="category-badge">{{ if eq $.Lang "ar" }}صندوق مفاجآت{{ else }}{{ . }}{{ end }}</span>{{ end }}
     {{ with .Params.price }}<div class="price">AED {{ . }}</div>{{ end }}
     {{ with .Params.price_note }}<div class="price-note">{{ . }}</div>{{ end }}
+    <p><bdi dir="ltr">{{ .Params.sku }}</bdi></p>
     <div class="description">{{ .Content }}</div>
-    <a href="https://wa.me/{{ .Site.Params.whatsapp }}?text=Hi%2C%20I'm%20interested%20in%20{{ .Title | urlquery }}" class="product-cta">Enquire on WhatsApp</a>
+    <a href="{{ partial "wa-url.html" . }}" class="product-cta">{{ if eq .Lang "ar" }}اسأل عن التوافر والسعر عبر واتساب{{ else }}Ask about availability and price on WhatsApp{{ end }}</a>
+    <p><a href="{{ "products/" | relLangURL }}">{{ if eq .Lang "ar" }}قارن مجسّمات السلسلة وتعليقاتها{{ else }}Compare figures and keychains{{ end }}</a> · <a href="{{ "guides/designer-toy-buying-guide-dubai/" | relLangURL }}">{{ if eq .Lang "ar" }}دليل اختيار المقتنيات{{ else }}Buying guide{{ end }}</a></p>
   </div>
 </div>
 

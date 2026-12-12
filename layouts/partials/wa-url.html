@@ -1,0 +1,14 @@
+{{- $ar := eq .Lang "ar" -}}
+{{- $message := cond $ar "مرحباً MUSE، أود الاستفسار عن المقتنيات والهدايا." "Hello MUSE, I have a question about collectibles and gifts." -}}
+{{- if .Params.cta_message -}}
+  {{- $message = .Params.cta_message -}}
+{{- else if .Params.sku -}}
+  {{- $message = printf (cond $ar "مرحباً MUSE، أود معرفة محتويات العبوة والتوافر والسعر مع التوصيل للصنف %s. الكمية __ والمدينة __." "Hello MUSE, please confirm contents, availability and delivered price for %s. Quantity __, city __.") .Params.sku -}}
+{{- else if eq .Section "products" -}}
+  {{- $message = cond $ar "أرغب في عرض سعر للتجزئة. الأصناف والكميات __، المدينة __، تاريخ الاستلام __." "Please quote for my shop. SKUs and quantities __, city __, required arrival __." -}}
+{{- else if eq .Section "custom" -}}
+  {{- $message = cond $ar "أرغب في عرض لتخصيص الهدايا. المنتج __، الكمية __، الشعار والتغليف __، التاريخ والمدينة __." "Please quote for custom gifts. Item __, quantity __, branding and packaging __, arrival date and city __." -}}
+{{- else if in (slice "hala" "collaboration") .Section -}}
+  {{- $message = cond $ar "أود مناقشة مشروع شخصيات. المنتج __، السوق __، قنوات البيع __." "I would like to discuss a character project. Product __, market __, sales channels __." -}}
+{{- end -}}
+{{- return (printf "https://wa.me/%s?text=%s" .Site.Params.whatsapp (urlquery (printf "%s\n%s" $message .Permalink))) -}}

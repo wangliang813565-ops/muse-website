@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{{ if .IsHome }}{{ .Site.Title }}{{ else if in .Title "MUSE" }}{{ .Title }}{{ else }}{{ .Title }} | {{ .Site.Title }}{{ end }}</title>
+  <title>{{ .Title }}{{ if not (in .Title "MUSE") }} | MUSE{{ end }}</title>
   <meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ .Site.Params.description }}{{ end }}">
   <link rel="canonical" href="{{ .Permalink }}">
   {{/* GEO: article time signals for AI freshness ranking */}}
@@ -18,7 +18,7 @@
     {{ end }}
     <link rel="alternate" hreflang="{{ .Lang }}" href="{{ .Permalink }}">
   {{ end }}
-  <link rel="alternate" hreflang="x-default" href="{{ .Permalink }}">
+  <link rel="alternate" hreflang="x-default" href="{{ with where .AllTranslations "Lang" "en" }}{{ (index . 0).Permalink }}{{ else }}{{ .Permalink }}{{ end }}">
   {{/* W3: OG image fallback */}}
   {{ with .Params.image }}<meta property="og:image" content="{{ . }}">{{ else }}<meta property="og:image" content="{{ "images/brand/muse-logo.png" | absURL }}">{{ end }}
   {{ template "_internal/opengraph.html" . }}
@@ -509,25 +509,25 @@
 </head>
 <body>
   <header>
-    <a href="{{ .Site.BaseURL }}" class="brand"><img src="{{ "images/brand/muse-logo.png" | relURL }}" alt="MUSE" class="brand-logo">MUSE</a>
+    <a href="{{ .Site.Home.RelPermalink }}" class="brand"><img src="{{ "images/brand/muse-logo.png" | relURL }}" alt="MUSE" class="brand-logo">MUSE</a>
     <button class="menu-toggle" onclick="this.nextElementSibling.classList.toggle('open')" aria-label="Menu">&#9776;</button>
     <nav>
-      <a href="{{ "hala/" | relLangURL }}">Hala IP</a>
-      <a href="{{ "collaboration/" | relLangURL }}">Collaboration</a>
-      <a href="{{ "custom/" | relLangURL }}">Custom</a>
+      <a href="{{ "hala/" | relLangURL }}">{{ if eq .Lang "ar" }}هالا{{ else }}Hala IP{{ end }}</a>
+      <a href="{{ "collaboration/" | relLangURL }}">{{ if eq .Lang "ar" }}التعاون{{ else }}Collaboration{{ end }}</a>
+      <a href="{{ "custom/" | relLangURL }}">{{ if eq .Lang "ar" }}التخصيص{{ else }}Custom{{ end }}</a>
       <a class="nav-corporate-gifts" href="https://gifts.aimuse.ae/{{ if eq .Lang "ar" }}ar/{{ end }}" aria-label="{{ if eq .Lang "ar" }}تخصيص هدايا الشركات{{ else }}Corporate gift customisation{{ end }}">{{ if eq .Lang "ar" }}هدايا الشركات{{ else }}Corporate Gifts{{ end }}</a>
-      <a href="{{ "products/" | relLangURL }}">Products</a>
-      <a href="{{ "blog/" | relLangURL }}">Blog</a>
-      <a href="{{ "about/" | relLangURL }}">About</a>
+      <a href="{{ "products/" | relLangURL }}">{{ if eq .Lang "ar" }}المنتجات{{ else }}Products{{ end }}</a>
+      <a href="{{ "blog/" | relLangURL }}">{{ if eq .Lang "ar" }}المدونة{{ else }}Blog{{ end }}</a>
+      <a href="{{ "about/" | relLangURL }}">{{ if eq .Lang "ar" }}من نحن{{ else }}About{{ end }}</a>
       {{ with .Site.GetPage "/locations" }}
         <a href="{{ .RelPermalink }}">Locations</a>
       {{ else }}
         <a href="{{ "locations/" | relURL }}" lang="en">Locations (English)</a>
       {{ end }}
-      {{ if eq .Lang "en" }}
-        <a href="{{ .Site.BaseURL }}ar/">العربية</a>
+      {{ range .Translations }}
+        <a href="{{ .RelPermalink }}" lang="{{ .Lang }}" hreflang="{{ .Lang }}">{{ .Language.LanguageName }}</a>
       {{ else }}
-        <a href="{{ .Site.BaseURL }}">English</a>
+        {{ range .Site.Home.Translations }}<a href="{{ .RelPermalink }}" lang="{{ .Lang }}">{{ .Language.LanguageName }}</a>{{ end }}
       {{ end }}
     </nav>
   </header>
@@ -538,7 +538,7 @@
     <div class="gold-line"></div>
     <p>&copy; {{ now.Year }} {{ .Site.Params.company }}. Dubai, UAE.</p>
     <p>
-      <a href="https://wa.me/{{ .Site.Params.whatsapp }}">WhatsApp</a> &middot;
+      <a href="{{ partial "wa-url.html" . }}">WhatsApp</a> &middot;
       <a href="https://instagram.com/musetrendytoy">Instagram</a> &middot;
       <a href="mailto:{{ .Site.Params.email }}">Email</a>
     </p>

@@ -146,62 +146,62 @@
 </div>
 
 <!-- Product Showcase -->
-<h2 class="section-title">What We Make</h2>
+<h2 class="section-title">{{ if eq .Lang "ar" }}منتجاتنا{{ else }}What We Make{{ end }}</h2>
 <div class="section-line"></div>
 <div class="merch-showcase">
   <div class="merch-item">
     <img src="{{ "images/hala/merch/keychain.jpg" | relURL }}" alt="Hala Plush Keychain" loading="lazy">
     <div class="merch-label">
-      <div class="merch-name">Plush Keychain</div>
+      <div class="merch-name">{{ if eq .Lang "ar" }}تعليقة مفاتيح من القطيفة{{ else }}Plush Keychain{{ end }}</div>
       <div class="merch-moq">{{ if eq $.Lang "ar" }}كمية بحسب المشروع{{ else }}Quantity agreed per project{{ end }}</div>
     </div>
   </div>
   <div class="merch-item">
     <img src="{{ "images/hala/merch/tote-bag.jpg" | relURL }}" alt="Hala Canvas Tote Bag" loading="lazy">
     <div class="merch-label">
-      <div class="merch-name">Canvas Tote Bag</div>
+      <div class="merch-name">{{ if eq .Lang "ar" }}حقيبة قماشية{{ else }}Canvas Tote Bag{{ end }}</div>
       <div class="merch-moq">{{ if eq $.Lang "ar" }}كمية بحسب المشروع{{ else }}Quantity agreed per project{{ end }}</div>
     </div>
   </div>
   <div class="merch-item">
     <img src="{{ "images/hala/merch/mug.jpg" | relURL }}" alt="Hala Ceramic Mug" loading="lazy">
     <div class="merch-label">
-      <div class="merch-name">Ceramic Mug</div>
+      <div class="merch-name">{{ if eq .Lang "ar" }}كوب سيراميك{{ else }}Ceramic Mug{{ end }}</div>
       <div class="merch-moq">{{ if eq $.Lang "ar" }}كمية بحسب المشروع{{ else }}Quantity agreed per project{{ end }}</div>
     </div>
   </div>
   <div class="merch-item">
     <img src="{{ "images/hala/merch/tumbler.jpg" | relURL }}" alt="Hala Insulated Tumbler" loading="lazy">
     <div class="merch-label">
-      <div class="merch-name">Insulated Tumbler</div>
+      <div class="merch-name">{{ if eq .Lang "ar" }}كوب حراري{{ else }}Insulated Tumbler{{ end }}</div>
       <div class="merch-moq">{{ if eq $.Lang "ar" }}كمية بحسب المشروع{{ else }}Quantity agreed per project{{ end }}</div>
     </div>
   </div>
   <div class="merch-item">
     <img src="{{ "images/hala/merch/phone-stand.jpg" | relURL }}" alt="Hala Phone Stand" loading="lazy">
     <div class="merch-label">
-      <div class="merch-name">Phone Stand</div>
+      <div class="merch-name">{{ if eq .Lang "ar" }}حامل هاتف{{ else }}Phone Stand{{ end }}</div>
       <div class="merch-moq">{{ if eq $.Lang "ar" }}كمية بحسب المشروع{{ else }}Quantity agreed per project{{ end }}</div>
     </div>
   </div>
   <div class="merch-item">
     <img src="{{ "images/hala/merch/wireless-charger.jpg" | relURL }}" alt="Hala Wireless Charger" loading="lazy">
     <div class="merch-label">
-      <div class="merch-name">Wireless Charger</div>
+      <div class="merch-name">{{ if eq .Lang "ar" }}شاحن لاسلكي{{ else }}Wireless Charger{{ end }}</div>
       <div class="merch-moq">{{ if eq $.Lang "ar" }}كمية بحسب المشروع{{ else }}Quantity agreed per project{{ end }}</div>
     </div>
   </div>
   <div class="merch-item">
     <img src="{{ "images/hala/merch/notebook.jpg" | relURL }}" alt="Hala Notebook" loading="lazy">
     <div class="merch-label">
-      <div class="merch-name">Hardcover Notebook</div>
+      <div class="merch-name">{{ if eq .Lang "ar" }}دفتر بغلاف صلب{{ else }}Hardcover Notebook{{ end }}</div>
       <div class="merch-moq">{{ if eq $.Lang "ar" }}كمية بحسب المشروع{{ else }}Quantity agreed per project{{ end }}</div>
     </div>
   </div>
   <div class="merch-item">
     <img src="{{ "images/hala/merch/fridge-magnet.png" | relURL }}" alt="Hala Fridge Magnet" loading="lazy">
     <div class="merch-label">
-      <div class="merch-name">Fridge Magnet</div>
+      <div class="merch-name">{{ if eq .Lang "ar" }}مغناطيس ثلاجة{{ else }}Fridge Magnet{{ end }}</div>
       <div class="merch-moq">{{ if eq $.Lang "ar" }}كمية بحسب المشروع{{ else }}Quantity agreed per project{{ end }}</div>
     </div>
   </div>
@@ -212,29 +212,34 @@
   <h2 id="spec-choice-title">{{ if eq .Lang "ar" }}ما الذي نحدده قبل الإنتاج؟{{ else }}What do we agree before production?{{ end }}</h2>
   <p>{{ if eq .Lang "ar" }}حدّد المستلمين والاستخدام والأبعاد والخامات والتشطيب والعلامة ومحتويات العبوة. اعتمد التصميم والعينة معاً، ثم أكّد الكمية والتكلفة وجدول التسليم للمشروع المختار.{{ else }}Define recipients and use, dimensions, materials, finish, branding and package contents. Approve artwork and the physical sample together, then confirm quantity, complete price and delivery schedule for the selected project.{{ end }}</p>
 </section>
+<section class="content">
+  <h2>{{ if eq .Lang "ar" }}التسعير والإنتاج{{ else }}Pricing and production{{ end }}</h2>
+  {{ range .Params.faq }}<h3>{{ .q }}</h3><p>{{ .a }}</p>{{ end }}
+  <p><a href="{{ "terms/" | relLangURL }}">{{ if eq .Lang "ar" }}شروط الطلب{{ else }}Order terms{{ end }}</a> · <a href="{{ "products/" | relLangURL }}">{{ if eq .Lang "ar" }}قارن منتجات الكتالوج{{ else }}Compare catalogue items{{ end }}</a> · <a href="{{ "collaboration/" | relLangURL }}">{{ if eq .Lang "ar" }}التعاون في تصميم الشخصيات{{ else }}Character collaboration{{ end }}</a></p>
+</section>
 <!-- Use Cases -->
-<h2 class="section-title">Popular Use Cases</h2>
+<h2 class="section-title">{{ if eq .Lang "ar" }}أفكار للمناسبات والمتاجر{{ else }}Popular Use Cases{{ end }}</h2>
 <div class="section-line"></div>
 <div class="use-cases">
   <div class="use-case">
     <span class="uc-icon">&#9788;</span>
-    <h3>Ramadan & Eid Gifts</h3>
-    <p>Branded collectibles for seasonal corporate gifting. Custom packaging with your company logo.</p>
+    <h3>{{ if eq .Lang "ar" }}هدايا رمضان والعيد{{ else }}Ramadan & Eid Gifts{{ end }}</h3>
+    <p>{{ if eq .Lang "ar" }}مقتنيات موسمية بتغليف يحمل شعار شركتك.{{ else }}Branded collectibles for seasonal corporate gifting. Custom packaging with your company logo.{{ end }}</p>
   </div>
   <div class="use-case">
     <span class="uc-icon">&#9733;</span>
-    <h3>Brand Mascot Merch</h3>
-    <p>Turn your brand mascot into a blind box series, plush line, or limited-edition vinyl figure.</p>
+    <h3>{{ if eq .Lang "ar" }}منتجات بشخصية العلامة{{ else }}Brand Mascot Merch{{ end }}</h3>
+    <p>{{ if eq .Lang "ar" }}حوّل شخصية علامتك إلى سلسلة صناديق مفاجآت أو دمى قماشية أو مجسّمات من الفينيل.{{ else }}Turn your brand mascot into a blind box series, plush line, or limited-edition vinyl figure.{{ end }}</p>
   </div>
   <div class="use-case">
     <span class="uc-icon">&#9998;</span>
-    <h3>Event Giveaways</h3>
-    <p>Conferences, exhibitions, and product launches. Memorable collectibles that people keep, not throw away.</p>
+    <h3>{{ if eq .Lang "ar" }}هدايا الفعاليات{{ else }}Event Giveaways{{ end }}</h3>
+    <p>{{ if eq .Lang "ar" }}اختر مقتنيات يسهل حملها من المؤتمرات والمعارض وفعاليات إطلاق المنتجات.{{ else }}Conferences, exhibitions, and product launches. Memorable collectibles that people keep, not throw away.{{ end }}</p>
   </div>
   <div class="use-case">
     <span class="uc-icon">&#9830;</span>
-    <h3>Retail Private Label</h3>
-    <p>Launch your own toy brand. We handle design, production, and Dubai warehouse fulfillment.</p>
+    <h3>{{ if eq .Lang "ar" }}علامة المتجر الخاصة{{ else }}Retail Private Label{{ end }}</h3>
+    <p>{{ if eq .Lang "ar" }}حدّد أبعاد الرف وموضع الباركود وعدد القطع في الكرتون لمتجرك.{{ else }}Specify shelf dimensions, barcode placement and units per carton for your store.{{ end }}</p>
   </div>
 </div>
 
@@ -248,9 +253,9 @@
   <img src="{{ "images/hala/phantom-banner.png" | relURL }}" alt="" style="width:100%; height:100%; object-fit:cover; object-position:left center; position:absolute; top:0; left:0;" loading="lazy">
   <div style="position:absolute; top:0; left:0; right:0; bottom:0; background:linear-gradient(to right, rgba(10,10,10,0.2) 0%, rgba(10,10,10,0.6) 45%, rgba(10,10,10,0.85) 100%); display:flex; align-items:center; justify-content:flex-end; padding:0 8%;">
     <div style="max-width:420px; text-align:right;">
-      <h2 style="font-family:var(--font-heading); font-size:2rem; color:var(--sand); margin-bottom:1rem; letter-spacing:2px; border:none; padding:0;">Ready to Create?</h2>
+      <h2 style="font-family:var(--font-heading); font-size:2rem; color:var(--sand); margin-bottom:1rem; letter-spacing:2px; border:none; padding:0;">{{ if eq .Lang "ar" }}هل نبدأ مشروعك؟{{ else }}Ready to Create?{{ end }}</h2>
       <p style="color:var(--blush); font-size:1rem; line-height:1.8; margin-bottom:1.5rem;">{{ if eq .Lang "ar" }}أرسل المناسبة والمستلمين والكمية والموعد والوجهة ومتطلبات العلامة لنناقش المسار المناسب.{{ else }}Send the occasion, recipients, quantity, required date and destination, and branding needs to discuss the right route.{{ end }}</p>
-      <a href="https://wa.me/{{ .Site.Params.whatsapp }}" class="cta">Start Your Project</a>
+      <a href="{{ partial "wa-url.html" . }}" class="cta">{{ if eq .Lang "ar" }}ابدأ مشروعك{{ else }}Start Your Project{{ end }}</a>
     </div>
   </div>
 </div>

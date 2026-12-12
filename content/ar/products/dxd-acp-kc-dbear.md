@@ -2,7 +2,7 @@
 title: "DaiXiaoDai ميدالية مفاتيح كرنفال الحيوانات - الدب البليد"
 slug: "dxd-acp-kc-dbear"
 name_ar: "DaiXiaoDai حفلة كرنفال الحيوانات - تعليقة - الدب البليد"
-description: "تعليقة قطيفة صغيرة من سلسلة حفلة كرنفال الحيوانات DaiXiaoDai"
+description: "DaiXiaoDai ميدالية مفاتيح كرنفال الحيوانات - الدب البليد. تعليقة قطيفة بحجم يقارب 5–6 سم. تأكّد من محتويات العبوة والتوافر."
 category: "Blind Box"
 price: ""
 price_note: ""
@@ -10,4 +10,4 @@ image: "https://wangliang813565-ops.github.io/muse-tiktok-media/products/daixiao
 sku: "DXD-ACP-KC-DBEAR"
 ---
 
-تعليقة قطيفة صغيرة من سلسلة حفلة كرنفال الحيوانات DaiXiaoDai
+تعليقة من القطيفة للحقيبة أو المفاتيح بحجم يقارب 5–6 سم. إذا كنت تريد الشخصية الظاهرة في الصورة، اسأل عن إمكانية طلبها بالاسم. محتوى صندوق المفاجآت المغلق عشوائي.

@@ -1,298 +1,54 @@
-{{/* Organization Schema — always present */}}
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  "name": "{{ .Site.Params.brand }}",
-  "alternateName": ["MUSE", "MUSE Designer Toys", "musetrendytoy"],
-  "legalName": "{{ .Site.Params.company }}",
-  "knowsAbout": [
-    "designer toys",
-    "blind boxes",
-    "vinyl figures",
-    "plush collectibles",
-    "art toys",
-    "limited edition collectibles",
-    "corporate gifting",
-    "branded merchandise",
-    "Ramadan gifts",
-    "Eid gifts",
-    "UAE National Day gifts",
-    "Saker Falcon",
-    "Hala IP",
-    "Emirati heritage characters",
-    "GCC retail distribution",
-    "Dubai warehouse logistics",
-    "Pop Mart competition",
-    "China designer toy supply chain",
-    "Middle East collectibles market"
-  ],
-  "url": "{{ .Site.BaseURL }}",
-  "email": "{{ .Site.Params.email }}",
-  "telephone": "{{ .Site.Params.phone }}",
-  "address": {
-    "@type": "PostalAddress",
-    "addressLocality": "Dubai",
-    "addressCountry": "AE"
-  },
-  "sameAs": [
-    "https://instagram.com/musetrendytoy",
-    "https://www.linkedin.com/in/SXZi2qcUoM",
-    "https://wa.me/{{ .Site.Params.whatsapp }}",
-    "https://www.wikidata.org/wiki/Q139955597"
-  ]
-}
-</script>
-
-{{/* LocalBusiness Schema — GEO: local search visibility */}}
+{{ $orgID := printf "%s#organization" .Site.BaseURL }}
+{{ $org := dict "@id" $orgID }}
+{{ $site := dict "@id" (printf "%s#website" .Site.BaseURL) }}
+{{ $name := "MUSE Trendy Toy" }}
+{{ $company := dict "@context" "https://schema.org" "@type" "Organization" "@id" $orgID
+  "name" $name "alternateName" (slice .Site.Params.brand "MUSE Designer Toys")
+  "legalName" .Site.Params.company "url" .Site.BaseURL "email" .Site.Params.email
+  "telephone" .Site.Params.phone "logo" ("images/brand/muse-logo.png" | absURL)
+  "address" (dict "@type" "PostalAddress" "addressLocality" "Dubai" "addressCountry" "AE")
+  "sameAs" (slice "https://instagram.com/musetrendytoy") }}
+<script type="application/ld+json">{{ $company | jsonify | safeJS }}</script>
 {{ if .IsHome }}
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "LocalBusiness",
-  "name": "{{ .Site.Params.brand }}",
-  "alternateName": ["MUSE", "MUSE Designer Toys"],
-  "legalName": "{{ .Site.Params.company }}",
-  "url": "{{ .Site.BaseURL }}",
-  "telephone": "{{ .Site.Params.phone }}",
-  "email": "{{ .Site.Params.email }}",
-  "description": "{{ .Site.Params.description }}",
-  "address": {
-    "@type": "PostalAddress",
-    "streetAddress": "Dubai, UAE",
-    "addressLocality": "Dubai",
-    "addressRegion": "Dubai",
-    "addressCountry": "AE"
-  },
-  "geo": {
-    "@type": "GeoCoordinates",
-    "latitude": "25.2048",
-    "longitude": "55.2708"
-  },
-  "areaServed": [
-    {"@type": "Country", "name": "United Arab Emirates"},
-    {"@type": "Country", "name": "Saudi Arabia"},
-    {"@type": "Country", "name": "Qatar"},
-    {"@type": "Country", "name": "Kuwait"},
-    {"@type": "Country", "name": "Bahrain"},
-    {"@type": "Country", "name": "Oman"}
-  ],
-  "priceRange": "$$",
-  "openingHoursSpecification": {
-    "@type": "OpeningHoursSpecification",
-    "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"],
-    "opens": "09:00",
-    "closes": "18:00"
-  },
-  "sameAs": [
-    "https://instagram.com/musetrendytoy",
-    "https://www.linkedin.com/in/SXZi2qcUoM",
-    "https://www.wikidata.org/wiki/Q139955597"
-  ]
-}
-</script>
-
-{{/* WebSite Schema with SearchAction — homepage only */}}
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "WebSite",
-  "name": "{{ .Site.Params.brand }}",
-  "alternateName": ["MUSE", "MUSE Designer Toys"],
-  "url": "{{ .Site.BaseURL }}",
-  "inLanguage": ["en", "ar"]
-}
-</script>
-{{ end }}
-
-{{/* Article Schema — for blog posts */}}
-{{ if and (eq .Section "blog") .IsPage }}
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Article",
-  "speakable": {
-    "@type": "SpeakableSpecification",
-    "cssSelector": [".speakable", "h1", "h2"]
-  },
-  "headline": "{{ .Title }}",
-  "description": "{{ .Description }}",
-  "datePublished": "{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}",
-  "dateModified": "{{ .Lastmod.Format "2006-01-02T15:04:05Z07:00" }}",
-  "author": {
-    "@type": "Person",
-    "name": "Leon Wang",
-    "jobTitle": "Founder & CEO",
-    "worksFor": {
-      "@type": "Organization",
-      "name": "{{ .Site.Params.brand }}",
-      "url": "{{ .Site.BaseURL }}"
-    },
-    "sameAs": ["https://instagram.com/musetrendytoy", "https://www.linkedin.com/in/SXZi2qcUoM"]
-  },
-  "publisher": {
-    "@type": "Organization",
-    "name": "{{ .Site.Params.brand }}"
-  },
-  "mainEntityOfPage": "{{ .Permalink }}"
-  {{ with .Params.keywords }},
-  "keywords": {{ . | jsonify }}
+<script type="application/ld+json">{{ merge $site (dict "@context" "https://schema.org" "@type" "WebSite" "publisher" $org "name" $name "url" .Site.BaseURL "inLanguage" (slice "en" "ar")) | jsonify | safeJS }}</script>
+{{ else }}
+  {{ $crumbs := slice }}
+  {{ range .Ancestors.Reverse | append . }}
+    {{ $crumbs = $crumbs | append (dict "@type" "ListItem" "position" (add 1 (len $crumbs)) "name" .Title "item" .Permalink) }}
   {{ end }}
-}
-</script>
+  <script type="application/ld+json">{{ dict "@context" "https://schema.org" "@type" "BreadcrumbList" "itemListElement" $crumbs | jsonify | safeJS }}</script>
 {{ end }}
 
-{{/* Enquiry catalogue: retain item facts without an unsupported sales offer. */}}
+{{ $kind := cond .IsSection "CollectionPage" "WebPage" }}
+{{ $page := dict "@context" "https://schema.org" "@type" $kind "@id" (printf "%s#webpage" .Permalink)
+  "url" .Permalink "name" .Title "inLanguage" .Lang "isPartOf" $site "publisher" $org }}
+{{ with .Description }}{{ $page = merge $page (dict "description" .) }}{{ end }}
 {{ if and (eq .Section "products") .IsPage }}
-{{ $item := dict "@type" "Thing" "@id" (printf "%s#item" .Permalink) "name" .Title "description" .Description "url" .Permalink }}
-{{ with .Params.image }}{{ $item = merge $item (dict "image" (. | absURL)) }}{{ end }}
-{{ $page := dict "@context" "https://schema.org" "@type" "WebPage" "@id" (printf "%s#webpage" .Permalink) "url" .Permalink "name" .Title "description" .Description "inLanguage" .Lang "about" $item "publisher" (dict "@id" (printf "%s#organization" .Site.BaseURL)) }}
-<script type="application/ld+json">
-{{ $page | jsonify | safeJS }}
-</script>
+  {{/* Enquiry catalogue. No price, stock, rating or offer inferred. */}}
+  {{ $item := dict "@type" (cond (eq .Params.sku "DXD-ACP-GROUP") "Thing" "Product") "@id" (printf "%s#item" .Permalink) "name" .Title (cond (eq .Params.sku "DXD-ACP-GROUP") "identifier" "sku") .Params.sku "description" .Description "url" .Permalink }}
+  {{ with .Params.image }}{{ $item = merge $item (dict "image" (. | absURL)) }}{{ end }}
+  {{ $page = merge $page (dict "about" $item) }}
+{{ else if and (eq .Section "products") .IsSection }}
+  {{ $items := slice }}
+  {{ range $i, $p := .Pages }}
+    {{ $items = $items | append (dict "@type" "ListItem" "position" (add $i 1) "url" $p.Permalink "name" $p.Title) }}
+  {{ end }}
+  {{ $page = merge $page (dict "mainEntity" (dict "@type" "ItemList" "name" .Title "numberOfItems" (len $items) "itemListElement" $items)) }}
+{{ else if in (slice "custom" "collaboration") .Section }}
+  {{ $page = merge $page (dict "@type" "WebPage" "mainEntity" (dict "@type" "Service" "provider" $org "name" .Title "description" .Description "url" .Permalink)) }}
+{{ else if and (eq .Section "blog") .IsPage }}
+  {{ $article := dict "@type" "Article" "headline" .Title "description" .Description "publisher" $org "mainEntityOfPage" .Permalink "inLanguage" .Lang }}
+  {{ with .Date }}{{ $article = merge $article (dict "datePublished" (.Format "2006-01-02T15:04:05Z07:00")) }}{{ end }}
+  {{ with .Lastmod }}{{ $article = merge $article (dict "dateModified" (.Format "2006-01-02T15:04:05Z07:00")) }}{{ end }}
+  {{ $page = merge $page (dict "mainEntity" $article) }}
 {{ end }}
+<script type="application/ld+json">{{ $page | jsonify | safeJS }}</script>
 
-
-{{/* C4: ItemList Schema — /products/ section listing (GEO commercial page boost, audit C4) */}}
-{{ if and (eq .Section "products") .IsSection }}
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "ItemList",
-  "name": "Designer Toys & Collectibles by {{ .Site.Params.brand }}",
-  "description": "Curated catalog of designer toys, blind boxes, vinyl figures, and collectibles distributed across the GCC from Dubai.",
-  "numberOfItems": {{ len .Pages }},
-  "itemListElement": [
-    {{ range $i, $p := .Pages }}{{ if $i }},{{ end }}
-    {
-      "@type": "ListItem",
-      "position": {{ add $i 1 }},
-      "url": "{{ $p.Permalink }}",
-      "name": "{{ $p.Title }}"
-    }
-    {{ end }}
-  ]
-}
-</script>
-{{ end }}
-
-
-{{/* BreadcrumbList Schema — all non-home pages (Phase 3-T0a SEO standard) */}}
-{{ if not .IsHome }}
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  "itemListElement": [
-    {
-      "@type": "ListItem",
-      "position": 1,
-      "name": "Home",
-      "item": "{{ .Site.BaseURL }}"
-    }{{ range $i, $page := .Ancestors.Reverse }}{{ if ne $page.RelPermalink "/" }}{{ if and (ne $page.Lang "en") (eq $page.RelPermalink (printf "/%s/" $page.Lang)) }}{{ else }},
-    {
-      "@type": "ListItem",
-      "position": {{ add $i 2 }},
-      "name": "{{ $page.Title }}",
-      "item": "{{ $page.Permalink }}"
-    }{{ end }}{{ end }}{{ end }}{{ if not .IsSection }},
-    {
-      "@type": "ListItem",
-      "position": {{ add (len .Ancestors) 1 }},
-      "name": "{{ .Title }}",
-      "item": "{{ .Permalink }}"
-    }{{ end }}
-  ]
-}
-</script>
-{{ end }}
-
-
-{{/* C5 Person Schema — for /about/ page (founder profile, AI E-E-A-T signal) */}}
-{{ if eq .RelPermalink "/about/" }}
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Person",
-  "name": "Leon Wang",
-  "alternateName": ["王亮", "Wang Liang"],
-  "jobTitle": "Founder & CEO",
-  "worksFor": {
-    "@type": "Organization",
-    "name": "{{ .Site.Params.brand }}",
-    "legalName": "{{ .Site.Params.company }}",
-    "url": "{{ .Site.BaseURL }}"
-  },
-  "nationality": "China",
-  "homeLocation": {
-    "@type": "Place",
-    "name": "Dubai, UAE"
-  },
-  "knowsAbout": [
-    "designer toys distribution",
-    "GCC retail market",
-    "China designer toy supply chain",
-    "Saker Falcon IP development",
-    "Middle East corporate gifting",
-    "MENA cross-border e-commerce",
-    "AI-driven business operations"
-  ],
-  "sameAs": [
-    "https://instagram.com/musetrendytoy",
-    "https://www.linkedin.com/in/SXZi2qcUoM"
-  ],
-  "email": "leon@evplus.ae",
-  "telephone": "{{ .Site.Params.phone }}"
-}
-</script>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Person",
-  "name": "Dr. Zhao Xin",
-  "alternateName": ["Gloria", "赵欣"],
-  "jobTitle": "Co-Founder & Strategic Partner",
-  "worksFor": {
-    "@type": "Organization",
-    "name": "{{ .Site.Params.brand }}",
-    "url": "{{ .Site.BaseURL }}"
-  },
-  "alumniOf": {
-    "@type": "EducationalOrganization",
-    "name": "UCSI University"
-  },
-  "knowsAbout": [
-    "cross-border business operations",
-    "academic research",
-    "MUSE business strategy"
-  ]
-}
-</script>
-{{ end }}
-
-{{/* FAQ Schema — for pages with faq param */}}
-{{ with .Params.faq }}
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "speakable": {
-    "@type": "SpeakableSpecification",
-    "cssSelector": [".speakable", "h1", "h2"]
-  },
-  "mainEntity": [
-    {{ range $i, $qa := . }}
-    {{ if $i }},{{ end }}
-    {
-      "@type": "Question",
-      "name": "{{ $qa.q }}",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "{{ $qa.a }}"
-      }
-    }
-    {{ end }}
-  ]
-}
-</script>
+{{/* Only pages that render their front matter questions as visible text. */}}
+{{ if and .Params.faq (or .IsHome (eq .Layout "buying-guide") (eq .Section "custom")) }}
+  {{ $questions := slice }}
+  {{ range .Params.faq }}
+    {{ $questions = $questions | append (dict "@type" "Question" "name" .q "acceptedAnswer" (dict "@type" "Answer" "text" .a)) }}
+  {{ end }}
+  <script type="application/ld+json">{{ dict "@context" "https://schema.org" "@type" "FAQPage" "inLanguage" .Lang "mainEntity" $questions | jsonify | safeJS }}</script>
 {{ end }}
