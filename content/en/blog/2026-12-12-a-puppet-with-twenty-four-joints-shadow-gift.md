@@ -1,5 +1,5 @@
 ---
-title: "A tiny theatre with 24 joints: the engineering inside a shadow-puppet gift"
+title: "A flat puppet with up to 24 joints: the gift idea hiding in a shadow"
 slug: "shadow-puppet-articulated-gift-design"
 date: 2026-12-12
 lastmod: 2026-12-12
