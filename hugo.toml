@@ -59,3 +59,7 @@ enableEmoji = false
 [[module.mounts]]
   source = 'static/images/hala'
   target = 'assets/hala'
+[[module.mounts]]
+  source = 'static/images'
+  target = 'assets/gift-originals'
+  files = ['shining-cardsprites-*.jpg', 'maytree-forest-family-collection.jpg', 'aria-snow-whisper-mirror.jpg', 'ny50700-shuya-creampuff-bunny.jpg', 'mt31100-starlight-academy-whitbg.jpg']

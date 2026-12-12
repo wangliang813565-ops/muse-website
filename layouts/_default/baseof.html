@@ -13,7 +13,7 @@
   {{- end }}
   {{/* GEO: article time signals for AI freshness ranking */}}
   {{ if .IsPage }}
-  {{ with .Date }}<meta property="article:published_time" content="{{ .Format "2006-01-02T15:04:05Z07:00" }}">{{ end }}
+  {{ with (cond (and (eq .Section "blog") (isset .Params "gift_route")) .PublishDate .Date) }}<meta property="article:published_time" content="{{ .Format "2006-01-02T15:04:05Z07:00" }}">{{ end }}
   {{ with .Lastmod }}<meta property="article:modified_time" content="{{ .Format "2006-01-02T15:04:05Z07:00" }}">{{ end }}
   {{ end }}
   {{/* Only advertise alternate search results if both archive pages are eligible. */}}

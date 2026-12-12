@@ -1,0 +1,6 @@
+{{- $source := resources.Get (printf "gift-originals/%s" .) -}}
+{{- if not $source }}{{ errorf "Missing gift example %s" . }}{{ end -}}
+{{- $stem := printf "images/gift-examples/%s" (strings.TrimSuffix ".jpg" .) -}}
+{{- $small := $source.Resize "360x webp q84" | resources.Copy (printf "%s-360.webp" $stem) -}}
+{{- $full := $source.Resize "760x jpg q86" | resources.Copy (printf "%s-760.jpg" $stem) -}}
+{{- return (dict "small" $small "full" $full) -}}

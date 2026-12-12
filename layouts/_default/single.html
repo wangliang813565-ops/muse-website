@@ -9,19 +9,53 @@
     <h1>{{ .Title }}</h1>
     {{ if .Params.showBuyerAnswer }}<p class="buyer-answer">{{ .Description }}</p>{{ end }}
     <div class="meta" style="color: var(--greige); font-size: 0.9rem; margin-bottom: 2rem;">
-      {{ if not .Date.IsZero }}<time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>{{ end }}
-      {{ if eq .Section "case-studies" }}
+      {{ if and .Params.gift_route (ne .PublishDate .Date) }}نُشرت الترجمة العربية في <time datetime="{{ .PublishDate.Format "2006-01-02" }}">{{ .PublishDate.Format "2006-01-02" }}</time>{{ else if not .Date.IsZero }}<time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>{{ end }}
+      {{ if and .Params.gift_route (eq .PublishDate .Date) }} · {{ if eq .Lang "ar" }}آخر تحديث{{ else }}Updated{{ end }} <time datetime="{{ .Lastmod.Format "2006-01-02" }}">{{ .Lastmod.Format "2006-01-02" }}</time>
+      {{ else if eq .Section "case-studies" }}
         · <a href="{{ "case-studies/" | relLangURL }}">{{ if eq .Lang "ar" }}مشاريع ميوز{{ else }}MUSE projects{{ end }}</a>
         · {{ if eq .Lang "ar" }}آخر تحديث{{ else }}Updated{{ end }} <time datetime="{{ .Lastmod.Format "2006-01-02" }}">{{ .Lastmod.Format "2006-01-02" }}</time>
       {{ else }}{{ with .Params.categories }} · {{ delimit . ", " }}{{ end }}{{ end }}
       {{ with .ReadingTime }} · {{ . }} {{ if eq $.Lang "ar" }}دقيقة للقراءة{{ else }}min read{{ end }}{{ end }}
     </div>
+    {{ if .Params.gift_route }}
+    <style>
+      .gift-next{display:block;margin:1.5rem 0;padding:1rem 1.2rem;background:var(--ivory);border-inline-start:4px solid var(--sand);color:var(--taupe);font-weight:600;line-height:1.5}
+      .gift-next small{display:block;margin-bottom:.3rem;font-size:.8rem;font-weight:400}
+      .gift-next span{text-decoration:underline;text-underline-offset:.2em}
+      .gift-next:hover,.gift-next:focus-visible{background:var(--cream-dark);color:var(--taupe)}
+      .gift-examples{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1.4rem 0}
+      .gift-examples figure{margin:0}
+      .gift-examples img{display:block;width:100%;height:auto;border:1px solid var(--cream-dark)}
+      .gift-examples figcaption{font-size:.95rem;line-height:1.45;padding-top:.5rem}
+      .gift-questions{margin:1.75rem 0;border-top:1px solid var(--sand)}
+      .gift-questions h3{font-size:1.15rem;line-height:1.55;margin:1.25rem 0 .5rem}
+      .gift-questions p{margin:0}
+    </style>
+    <a class="gift-next" href="{{ partial "gift-route.html" . }}"><small>{{ if eq .Lang "ar" }}ميوز · هدايا الشركات{{ else }}MUSE Corporate Gifts{{ end }}</small><span>{{ .Params.gift_route.label }} ↗</span></a>
+    {{ with .Params.gift_photos }}
+    <div class="gift-examples">
+      {{ range . }}
+        {{ $m := partialCached "brief-photo.html" .file .file }}
+        <figure>
+          <img src="{{ $m.full.RelPermalink }}" srcset="{{ $m.small.RelPermalink }} 360w, {{ $m.full.RelPermalink }} 760w" sizes="(max-width: 800px) 44vw, 380px" alt="{{ .alt }}" width="{{ $m.full.Width }}" height="{{ $m.full.Height }}">
+          <figcaption>{{ .alt }}</figcaption>
+        </figure>
+      {{ end }}
+    </div>
+    {{ end }}
+    {{ end }}
     {{- if .Params.series_codes }}
     {{ partial "series-picks.html" . }}
     {{ end }}
     {{ .Content }}
+    {{ if .Params.gift_route }}
+    <section class="gift-questions">
+      <h2>{{ if eq .Lang "ar" }}أسئلة المشتريات{{ else }}Buyer questions{{ end }}</h2>
+      {{ range .Params.faq }}<div><h3>{{ .q }}</h3><p>{{ .a }}</p></div>{{ end }}
+    </section>
+    {{ end }}
     {{ if .Params.cta }}
-    <a href="{{ partial "wa-url.html" . }}" class="cta">{{ if eq .Lang "ar" }}تواصل معنا{{ else }}Get in Touch{{ end }}</a>
+    <a href="{{ partial "wa-url.html" . }}" class="cta">{{ if .Params.gift_route }}{{ if eq .Lang "ar" }}اطلب عرض سعر عبر واتساب{{ else }}Request a WhatsApp quote{{ end }}{{ else if eq .Lang "ar" }}تواصل معنا{{ else }}Get in Touch{{ end }}</a>
     {{ end }}
   </article>
 

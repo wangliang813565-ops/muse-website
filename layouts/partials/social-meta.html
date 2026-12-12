@@ -2,6 +2,12 @@
 {{- $photo := .Params.image | default "" -}}
 {{- $alt := .Title -}}
 {{- $media := false -}}
+{{- with .Params.gift_photos -}}
+  {{- $lead := index . 0 -}}
+  {{- $media = partialCached "brief-photo.html" $lead.file $lead.file -}}
+  {{- $photo = $media.full.RelPermalink -}}
+  {{- $alt = $lead.alt -}}
+{{- end -}}
 {{- with .Params.photo_source -}}
   {{- $media = partialCached "catalogue-photo.html" . . -}}
   {{- $photo = $media.full.RelPermalink -}}

@@ -76,8 +76,20 @@
   {{ $article := dict "@type" "Article" "@id" (printf "%s#article" .Permalink) "url" .Permalink "headline" .Title "description" .Description "publisher" $org "mainEntityOfPage" (dict "@id" (printf "%s#webpage" .Permalink)) "inLanguage" .Lang }}
   {{ if .Params.showBuyerAnswer }}{{ $article = merge $article (dict "abstract" .Description) }}{{ end }}
   {{ if eq .Layout "buying-guide" }}{{ $article = merge $article (dict "abstract" .Params.summary) }}{{ end }}
-  {{ with .Date }}{{ $article = merge $article (dict "datePublished" (.Format "2006-01-02T15:04:05Z07:00")) }}{{ end }}
+  {{ with (cond (isset .Params "gift_route") .PublishDate .Date) }}{{ $article = merge $article (dict "datePublished" (.Format "2006-01-02T15:04:05Z07:00")) }}{{ end }}
   {{ with .Lastmod }}{{ $article = merge $article (dict "dateModified" (.Format "2006-01-02T15:04:05Z07:00")) }}{{ end }}
+  {{ if .Params.gift_route }}
+    {{ $page = merge $page (dict "relatedLink" (partial "gift-route.html" .)) }}
+    {{ $article = merge $article (dict "articleBody" (printf "%s %s" .Description .Plain)) }}
+    {{ with .Params.gift_photos }}
+      {{ $photos := slice }}
+      {{ range . }}
+        {{ $media := partialCached "brief-photo.html" .file .file }}
+        {{ $photos = $photos | append $media.full.Permalink }}
+      {{ end }}
+      {{ $article = merge $article (dict "image" $photos) }}
+    {{ end }}
+  {{ end }}
   {{- with .Params.series_codes }}
     {{ $things := slice }}{{ $photos := slice }}
     {{ range . }}
@@ -92,7 +104,7 @@
 <script type="application/ld+json">{{ $page | jsonify | safeJS }}</script>
 
 {{/* Only pages that render their front matter questions as visible text. */}}
-{{ if and .Params.faq (or .IsHome .Params.wholesale (eq .Layout "buying-guide") (in (slice "custom" "collaboration") .Section)) }}
+{{ if and .Params.faq (or .IsHome .Params.gift_route .Params.wholesale (eq .Layout "buying-guide") (in (slice "custom" "collaboration") .Section)) }}
   {{ $questions := slice }}
   {{ range .Params.faq }}
     {{ $questions = $questions | append (dict "@type" "Question" "name" .q "acceptedAnswer" (dict "@type" "Answer" "text" .a)) }}
