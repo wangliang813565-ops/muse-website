@@ -1,12 +1,18 @@
 ---
-title: "DaiXiaoDai Animal Carnival - Headband Sheep"
+title: "DaiXiaoDai Headband Sheep figure | Animal Carnival"
 slug: "dxd-acp-sheep"
 name_zh: "呆小呆动物狂欢派对-发箍羊"
-description: "DaiXiaoDai Animal Carnival - Headband Sheep. Soft vinyl and plush figure, approximately 8–10 cm. Check the box format and availability."
+description: "DaiXiaoDai Headband Sheep figure, soft vinyl and plush, approximately 8–10 cm. White fleece, a pale blue bow and a grey bib with a white frill."
 category: "Blind Box"
 price: ""
 price_note: ""
-image: "https://wangliang813565-ops.github.io/muse-tiktok-media/products/daixiaodai/dxd-acp-sheep.png"
+photo_source: "daixiaodai/headband-sheep-figure.png"
+photo_alt: "DaiXiaoDai Headband Sheep figure — White fleece, a pale blue bow and a grey bib with a white frill."
+photo_detail: "White fleece, a pale blue bow and a grey bib with a white frill."
+character: "Headband Sheep"
+format: "figure"
+weight: 17
+other_format: "dxd-acp-kc-sheep"
 sku: "DXD-ACP-SHEEP"
 ---
 

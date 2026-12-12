@@ -1,12 +1,18 @@
 ---
-title: "كرنفال حيوانات داي شياو داي - ديناصور وردي"
+title: "مجسّم الديناصور الوردي من داي شياو داي في سلسلة كرنفال الحيوانات"
 slug: "dxd-acp-pdino"
 name_ar: "حفلة كرنفال حيوانات داي شياو داي - ديناصور وردي"
-description: "كرنفال حيوانات داي شياو داي - ديناصور وردي. مجسم من الفينيل المرن والقطيفة بحجم يقارب 8–10 سم. تأكّد من محتويات العبوة والتوافر."
+description: "مجسّم الديناصور الوردي من داي شياو داي، من الفينيل المرن والقطيفة بحجم يقارب 8–10 سم. زي ديناصور وردي بقرن بنفسجي فاتح ووشاح أخضر بمربعات."
 category: "Blind Box"
 price: ""
 price_note: ""
-image: "https://wangliang813565-ops.github.io/muse-tiktok-media/products/daixiaodai/dxd-acp-pdino.png"
+photo_source: "daixiaodai/pink-dinosaur-figure.png"
+photo_alt: "مجسّم الديناصور الوردي من داي شياو داي — زي ديناصور وردي بقرن بنفسجي فاتح ووشاح أخضر بمربعات."
+photo_detail: "زي ديناصور وردي بقرن بنفسجي فاتح ووشاح أخضر بمربعات."
+character: "الديناصور الوردي"
+format: "figure"
+weight: 16
+other_format: "dxd-acp-kc-pdino"
 sku: "DXD-ACP-PDINO"
 ---
 

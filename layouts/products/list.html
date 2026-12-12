@@ -20,11 +20,24 @@
     .products-hero-text p { font-size: 1rem; }
     .products-hero-overlay { position: static; background: var(--taupe); padding: 1.4rem 1.2rem; }
   }
+  .carnival {max-width:var(--max-width);margin:0 auto 3rem;padding-inline:1rem}
+  .carnival > p {max-width:44rem;margin:0 auto 1.5rem}
+  .carnival .product-grid {padding:0}
+  .carnival .product-card {position:relative}
+  .carnival .product-choice:only-of-type::after {content:"";position:absolute;inset:0}
+  .carnival .product-card img {display:block;object-fit:contain;height:auto;background:var(--cream-dark)}
+  .product-choice {display:grid;gap:.15rem;padding:.85rem;color:var(--taupe);line-height:1.4;overflow-wrap:anywhere}
+  .product-choice + .product-choice {border-top:1px solid var(--cream-dark)}
+  .product-choice :is(span,bdi,small) {font-size:.8rem}
+  .product-choice small {font-weight:bold;color:#81542f}
+  .product-choice strong {text-decoration:underline;text-underline-offset:.2em}
+  .product-choice:is(:hover,:focus-visible) {background:var(--cream-dark);color:var(--taupe);outline-offset:-3px}
+  @media(max-width:420px){.product-choice{padding:.55rem}.product-choice bdi{font-size:.71rem}}
 </style>
 
 <!-- Hero -->
 <div class="products-hero">
-  <img src="{{ "images/products_hero.jpg" | relURL }}" alt="MUSE Product Collection">
+  <img src="{{ "images/products_hero.jpg" | relURL }}" alt="{{ if eq .Lang "ar" }}مجموعة ميوز{{ else }}MUSE Product Collection{{ end }}">
   <div class="products-hero-overlay">
     <div class="products-hero-text">
       <h1>{{ .Params.hero_title | default .Title }}</h1>
@@ -42,17 +55,30 @@
   <a class="cta" href="{{ partial "wa-url.html" . }}">{{ if eq .Lang "ar" }}اطلب عرض سعر لمتجرك عبر واتساب{{ else }}Request a retail quote on WhatsApp{{ end }}</a>
   <p><a href="{{ "custom/" | relLangURL }}">{{ if eq .Lang "ar" }}منتجات بعلامة متجرك{{ else }}Explore private label merchandise{{ end }}</a> · <a href="{{ "terms/" | relLangURL }}">{{ if eq .Lang "ar" }}شروط الطلب{{ else }}Ordering terms{{ end }}</a></p>
 </section>
-<div class="product-grid" style="max-width:var(--max-width); margin:2rem auto; padding:0 1rem;">
-  {{ range .Pages }}
-  {{ $title := .Title }}
-  <a href="{{ .Permalink }}" class="product-card" style="text-decoration:none;">
-    {{ with .Params.image }}
-    <img src="{{ . }}" alt="{{ $title }}" loading="lazy">
+{{ $ar := eq .Lang "ar" }}
+<section class="carnival" aria-label="{{ if $ar }}دليل الصور{{ else }}Photo catalogue{{ end }}">
+  <p>{{ if $ar }}تضمّ بعض الصور تعليقتين. اختر اسم الشخصية بحسب موضعها في الصورة للتحقّق من رمزها ومحتويات العبوة.{{ else }}Some photos show two charms. Choose a name by its position in the photo to check the item code and box format.{{ end }}</p>
+  <div class="product-grid">
+    {{ range .Pages }}
+      {{ if not .Params.second_in_photo }}
+      <article class="product-card">
+        {{ if .Params.photo_source }}
+          {{ partial "catalogue-img.html" (dict "page" . "card" true) }}
+        {{ else if .Params.image }}<img src="{{ .Params.image }}" alt="{{ .Title }}" loading="lazy">{{ end }}
+        {{ $choices := slice . }}
+        {{ with .Params.pictured_with }}{{ $choices = $choices | append ($.Site.GetPage (printf "/products/%s" .)) }}{{ end }}
+        {{ range $choices }}
+          <a class="product-choice" href="{{ .Permalink }}">
+            {{ with .Params.position_label }}<small>{{ . }}</small>{{ end }}
+            <strong>{{ .Params.character | default .Title }}</strong>
+            {{ if eq .Params.format "figure" }}<span>{{ if $ar }}مجسّم · نحو 8–10 سم{{ else }}Figure · approx. 8–10 cm{{ end }}</span>{{ else if eq .Params.format "charm" }}<span>{{ if $ar }}تعليقة · نحو 5–6 سم{{ else }}Charm · approx. 5–6 cm{{ end }}</span>{{ end }}
+            <bdi dir="ltr">{{ .Params.sku }}</bdi>
+          </a>
+        {{ end }}
+      </article>
+      {{ end }}
     {{ end }}
-    <div class="product-name">{{ .Title }}<br><bdi dir="ltr">{{ .Params.sku }}</bdi></div>
-    {{ with .Params.name_zh }}<div style="font-size:0.75rem; color:var(--greige); text-align:center; padding:0 0.8rem 0.6rem;">{{ . }}</div>{{ end }}
-  </a>
-  {{ end }}
-</div>
+  </div>
+</section>
 
 {{ end }}

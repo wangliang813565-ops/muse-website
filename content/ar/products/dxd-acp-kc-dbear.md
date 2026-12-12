@@ -1,12 +1,21 @@
 ---
-title: "DaiXiaoDai ميدالية مفاتيح كرنفال الحيوانات - الدب البليد"
+title: "تعليقة الدب البني من داي شياو داي في سلسلة كرنفال الحيوانات"
 slug: "dxd-acp-kc-dbear"
 name_ar: "DaiXiaoDai حفلة كرنفال الحيوانات - تعليقة - الدب البليد"
-description: "DaiXiaoDai ميدالية مفاتيح كرنفال الحيوانات - الدب البليد. تعليقة قطيفة بحجم يقارب 5–6 سم. تأكّد من محتويات العبوة والتوافر."
+description: "تعليقة الدب البني من داي شياو داي، من القطيفة بحجم يقارب 5–6 سم. غطاء رأس على شكل دب بني بفيونكة كريمية."
 category: "Blind Box"
 price: ""
 price_note: ""
-image: "https://wangliang813565-ops.github.io/muse-tiktok-media/products/daixiaodai/dxd-acp-kc-dbear.png"
+photo_source: "daixiaodai/strawberry-bear-dull-bear-charms.png"
+photo_alt: "تعليقة الدب البني من داي شياو داي في اليمين، وتعليقة دب الفراولة في اليسار."
+photo_detail: "غطاء رأس على شكل دب بني بفيونكة كريمية."
+character: "الدب البني"
+format: "charm"
+weight: 23
+position_label: "اليمين"
+pictured_with: "dxd-acp-kc-strbear"
+second_in_photo: true
+other_format: "dxd-acp-bear"
 sku: "DXD-ACP-KC-DBEAR"
 ---
 

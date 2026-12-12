@@ -1,12 +1,18 @@
 ---
-title: "DaiXiaoDai Animal Carnival - Bamboo Panda"
+title: "DaiXiaoDai Bamboo Panda figure | Animal Carnival"
 slug: "dxd-acp-panda"
 name_zh: "呆小呆动物狂欢派对-竹笋熊猫"
-description: "DaiXiaoDai Animal Carnival - Bamboo Panda. Soft vinyl and plush figure, approximately 8–10 cm. Check the box format and availability."
+description: "DaiXiaoDai Bamboo Panda figure, soft vinyl and plush, approximately 8–10 cm. Black and white panda suit with mint bows and a green crossbody strap."
 category: "Blind Box"
 price: ""
 price_note: ""
-image: "https://wangliang813565-ops.github.io/muse-tiktok-media/products/daixiaodai/dxd-acp-panda.png"
+photo_source: "daixiaodai/bamboo-panda-figure.png"
+photo_alt: "DaiXiaoDai Bamboo Panda figure — Black and white panda suit with mint bows and a green crossbody strap."
+photo_detail: "Black and white panda suit with mint bows and a green crossbody strap."
+character: "Bamboo Panda"
+format: "figure"
+weight: 14
+other_format: "dxd-acp-kc-panda"
 sku: "DXD-ACP-PANDA"
 ---
 

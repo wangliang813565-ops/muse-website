@@ -1,12 +1,17 @@
 ---
-title: "DaiXiaoDai كرنفال الحيوانات - النحلة الصغيرة (مخفي)"
+title: "مجسّم النحلة الصغيرة من داي شياو داي في سلسلة كرنفال الحيوانات"
 slug: "dxd-acp-bee"
 name_ar: "DaiXiaoDai حفلة كرنفال الحيوانات - النحلة الصغيرة"
-description: "DaiXiaoDai كرنفال الحيوانات - النحلة الصغيرة (مخفي). مجسم من الفينيل المرن والقطيفة بحجم يقارب 8–10 سم. تأكّد من محتويات العبوة والتوافر."
+description: "مجسّم النحلة الصغيرة من داي شياو داي، من الفينيل المرن والقطيفة بحجم يقارب 8–10 سم. قرنا استشعار بطرفين أصفرين وياقة بلون الليلك وخطوط سوداء وصفراء."
 category: "Blind Box"
 price: ""
 price_note: ""
-image: "https://wangliang813565-ops.github.io/muse-tiktok-media/products/daixiaodai/dxd-acp-bee.png"
+photo_source: "daixiaodai/little-bee-figure.png"
+photo_alt: "مجسّم النحلة الصغيرة من داي شياو داي — قرنا استشعار بطرفين أصفرين وياقة بلون الليلك وخطوط سوداء وصفراء."
+photo_detail: "قرنا استشعار بطرفين أصفرين وياقة بلون الليلك وخطوط سوداء وصفراء."
+character: "النحلة الصغيرة"
+format: "figure"
+weight: 11
 sku: "DXD-ACP-BEE"
 ---
 

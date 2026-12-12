@@ -1,12 +1,21 @@
 ---
-title: "سلسلة مفاتيح كرنفال الحيوانات من داي شياو داي - ديناصور أخضر"
+title: "تعليقة الديناصور الأخضر من داي شياو داي في سلسلة كرنفال الحيوانات"
 slug: "dxd-acp-kc-gdino"
 name_ar: "داي شياو داي حفلة كرنفال الحيوانات - تعليقة - ديناصور أخضر"
-description: "سلسلة مفاتيح كرنفال الحيوانات من داي شياو داي - ديناصور أخضر. تعليقة قطيفة بحجم يقارب 5–6 سم. تأكّد من محتويات العبوة والتوافر."
+description: "تعليقة الديناصور الأخضر من داي شياو داي، من القطيفة بحجم يقارب 5–6 سم. غطاء رأس أخضر فاتح وقرن أبيض وعينان خضراوان."
 category: "Blind Box"
 price: ""
 price_note: ""
-image: "https://wangliang813565-ops.github.io/muse-tiktok-media/products/daixiaodai/dxd-acp-kc-gdino.png"
+photo_source: "daixiaodai/pink-green-dinosaurs-charms.png"
+photo_alt: "تعليقة الديناصور الأخضر من داي شياو داي في اليمين، وتعليقة الديناصور الوردي في اليسار."
+photo_detail: "غطاء رأس أخضر فاتح وقرن أبيض وعينان خضراوان."
+character: "الديناصور الأخضر"
+format: "charm"
+weight: 27
+position_label: "اليمين"
+pictured_with: "dxd-acp-kc-pdino"
+second_in_photo: true
+other_format: "dxd-acp-gdino"
 sku: "DXD-ACP-KC-GDINO"
 ---
 

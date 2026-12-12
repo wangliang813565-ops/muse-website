@@ -1,12 +1,21 @@
 ---
-title: "سلسلة مفاتيح كرنفال الحيوانات من داي شياو داي - ديناصور وردي"
+title: "تعليقة الديناصور الوردي من داي شياو داي في سلسلة كرنفال الحيوانات"
 slug: "dxd-acp-kc-pdino"
 name_ar: "داي شياو داي حفلة كرنفال الحيوانات - تعليقة - ديناصور وردي"
-description: "سلسلة مفاتيح كرنفال الحيوانات من داي شياو داي - ديناصور وردي. تعليقة قطيفة بحجم يقارب 5–6 سم. تأكّد من محتويات العبوة والتوافر."
+description: "تعليقة الديناصور الوردي من داي شياو داي، من القطيفة بحجم يقارب 5–6 سم. غطاء رأس وردي فاقع وقرن رمادي وعينان بنفسجيتان."
 category: "Blind Box"
 price: ""
 price_note: ""
-image: "https://wangliang813565-ops.github.io/muse-tiktok-media/products/daixiaodai/dxd-acp-kc-pdino.png"
+photo_source: "daixiaodai/pink-green-dinosaurs-charms.png"
+photo_alt: "تعليقة الديناصور الوردي من داي شياو داي في اليسار، وتعليقة الديناصور الأخضر في اليمين."
+photo_detail: "غطاء رأس وردي فاقع وقرن رمادي وعينان بنفسجيتان."
+character: "الديناصور الوردي"
+format: "charm"
+weight: 26
+position_label: "اليسار"
+pictured_with: "dxd-acp-kc-gdino"
+second_in_photo: false
+other_format: "dxd-acp-pdino"
 sku: "DXD-ACP-KC-PDINO"
 ---
 

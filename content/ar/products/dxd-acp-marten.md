@@ -1,12 +1,17 @@
 ---
-title: "DaiXiaoDai كرنفال الحيوانات - ابن عرس"
+title: "مجسّم ابن عرس من داي شياو داي في سلسلة كرنفال الحيوانات"
 slug: "dxd-acp-marten"
 name_ar: "داي شياو داي حفلة كرنفال الحيوانات - ابن عرس"
-description: "DaiXiaoDai كرنفال الحيوانات - ابن عرس. مجسم من الفينيل المرن والقطيفة بحجم يقارب 8–10 سم. تأكّد من محتويات العبوة والتوافر."
+description: "مجسّم ابن عرس من داي شياو داي، من الفينيل المرن والقطيفة بحجم يقارب 8–10 سم. زي وردي بأذنين مستديرتين ووشاح مخطط بالأصفر والأبيض."
 category: "Blind Box"
 price: ""
 price_note: ""
-image: "https://wangliang813565-ops.github.io/muse-tiktok-media/products/daixiaodai/dxd-acp-marten.png"
+photo_source: "daixiaodai/marten-figure.png"
+photo_alt: "مجسّم ابن عرس من داي شياو داي — زي وردي بأذنين مستديرتين ووشاح مخطط بالأصفر والأبيض."
+photo_detail: "زي وردي بأذنين مستديرتين ووشاح مخطط بالأصفر والأبيض."
+character: "ابن عرس"
+format: "figure"
+weight: 13
 sku: "DXD-ACP-marten"
 ---
 

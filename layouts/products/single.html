@@ -10,6 +10,8 @@
     align-items: start;
   }
   .product-image img {
+    height: auto;
+    display: block;
     width: 100%;
     border-radius: 8px;
     box-shadow: 0 8px 32px rgba(58,48,40,0.1);
@@ -70,25 +72,79 @@
     .product-detail { grid-template-columns: 1fr; gap: 2rem; padding: 2rem 1.2rem; }
     .product-info h1 { font-size: 1.5rem; }
   }
+  .product-image figcaption {font-size:.94rem;line-height:1.55;margin-block:1rem}
+  .product-info {min-width:0;overflow-wrap:anywhere}
+  .product-info .photo-key {padding:1rem;background:var(--cream-dark);margin-block:.7rem}
+  .compare-items {margin-block:1rem;display:grid}
+  .compare-items a {padding-block:.65rem;border-bottom:1px solid var(--cream-dark);color:var(--taupe);text-decoration:underline;text-underline-offset:.2em}
+  .product-info .product-cta {letter-spacing:normal;text-transform:none;text-align:center}
+  .product-share {margin-block:1rem;overflow-wrap:anywhere}
+  .product-share button {background:white;border:1px solid var(--taupe);padding:.7rem 1rem;font:inherit;color:var(--taupe);cursor:pointer;border-radius:4px}
+  .product-share output {display:block;margin-top:.25rem}
 </style>
 
+{{ $ar := eq .Lang "ar" }}
 <div class="product-detail">
-  <div class="product-image">
-    {{ with .Params.image }}
-    <img src="{{ . }}" alt="{{ $.Title }}" loading="lazy">
-    {{ end }}
-  </div>
+  <figure class="product-image">
+    {{ if .Params.photo_source }}
+    {{ partial "catalogue-img.html" (dict "page" . "card" false) }}
+    <figcaption>{{ .Params.photo_alt }}</figcaption>
+    {{ else }}{{ with .Params.image }}<img src="{{ . }}" alt="{{ $.Title }}" fetchpriority="high">{{ end }}{{ end }}
+  </figure>
   <div class="product-info">
     <h1>{{ .Title }}</h1>
-    {{ with .Params.name_zh }}<div class="name-zh">{{ . }}</div>{{ end }}
-    {{ with .Params.category }}<span class="category-badge">{{ if eq $.Lang "ar" }}صندوق مفاجآت{{ else }}{{ . }}{{ end }}</span>{{ end }}
+    {{ with .Params.name_zh }}<div class="name-zh" lang="zh">{{ . }}</div>{{ end }}
+    {{ if eq .Params.format "group" }}
+    <span class="category-badge">{{ if $ar }}دليل الشخصيات{{ else }}Character guide{{ end }}</span>
+    {{ else }}{{ with .Params.category }}<span class="category-badge">{{ if $ar }}صندوق مفاجآت{{ else }}{{ . }}{{ end }}</span>{{ end }}{{ end }}
     {{ with .Params.price }}<div class="price">AED {{ . }}</div>{{ end }}
     {{ with .Params.price_note }}<div class="price-note">{{ . }}</div>{{ end }}
     <p><bdi dir="ltr">{{ .Params.sku }}</bdi></p>
+    {{ with .Params.position_label }}
+      <p class="photo-key"><strong>{{ if $ar }}الموضع في الصورة{{ else }}In the photo{{ end }} · {{ . }}</strong><br>{{ $.Params.photo_detail }}</p>
+    {{ end }}
     <div class="description">{{ .Content }}</div>
-    <a href="{{ partial "wa-url.html" . }}" class="product-cta">{{ if eq .Lang "ar" }}اسأل عن التوافر والسعر عبر واتساب{{ else }}Ask about availability and price on WhatsApp{{ end }}</a>
-    <p><a href="{{ "products/" | relLangURL }}">{{ if eq .Lang "ar" }}قارن مجسّمات السلسلة وتعليقاتها{{ else }}Compare figures and keychains{{ end }}</a> · <a href="{{ "guides/designer-toy-buying-guide-dubai/" | relLangURL }}">{{ if eq .Lang "ar" }}دليل اختيار المقتنيات{{ else }}Buying guide{{ end }}</a></p>
+    <a href="{{ partial "wa-url.html" . }}" class="product-cta">{{ if $ar }}اسأل عن التوافر والسعر عبر واتساب{{ else }}Ask about availability and price on WhatsApp{{ end }}</a>
+    <div class="product-share" hidden>
+      <button type="button">{{ if $ar }}نسخ رابط الصفحة{{ else }}Copy page link{{ end }}</button>
+      <output aria-live="polite"></output>
+    </div>
+    <nav class="compare-items" aria-label="{{ if $ar }}مقارنة الشخصيات{{ else }}Compare designs{{ end }}">
+      {{ with .Params.pictured_with }}
+        {{ $other := $.Site.GetPage (printf "/products/%s" .) }}
+        <a href="{{ $other.RelPermalink }}">{{ if $ar }}في الصورة نفسها{{ else }}Also pictured{{ end }} · {{ $other.Params.character }} ({{ $other.Params.position_label }})</a>
+      {{ end }}
+      {{ with .Params.other_format }}
+        {{ $other := $.Site.GetPage (printf "/products/%s" .) }}
+        <a href="{{ $other.RelPermalink }}">{{ if $ar }}قارن مع {{ $other.Params.character }} · {{ if eq $other.Params.format "charm" }}تعليقة، نحو 5–6 سم{{ else }}مجسّم، نحو 8–10 سم{{ end }}{{ else }}Compare {{ $other.Params.character }} · {{ if eq $other.Params.format "charm" }}bag charm, approx. 5–6 cm{{ else }}figure, approx. 8–10 cm{{ end }}{{ end }}</a>
+      {{ end }}
+      {{ if eq .Params.format "group" }}
+        {{ range where .CurrentSection.Pages "Params.format" "figure" }}
+        <a href="{{ .RelPermalink }}">{{ .Params.character }} · <bdi dir="ltr">{{ .Params.sku }}</bdi></a>
+        {{ end }}
+      {{ else if eq .Params.format "figure" }}
+        <a href="{{ "products/dxd-acp-group/" | relLangURL }}">{{ if $ar }}شاهد المجسّمات التسعة معاً{{ else }}See all nine figures together{{ end }}</a>
+      {{ end }}
+      <a href="{{ "products/" | relLangURL }}#retail">{{ if $ar }}طلب تشكيلة لمتجرك{{ else }}Plan a retail assortment{{ end }}</a>
+      <a href="{{ "guides/designer-toy-buying-guide-dubai/" | relLangURL }}">{{ if $ar }}دليل اختيار المقتنيات{{ else }}Buying guide{{ end }}</a>
+    </nav>
   </div>
 </div>
-
+<script>
+(() => {
+  const panel = document.querySelector('.product-share');
+  const canonical = document.querySelector('link[rel="canonical"]');
+  if (!panel || !canonical || !navigator.clipboard?.writeText) return;
+  panel.hidden = false;
+  panel.querySelector('button').addEventListener('click', async () => {
+    const output = panel.querySelector('output');
+    try {
+      await navigator.clipboard.writeText(canonical.href);
+      output.textContent = document.documentElement.lang === 'ar' ? 'تم نسخ الرابط' : 'Link copied';
+    } catch {
+      output.textContent = canonical.href;
+    }
+  });
+})();
+</script>
 {{ end }}

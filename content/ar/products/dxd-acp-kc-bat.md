@@ -1,12 +1,20 @@
 ---
-title: "ميدالية مفاتيح كرنفال الحيوانات من داي شياو داي - قطة سوداء خفاش"
+title: "تعليقة القط الأسود بأجنحة خفاش من داي شياو داي في سلسلة كرنفال الحيوانات"
 slug: "dxd-acp-kc-bat"
 name_ar: "داي شياو داي حفلة كرنفال الحيوانات - تعليقة - قطة سوداء خفاش"
-description: "ميدالية مفاتيح كرنفال الحيوانات من داي شياو داي - قطة سوداء خفاش. تعليقة قطيفة بحجم يقارب 5–6 سم. تأكّد من محتويات العبوة والتوافر."
+description: "تعليقة القط الأسود بأجنحة خفاش من داي شياو داي، من القطيفة بحجم يقارب 5–6 سم. أذنا قط أسود وجناحا خفاش ممدودان."
 category: "Blind Box"
 price: ""
 price_note: ""
-image: "https://wangliang813565-ops.github.io/muse-tiktok-media/products/daixiaodai/dxd-acp-kc-bat.png"
+photo_source: "daixiaodai/black-cat-bat-angel-bee-charms.png"
+photo_alt: "تعليقة القط الأسود بأجنحة خفاش من داي شياو داي في اليسار، وتعليقة النحلة الملاك في اليمين."
+photo_detail: "أذنا قط أسود وجناحا خفاش ممدودان."
+character: "القط الأسود بأجنحة خفاش"
+format: "charm"
+weight: 20
+position_label: "اليسار"
+pictured_with: "dxd-acp-kc-bee"
+second_in_photo: false
 sku: "DXD-ACP-KC-BAT"
 ---
 

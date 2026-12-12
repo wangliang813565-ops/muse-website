@@ -1,12 +1,21 @@
 ---
-title: "داي شياو داي: سلسلة مفاتيح كرنفال الحيوانات - خروف بعصابة رأس"
+title: "تعليقة الخروف بعصابة الرأس من داي شياو داي في سلسلة كرنفال الحيوانات"
 slug: "dxd-acp-kc-sheep"
 name_ar: "داي شياو داي: حفلة كرنفال الحيوانات - ميدالية - خروف بعصابة رأس"
-description: "داي شياو داي: سلسلة مفاتيح كرنفال الحيوانات - خروف بعصابة رأس. تعليقة قطيفة بحجم يقارب 5–6 سم. تأكّد من محتويات العبوة والتوافر."
+description: "تعليقة الخروف بعصابة الرأس من داي شياو داي، من القطيفة بحجم يقارب 5–6 سم. أذنان بيضاوان وفيونكة زرقاء فاتحة فوق عينين زرقاوين."
 category: "Blind Box"
 price: ""
 price_note: ""
-image: "https://wangliang813565-ops.github.io/muse-tiktok-media/products/daixiaodai/dxd-acp-kc-sheep.png"
+photo_source: "daixiaodai/headband-sheep-pink-black-bunny-charms.png"
+photo_alt: "تعليقة الخروف بعصابة الرأس من داي شياو داي في الأعلى، وتعليقة الأرنب الوردي والأسود في الأسفل."
+photo_detail: "أذنان بيضاوان وفيونكة زرقاء فاتحة فوق عينين زرقاوين."
+character: "الخروف بعصابة الرأس"
+format: "charm"
+weight: 30
+position_label: "الأعلى"
+pictured_with: "dxd-acp-kc-pbunny"
+second_in_photo: false
+other_format: "dxd-acp-sheep"
 sku: "DXD-ACP-KC-SHEEP"
 ---
 

@@ -1,12 +1,18 @@
 ---
-title: "كرنفال حيوانات داي شياو داي - باندا الخيزران"
+title: "مجسّم باندا الخيزران من داي شياو داي في سلسلة كرنفال الحيوانات"
 slug: "dxd-acp-panda"
 name_ar: "داي شياو داي حفلة كرنفال الحيوانات - باندا الخيزران"
-description: "كرنفال حيوانات داي شياو داي - باندا الخيزران. مجسم من الفينيل المرن والقطيفة بحجم يقارب 8–10 سم. تأكّد من محتويات العبوة والتوافر."
+description: "مجسّم باندا الخيزران من داي شياو داي، من الفينيل المرن والقطيفة بحجم يقارب 8–10 سم. زي باندا أبيض وأسود بفيونكتين بلون النعناع وحزام أخضر مائل على الصدر."
 category: "Blind Box"
 price: ""
 price_note: ""
-image: "https://wangliang813565-ops.github.io/muse-tiktok-media/products/daixiaodai/dxd-acp-panda.png"
+photo_source: "daixiaodai/bamboo-panda-figure.png"
+photo_alt: "مجسّم باندا الخيزران من داي شياو داي — زي باندا أبيض وأسود بفيونكتين بلون النعناع وحزام أخضر مائل على الصدر."
+photo_detail: "زي باندا أبيض وأسود بفيونكتين بلون النعناع وحزام أخضر مائل على الصدر."
+character: "باندا الخيزران"
+format: "figure"
+weight: 14
+other_format: "dxd-acp-kc-panda"
 sku: "DXD-ACP-PANDA"
 ---
 

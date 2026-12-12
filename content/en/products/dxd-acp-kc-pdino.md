@@ -1,12 +1,21 @@
 ---
-title: "DaiXiaoDai Animal Carnival Keychain - Pink Dino"
+title: "DaiXiaoDai Pink Dino plush keychain | Animal Carnival"
 slug: "dxd-acp-kc-pdino"
 name_zh: "呆小呆动物狂欢派对-挂件-粉恐龙"
-description: "DaiXiaoDai Animal Carnival Keychain - Pink Dino. Plush bag charm, approximately 5–6 cm. Check the box format and availability."
+description: "DaiXiaoDai Pink Dino bag charm, plush, approximately 5–6 cm. Bright pink hood, grey horn and violet eyes."
 category: "Blind Box"
 price: ""
 price_note: ""
-image: "https://wangliang813565-ops.github.io/muse-tiktok-media/products/daixiaodai/dxd-acp-kc-pdino.png"
+photo_source: "daixiaodai/pink-green-dinosaurs-charms.png"
+photo_alt: "DaiXiaoDai Pink Dino bag charm (left) with Green Dino (right)."
+photo_detail: "Bright pink hood, grey horn and violet eyes."
+character: "Pink Dino"
+format: "charm"
+weight: 26
+position_label: "Left"
+pictured_with: "dxd-acp-kc-gdino"
+second_in_photo: false
+other_format: "dxd-acp-pdino"
 sku: "DXD-ACP-KC-PDINO"
 ---
 

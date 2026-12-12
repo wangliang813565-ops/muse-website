@@ -1,12 +1,18 @@
 ---
-title: "DaiXiaoDai كرنفال الحيوانات - خروف عصابة الرأس"
+title: "مجسّم الخروف بعصابة الرأس من داي شياو داي في سلسلة كرنفال الحيوانات"
 slug: "dxd-acp-sheep"
 name_ar: "داي شياو داي حفلة كرنفال الحيوانات - خروف عصابة الرأس"
-description: "DaiXiaoDai كرنفال الحيوانات - خروف عصابة الرأس. مجسم من الفينيل المرن والقطيفة بحجم يقارب 8–10 سم. تأكّد من محتويات العبوة والتوافر."
+description: "مجسّم الخروف بعصابة الرأس من داي شياو داي، من الفينيل المرن والقطيفة بحجم يقارب 8–10 سم. فرو أبيض وفيونكة زرقاء فاتحة ومريلة رمادية بكشكش أبيض."
 category: "Blind Box"
 price: ""
 price_note: ""
-image: "https://wangliang813565-ops.github.io/muse-tiktok-media/products/daixiaodai/dxd-acp-sheep.png"
+photo_source: "daixiaodai/headband-sheep-figure.png"
+photo_alt: "مجسّم الخروف بعصابة الرأس من داي شياو داي — فرو أبيض وفيونكة زرقاء فاتحة ومريلة رمادية بكشكش أبيض."
+photo_detail: "فرو أبيض وفيونكة زرقاء فاتحة ومريلة رمادية بكشكش أبيض."
+character: "الخروف بعصابة الرأس"
+format: "figure"
+weight: 17
+other_format: "dxd-acp-kc-sheep"
 sku: "DXD-ACP-SHEEP"
 ---
 

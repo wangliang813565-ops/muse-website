@@ -1,12 +1,18 @@
 ---
-title: "كرنفال داي شياو داي للحيوانات - الديناصور الأخضر"
+title: "مجسّم الديناصور الأخضر من داي شياو داي في سلسلة كرنفال الحيوانات"
 slug: "dxd-acp-gdino"
 name_ar: "داي شياو داي حفلة كرنفال الحيوانات - الديناصور الأخضر"
-description: "كرنفال داي شياو داي للحيوانات - الديناصور الأخضر. مجسم من الفينيل المرن والقطيفة بحجم يقارب 8–10 سم. تأكّد من محتويات العبوة والتوافر."
+description: "مجسّم الديناصور الأخضر من داي شياو داي، من الفينيل المرن والقطيفة بحجم يقارب 8–10 سم. زي ديناصور أخضر بقرن أبيض ووشاح بني بمربعات."
 category: "Blind Box"
 price: ""
 price_note: ""
-image: "https://wangliang813565-ops.github.io/muse-tiktok-media/products/daixiaodai/dxd-acp-gdino.png"
+photo_source: "daixiaodai/green-dinosaur-figure.png"
+photo_alt: "مجسّم الديناصور الأخضر من داي شياو داي — زي ديناصور أخضر بقرن أبيض ووشاح بني بمربعات."
+photo_detail: "زي ديناصور أخضر بقرن أبيض ووشاح بني بمربعات."
+character: "الديناصور الأخضر"
+format: "figure"
+weight: 12
+other_format: "dxd-acp-kc-gdino"
 sku: "DXD-ACP-GDINO"
 ---
 

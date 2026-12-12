@@ -1,12 +1,20 @@
 ---
-title: "DaiXiaoDai Animal Carnival Keychain - Black Cat Bat"
+title: "DaiXiaoDai Black Cat Bat plush keychain | Animal Carnival"
 slug: "dxd-acp-kc-bat"
 name_zh: "呆小呆动物狂欢派对-挂件-黑猫蝙蝠"
-description: "DaiXiaoDai Animal Carnival Keychain - Black Cat Bat. Plush bag charm, approximately 5–6 cm. Check the box format and availability."
+description: "DaiXiaoDai Black Cat Bat bag charm, plush, approximately 5–6 cm. Black cat ears and outstretched bat wings."
 category: "Blind Box"
 price: ""
 price_note: ""
-image: "https://wangliang813565-ops.github.io/muse-tiktok-media/products/daixiaodai/dxd-acp-kc-bat.png"
+photo_source: "daixiaodai/black-cat-bat-angel-bee-charms.png"
+photo_alt: "DaiXiaoDai Black Cat Bat bag charm (left) with Angel Bee (right)."
+photo_detail: "Black cat ears and outstretched bat wings."
+character: "Black Cat Bat"
+format: "charm"
+weight: 20
+position_label: "Left"
+pictured_with: "dxd-acp-kc-bee"
+second_in_photo: false
 sku: "DXD-ACP-KC-BAT"
 ---
 

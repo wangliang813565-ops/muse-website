@@ -1,12 +1,20 @@
 ---
-title: "داي شياو داي: سلسلة مفاتيح كرنفال الحيوانات - نمر السبائك"
+title: "تعليقة نمر السبائك من داي شياو داي في سلسلة كرنفال الحيوانات"
 slug: "dxd-acp-kc-tiger"
 name_ar: "داي شياو داي: حفلة كرنفال الحيوانات - تعليقة - نمر السبائك"
-description: "داي شياو داي: سلسلة مفاتيح كرنفال الحيوانات - نمر السبائك. تعليقة قطيفة بحجم يقارب 5–6 سم. تأكّد من محتويات العبوة والتوافر."
+description: "تعليقة نمر السبائك من داي شياو داي، من القطيفة بحجم يقارب 5–6 سم. غطاء رأس برتقالي على شكل نمر تعلوه زينة ذهبية اللون."
 category: "Blind Box"
 price: ""
 price_note: ""
-image: "https://wangliang813565-ops.github.io/muse-tiktok-media/products/daixiaodai/dxd-acp-kc-tiger.png"
+photo_source: "daixiaodai/bamboo-panda-ingot-tiger-charms.png"
+photo_alt: "تعليقة نمر السبائك من داي شياو داي في أسفل اليمين، وتعليقة باندا الخيزران في أعلى اليسار."
+photo_detail: "غطاء رأس برتقالي على شكل نمر تعلوه زينة ذهبية اللون."
+character: "نمر السبائك"
+format: "charm"
+weight: 29
+position_label: "أسفل اليمين"
+pictured_with: "dxd-acp-kc-panda"
+second_in_photo: true
 sku: "DXD-ACP-KC-TIGER"
 ---
 

@@ -1,12 +1,20 @@
 ---
-title: "ميدالية مفاتيح كرنفال الحيوانات من داي شياو داي - ثعلب التفاح"
+title: "تعليقة ثعلب التفاح من داي شياو داي في سلسلة كرنفال الحيوانات"
 slug: "dxd-acp-kc-fox"
 name_ar: "داي شياو داي حفلة كرنفال الحيوانات - تعليقة - ثعلب التفاح"
-description: "ميدالية مفاتيح كرنفال الحيوانات من داي شياو داي - ثعلب التفاح. تعليقة قطيفة بحجم يقارب 5–6 سم. تأكّد من محتويات العبوة والتوافر."
+description: "تعليقة ثعلب التفاح من داي شياو داي، من القطيفة بحجم يقارب 5–6 سم. أذنا ثعلب برتقاليتان وتفاحة حمراء على غطاء الرأس."
 category: "Blind Box"
 price: ""
 price_note: ""
-image: "https://wangliang813565-ops.github.io/muse-tiktok-media/products/daixiaodai/dxd-acp-kc-fox.png"
+photo_source: "daixiaodai/long-ear-rabbit-apple-fox-charms.png"
+photo_alt: "تعليقة ثعلب التفاح من داي شياو داي في أسفل اليمين، وتعليقة الأرنب طويل الأذنين في أعلى اليسار."
+photo_detail: "أذنا ثعلب برتقاليتان وتفاحة حمراء على غطاء الرأس."
+character: "ثعلب التفاح"
+format: "charm"
+weight: 25
+position_label: "أسفل اليمين"
+pictured_with: "dxd-acp-kc-lrabbit"
+second_in_photo: true
 sku: "DXD-ACP-KC-FOX"
 ---
 

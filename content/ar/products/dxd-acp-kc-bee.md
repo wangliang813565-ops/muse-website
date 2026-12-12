@@ -1,12 +1,20 @@
 ---
-title: "ميدالية مفاتيح كرنفال الحيوانات دايشياوداي - نحلة ملاك"
+title: "تعليقة النحلة الملاك من داي شياو داي في سلسلة كرنفال الحيوانات"
 slug: "dxd-acp-kc-bee"
 name_ar: "دايشياوداي حفلة كرنفال الحيوانات - تعليقة - نحلة ملاك"
-description: "ميدالية مفاتيح كرنفال الحيوانات دايشياوداي - نحلة ملاك. تعليقة قطيفة بحجم يقارب 5–6 سم. تأكّد من محتويات العبوة والتوافر."
+description: "تعليقة النحلة الملاك من داي شياو داي، من القطيفة بحجم يقارب 5–6 سم. طرفان برتقاليان لقرني الاستشعار وجناحان بلون أصفر فاتح."
 category: "Blind Box"
 price: ""
 price_note: ""
-image: "https://wangliang813565-ops.github.io/muse-tiktok-media/products/daixiaodai/dxd-acp-kc-bee.png"
+photo_source: "daixiaodai/black-cat-bat-angel-bee-charms.png"
+photo_alt: "تعليقة النحلة الملاك من داي شياو داي في اليمين، وتعليقة القط الأسود بأجنحة خفاش في اليسار."
+photo_detail: "طرفان برتقاليان لقرني الاستشعار وجناحان بلون أصفر فاتح."
+character: "النحلة الملاك"
+format: "charm"
+weight: 21
+position_label: "اليمين"
+pictured_with: "dxd-acp-kc-bat"
+second_in_photo: true
 sku: "DXD-ACP-KC-BEE"
 ---
 

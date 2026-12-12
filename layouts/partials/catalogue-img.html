@@ -1,0 +1,6 @@
+{{- $page := .page -}}
+{{- $media := partialCached "catalogue-photo.html" $page.Params.photo_source $page.Params.photo_source -}}
+<img src="{{ $media.full.RelPermalink }}" width="{{ $media.full.Width }}" height="{{ $media.full.Height }}"
+  srcset="{{ $media.card.RelPermalink }} {{ $media.card.Width }}w, {{ $media.full.RelPermalink }} {{ $media.full.Width }}w"
+  sizes="{{ if .card }}(max-width: 1024px) 46vw, 274px{{ else }}(max-width: 768px) 92vw, 424px{{ end }}"
+  alt="{{ $page.Params.photo_alt }}" {{ if .card }}loading="lazy"{{ else }}fetchpriority="high"{{ end }} decoding="async">

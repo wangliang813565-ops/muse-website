@@ -1,12 +1,17 @@
 ---
-title: "DaiXiaoDai Animal Carnival - Little Bee (Hidden)"
+title: "DaiXiaoDai Little Bee figure (Hidden) | Animal Carnival"
 slug: "dxd-acp-bee"
 name_zh: "呆小呆动物狂欢派对-小蜜蜂"
-description: "DaiXiaoDai Animal Carnival - Little Bee (Hidden). Soft vinyl and plush figure, approximately 8–10 cm. Check the box format and availability."
+description: "DaiXiaoDai Little Bee figure, soft vinyl and plush, approximately 8–10 cm. Yellow antenna tips, a lilac collar and black and yellow stripes."
 category: "Blind Box"
 price: ""
 price_note: ""
-image: "https://wangliang813565-ops.github.io/muse-tiktok-media/products/daixiaodai/dxd-acp-bee.png"
+photo_source: "daixiaodai/little-bee-figure.png"
+photo_alt: "DaiXiaoDai Little Bee figure — Yellow antenna tips, a lilac collar and black and yellow stripes."
+photo_detail: "Yellow antenna tips, a lilac collar and black and yellow stripes."
+character: "Little Bee"
+format: "figure"
+weight: 11
 sku: "DXD-ACP-BEE"
 ---
 

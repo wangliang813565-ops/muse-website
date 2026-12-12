@@ -1,12 +1,20 @@
 ---
-title: "DaiXiaoDai Animal Carnival Keychain - Angel Bee"
+title: "DaiXiaoDai Angel Bee plush keychain | Animal Carnival"
 slug: "dxd-acp-kc-bee"
 name_zh: "呆小呆动物狂欢派对-挂件-天使蜜蜂"
-description: "DaiXiaoDai Animal Carnival Keychain - Angel Bee. Plush bag charm, approximately 5–6 cm. Check the box format and availability."
+description: "DaiXiaoDai Angel Bee bag charm, plush, approximately 5–6 cm. Orange antenna tips and pale yellow wings."
 category: "Blind Box"
 price: ""
 price_note: ""
-image: "https://wangliang813565-ops.github.io/muse-tiktok-media/products/daixiaodai/dxd-acp-kc-bee.png"
+photo_source: "daixiaodai/black-cat-bat-angel-bee-charms.png"
+photo_alt: "DaiXiaoDai Angel Bee bag charm (right) with Black Cat Bat (left)."
+photo_detail: "Orange antenna tips and pale yellow wings."
+character: "Angel Bee"
+format: "charm"
+weight: 21
+position_label: "Right"
+pictured_with: "dxd-acp-kc-bat"
+second_in_photo: true
 sku: "DXD-ACP-KC-BEE"
 ---
 

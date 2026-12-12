@@ -1,12 +1,20 @@
 ---
-title: "DaiXiaoDai Animal Carnival Keychain - Apple Fox"
+title: "DaiXiaoDai Apple Fox plush keychain | Animal Carnival"
 slug: "dxd-acp-kc-fox"
 name_zh: "呆小呆动物狂欢派对-挂件-苹果狐狸"
-description: "DaiXiaoDai Animal Carnival Keychain - Apple Fox. Plush bag charm, approximately 5–6 cm. Check the box format and availability."
+description: "DaiXiaoDai Apple Fox bag charm, plush, approximately 5–6 cm. Orange fox ears and a red apple on the hood."
 category: "Blind Box"
 price: ""
 price_note: ""
-image: "https://wangliang813565-ops.github.io/muse-tiktok-media/products/daixiaodai/dxd-acp-kc-fox.png"
+photo_source: "daixiaodai/long-ear-rabbit-apple-fox-charms.png"
+photo_alt: "DaiXiaoDai Apple Fox bag charm (lower right) with Long Ear Rabbit (upper left)."
+photo_detail: "Orange fox ears and a red apple on the hood."
+character: "Apple Fox"
+format: "charm"
+weight: 25
+position_label: "Lower right"
+pictured_with: "dxd-acp-kc-lrabbit"
+second_in_photo: true
 sku: "DXD-ACP-KC-FOX"
 ---
 

@@ -33,6 +33,16 @@
   {{/* Enquiry catalogue. No price, stock, rating or offer inferred. */}}
   {{ $item := dict "@type" (cond (eq .Params.sku "DXD-ACP-GROUP") "Thing" "Product") "@id" (printf "%s#item" .Permalink) "name" .Title (cond (eq .Params.sku "DXD-ACP-GROUP") "identifier" "sku") .Params.sku "description" .Description "url" .Permalink }}
   {{ with .Params.image }}{{ $item = merge $item (dict "image" (. | absURL)) }}{{ end }}
+  {{ with .Params.photo_source }}
+    {{ $media := partialCached "catalogue-photo.html" . . }}
+    {{ $photo := dict "@type" "ImageObject" "url" $media.full.Permalink "contentUrl" $media.full.Permalink "caption" $.Params.photo_alt "width" $media.full.Width "height" $media.full.Height }}
+    {{ $page = merge $page (dict "primaryImageOfPage" $photo) }}
+    {{ $item = merge $item (dict "image" $media.full.Permalink) }}
+    {{ with $.Params.other_format }}
+      {{ $alt := $.Site.GetPage (printf "/products/%s" .) }}
+      {{ $item = merge $item (dict "isRelatedTo" (dict "@type" "Product" "url" $alt.Permalink "name" $alt.Title "sku" $alt.Params.sku)) }}
+    {{ end }}
+  {{ end }}
   {{ $page = merge $page (dict "about" $item "mainEntity" (dict "@id" (printf "%s#item" .Permalink))) }}
 {{ else if and .IsPage (eq .RelPermalink (relLangURL "about/")) }}
   {{ $page = merge $page (dict "@type" "AboutPage" "mainEntity" $org) }}

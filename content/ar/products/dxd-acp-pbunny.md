@@ -1,12 +1,18 @@
 ---
-title: "كرنفال حيوانات داي شياو داي - أرنب وردي-أسود"
+title: "مجسّم الأرنب الوردي والأسود من داي شياو داي في سلسلة كرنفال الحيوانات"
 slug: "dxd-acp-pbunny"
 name_ar: "حفلة كرنفال حيوانات داي شياو داي - أرنب وردي وأسود"
-description: "كرنفال حيوانات داي شياو داي - أرنب وردي-أسود. مجسم من الفينيل المرن والقطيفة بحجم يقارب 8–10 سم. تأكّد من محتويات العبوة والتوافر."
+description: "مجسّم الأرنب الوردي والأسود من داي شياو داي، من الفينيل المرن والقطيفة بحجم يقارب 8–10 سم. أذن سوداء وأخرى وردية ومريلة سوداء بحافة مكشكشة وقلب في الوسط."
 category: "Blind Box"
 price: ""
 price_note: ""
-image: "https://wangliang813565-ops.github.io/muse-tiktok-media/products/daixiaodai/dxd-acp-pbunny.png"
+photo_source: "daixiaodai/pink-black-bunny-figure.png"
+photo_alt: "مجسّم الأرنب الوردي والأسود من داي شياو داي — أذن سوداء وأخرى وردية ومريلة سوداء بحافة مكشكشة وقلب في الوسط."
+photo_detail: "أذن سوداء وأخرى وردية ومريلة سوداء بحافة مكشكشة وقلب في الوسط."
+character: "الأرنب الوردي والأسود"
+format: "figure"
+weight: 15
+other_format: "dxd-acp-kc-pbunny"
 sku: "DXD-ACP-PBUNNY"
 ---
 

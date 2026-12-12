@@ -10,7 +10,8 @@ def inventory(directory):
     root = Path(directory).resolve()
     pages = {}
     for lang in ("en", "ar"):
-        for item in ET.parse(root / lang / "sitemap.xml").iterfind(".//{*}loc"):
+        # Image sitemap extensions have nested image:loc entries, not HTML pages.
+        for item in ET.parse(root / lang / "sitemap.xml").iterfind("./{*}url/{*}loc"):
             url = item.text
             parsed = urlsplit(url)
             if parsed.scheme != "https" or parsed.netloc != "toys.aimuse.ae":

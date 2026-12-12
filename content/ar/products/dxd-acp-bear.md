@@ -1,12 +1,18 @@
 ---
-title: "كرنفال حيوانات داي شياو داي - الدب البليد"
+title: "مجسّم الدب البني من داي شياو داي في سلسلة كرنفال الحيوانات"
 slug: "dxd-acp-bear"
 name_ar: "داي شياو داي حفلة كرنفال الحيوانات - الدب البليد"
-description: "كرنفال حيوانات داي شياو داي - الدب البليد. مجسم من الفينيل المرن والقطيفة بحجم يقارب 8–10 سم. تأكّد من محتويات العبوة والتوافر."
+description: "مجسّم الدب البني من داي شياو داي، من الفينيل المرن والقطيفة بحجم يقارب 8–10 سم. غطاء رأس على شكل دب بني ووشاح أزرق وسروال بلون الخردل عليه رقعة تفاحة."
 category: "Blind Box"
 price: ""
 price_note: ""
-image: "https://wangliang813565-ops.github.io/muse-tiktok-media/products/daixiaodai/dxd-acp-bear.png"
+photo_source: "daixiaodai/dull-bear-figure.png"
+photo_alt: "مجسّم الدب البني من داي شياو داي — غطاء رأس على شكل دب بني ووشاح أزرق وسروال بلون الخردل عليه رقعة تفاحة."
+photo_detail: "غطاء رأس على شكل دب بني ووشاح أزرق وسروال بلون الخردل عليه رقعة تفاحة."
+character: "الدب البني"
+format: "figure"
+weight: 10
+other_format: "dxd-acp-kc-dbear"
 sku: "DXD-ACP-BEAR"
 ---
 

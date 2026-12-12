@@ -1,6 +1,12 @@
 {{- $article := and .IsPage (in (slice "blog" "guides") .Section) -}}
 {{- $photo := .Params.image | default "" -}}
 {{- $alt := .Title -}}
+{{- $media := false -}}
+{{- with .Params.photo_source -}}
+  {{- $media = partialCached "catalogue-photo.html" . . -}}
+  {{- $photo = $media.full.RelPermalink -}}
+  {{- $alt = $.Params.photo_alt -}}
+{{- end -}}
 {{- if and (not $photo) .IsHome -}}
   {{- $photo = "/images/hero-seaside-wide.jpg" -}}
 {{- else if and (not $photo) (or .IsSection (eq .Section "locations")) -}}
@@ -29,7 +35,11 @@
 {{ range .Translations }}<meta property="og:locale:alternate" content="{{ cond (eq .Lang "ar") "ar_AE" "en_US" }}">{{ end }}
 <meta property="og:image" content="{{ $photo | absURL }}">
 <meta property="og:image:alt" content="{{ $alt }}">
-{{ if hasPrefix $photo "/images/" }}
+{{ if $media }}
+  <meta property="og:image:width" content="{{ $media.full.Width }}">
+  <meta property="og:image:height" content="{{ $media.full.Height }}">
+  <meta property="og:image:type" content="image/jpeg">
+{{ else if hasPrefix $photo "/images/" }}
   {{ $file := printf "static%s" $photo }}
   {{ if fileExists $file }}
     {{ with images.Config $file }}

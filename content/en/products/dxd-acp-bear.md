@@ -1,12 +1,18 @@
 ---
-title: "DaiXiaoDai Animal Carnival - Dull Bear"
+title: "DaiXiaoDai Dull Bear figure | Animal Carnival"
 slug: "dxd-acp-bear"
 name_zh: "呆小呆动物狂欢派对-呆呆熊"
-description: "DaiXiaoDai Animal Carnival - Dull Bear. Soft vinyl and plush figure, approximately 8–10 cm. Check the box format and availability."
+description: "DaiXiaoDai Dull Bear figure, soft vinyl and plush, approximately 8–10 cm. Brown bear hood, blue scarf and mustard trousers with an apple patch."
 category: "Blind Box"
 price: ""
 price_note: ""
-image: "https://wangliang813565-ops.github.io/muse-tiktok-media/products/daixiaodai/dxd-acp-bear.png"
+photo_source: "daixiaodai/dull-bear-figure.png"
+photo_alt: "DaiXiaoDai Dull Bear figure — Brown bear hood, blue scarf and mustard trousers with an apple patch."
+photo_detail: "Brown bear hood, blue scarf and mustard trousers with an apple patch."
+character: "Dull Bear"
+format: "figure"
+weight: 10
+other_format: "dxd-acp-kc-dbear"
 sku: "DXD-ACP-BEAR"
 ---
 

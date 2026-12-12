@@ -1,0 +1,7 @@
+{{- /* Render each original once. Keep names independent of OS and the Hugo cache. */ -}}
+{{- $src := resources.Get . -}}
+{{- if not $src }}{{ errorf "Missing catalogue photograph %s" . }}{{ end -}}
+{{- $stem := strings.TrimSuffix (path.Ext .) . -}}
+{{- $full := $src.Process "jpg q88" | resources.Copy (printf "images/%s.jpg" $stem) -}}
+{{- $small := $src.Resize "360x webp q83" | resources.Copy (printf "images/%s-card.webp" $stem) -}}
+{{- return (dict "full" $full "card" $small) -}}

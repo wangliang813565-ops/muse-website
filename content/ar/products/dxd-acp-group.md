@@ -1,12 +1,17 @@
 ---
-title: "DaiXiaoDai كرنفال الحيوانات - صورة جماعية"
+title: "داي شياو داي | صورة مجموعة كرنفال الحيوانات"
 slug: "dxd-acp-group"
 name_ar: "DaiXiaoDai حفلة كرنفال الحيوانات - صورة جماعية"
-description: "تعرّف إلى شخصيات كرنفال الحيوانات. اسأل عن عدد القطع والشخصيات المشمولة قبل طلب مجموعة."
+description: "قارن تسعة مجسّمات من كرنفال الحيوانات بالصورة ورمز الصنف. تحقّق من عدد العلب والشخصيات المحدّدة قبل طلب مجموعة."
 category: "Blind Box"
 price: ""
 price_note: ""
-image: "https://wangliang813565-ops.github.io/muse-tiktok-media/products/daixiaodai/dxd-acp-group.png"
+photo_source: "daixiaodai/animal-carnival-lineup.png"
+photo_alt: "مجموعة كرنفال الحيوانات من داي شياو داي — تسعة مجسّمات في صفّين. يظهر الديناصوران الأخضر والوردي في الصف الخلفي والنحلة الصغيرة في منتصف الصف الأمامي."
+photo_detail: "تسعة مجسّمات في صفّين. يظهر الديناصوران الأخضر والوردي في الصف الخلفي والنحلة الصغيرة في منتصف الصف الأمامي."
+character: "صورة المجموعة"
+format: "group"
+weight: 19
 sku: "DXD-ACP-GROUP"
 ---
 

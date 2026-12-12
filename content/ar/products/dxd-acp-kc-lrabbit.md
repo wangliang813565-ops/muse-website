@@ -1,12 +1,20 @@
 ---
-title: "سلسلة مفاتيح كرنفال الحيوانات من داي شياو داي - أرنب طويل الأذن"
+title: "تعليقة الأرنب طويل الأذنين من داي شياو داي في سلسلة كرنفال الحيوانات"
 slug: "dxd-acp-kc-lrabbit"
 name_ar: "داي شياو داي حفلة كرنفال الحيوانات - تعليقة - أرنب طويل الأذن"
-description: "سلسلة مفاتيح كرنفال الحيوانات من داي شياو داي - أرنب طويل الأذن. تعليقة قطيفة بحجم يقارب 5–6 سم. تأكّد من محتويات العبوة والتوافر."
+description: "تعليقة الأرنب طويل الأذنين من داي شياو داي، من القطيفة بحجم يقارب 5–6 سم. أذنان ورديتان طويلتان وزهرة صفراء وفيونكة بلون النعناع."
 category: "Blind Box"
 price: ""
 price_note: ""
-image: "https://wangliang813565-ops.github.io/muse-tiktok-media/products/daixiaodai/dxd-acp-kc-lrabbit.png"
+photo_source: "daixiaodai/long-ear-rabbit-apple-fox-charms.png"
+photo_alt: "تعليقة الأرنب طويل الأذنين من داي شياو داي في أعلى اليسار، وتعليقة ثعلب التفاح في أسفل اليمين."
+photo_detail: "أذنان ورديتان طويلتان وزهرة صفراء وفيونكة بلون النعناع."
+character: "الأرنب طويل الأذنين"
+format: "charm"
+weight: 24
+position_label: "أعلى اليسار"
+pictured_with: "dxd-acp-kc-fox"
+second_in_photo: false
 sku: "DXD-ACP-KC-LRABBIT"
 ---
 
