@@ -3,6 +3,9 @@ title: "Buying guides for designer toys and corporate gifts in Dubai"
 description: "For a shop, count whole displays. For a collector, check whether you can choose the character. For an event, compare the delivered cost per gift."
 translationKey: "buyer-guides"
 examples:
+  blind-box-swap-list:
+    question: "Who has a double I need?"
+    answer: "Share a numbered lineup with a friend. Compare your spare figures against their missing numbers and see what each person could offer."
   animal-carnival-checklist:
     question: "Which Bamboo Panda should I ask for?"
     answer: "Choose DXD-ACP-PANDA for the figure or DXD-ACP-KC-PANDA for the bag charm. Send a photo wishlist with the exact item codes."

@@ -1,0 +1,54 @@
+{{ $ar := eq .Lang "ar" }}
+{{ $css := resources.FromString "css/swap.css" (readFile "static/css/swap.css") | fingerprint }}
+<link rel="stylesheet" href="{{ $css.RelPermalink }}">
+<section id="swap" data-url="{{ .Permalink }}" aria-labelledby="swap-title" hidden>
+  <h2 id="swap-title">{{ if $ar }}قائمة التبادل{{ else }}Swap board{{ end }}</h2>
+  <p id="sw-note" role="alert"></p>
+  <div id="sw-other" hidden>
+    <strong>{{ if $ar }}القائمة الواردة{{ else }}Shared list{{ end }}</strong>
+    <p id="sw-peer"></p>
+    <button id="sw-adopt">{{ if $ar }}استخدمها كقائمتي{{ else }}Use as my list{{ end }}</button>
+    <a href="{{ .RelPermalink }}">{{ if $ar }}ابدأ قائمة منفصلة{{ else }}Start fresh{{ end }}</a>
+  </div>
+  <label for="sw-count">{{ if $ar }}عدد القطع في الصورة{{ else }}Pieces in the lineup{{ end }}</label>
+  <select id="sw-count" autocomplete="off">{{ range seq 2 36 }}<option value="{{ . }}"{{ if eq . 9 }} selected{{ end }}>{{ . }}</option>{{ end }}</select>
+  <p>{{ if $ar }}اختر «أعرض» أو «أطلب»، ثم اضغط على الأرقام. اضغط مجدداً لإلغاء الاختيار.{{ else }}Choose a colour, then tap numbers. Tap the same choice again to clear it.{{ end }}</p>
+  <div class="sw-mode" role="group" aria-label="{{ if $ar }}نوع الاختيار{{ else }}Mark pieces as{{ end }}">
+    <button data-mode="s" aria-pressed="true">{{ if $ar }}+ أعرض{{ else }}+ Spare{{ end }}</button>
+    <button data-mode="w" aria-pressed="false">{{ if $ar }}♡ أطلب{{ else }}♡ Wanted{{ end }}</button>
+  </div>
+  <div dir="ltr" id="sw-grid"></div>
+  <div role="status"><p id="sw-me"></p><div id="sw-match" hidden></div></div>
+  <div class="sw-actions">
+    <button id="sw-copy" disabled>{{ if $ar }}انسخ رابط قائمتي{{ else }}Copy my link{{ end }}</button>
+    <button id="sw-send" hidden disabled>{{ if $ar }}شارك قائمتي{{ else }}Share my list{{ end }}</button>
+    <button id="sw-clear" disabled>{{ if $ar }}امسح اختياراتي{{ else }}Clear my picks{{ end }}</button>
+  </div>
+  <p id="sw-feedback" role="status"></p>
+  <div id="sw-card" hidden>
+    <canvas width="1" height="1" aria-label="{{ if $ar }}رمز قائمتي{{ else }}QR code for my list{{ end }}"></canvas>
+    <div><label for="sw-link">{{ if $ar }}رابط قائمتي فقط{{ else }}My list only{{ end }}</label>
+    <input id="sw-link" type="text" dir="ltr" readonly>
+    <small>{{ if $ar }}أرسل صورة السلسلة مع الرابط. احفظ الرابط قبل المغادرة للاحتفاظ باختياراتك.{{ else }}Send the lineup photo with your link. Save the link before leaving to keep your picks.{{ end }}</small></div>
+  </div>
+  <details id="sw-load"><summary>{{ if $ar }}قارن برابط صديق{{ else }}Compare with a friend's link{{ end }}</summary>
+    <label for="sw-paste">{{ if $ar }}رابط التبادل من ميوز{{ else }}MUSE swap link{{ end }}</label>
+    <input id="sw-paste" type="url" autocomplete="off" dir="ltr" spellcheck="false">
+    <button id="sw-compare">{{ if $ar }}قارن القائمتين{{ else }}Compare lists{{ end }}</button>
+    <p role="alert" id="sw-error"></p>
+  </details>
+  <small>{{ if $ar }}يمكن لأي شخص معه الرابط رؤية الأرقام المختارة. لا حاجة للتسجيل.{{ else }}Anyone with the link can see the selected numbers. No sign-up needed.{{ end }}</small>
+</section>
+{{ $media := partialCached "catalogue-photo.html" .Params.photo_source .Params.photo_source }}
+<figure class="sw-example">
+  <img src="{{ $media.card.RelPermalink }}" width="{{ $media.card.Width }}" height="{{ $media.card.Height }}" alt="{{ .Params.photo_alt }}" loading="lazy">
+  <figcaption>
+    <strong>{{ if $ar }}جرّب صورة كرنفال الحيوانات{{ else }}Try the Animal Carnival lineup{{ end }}</strong>
+    <p>{{ if $ar }}ابدأ من أعلى اليسار. أرقام الصف الخلفي من ١ إلى ٤، والأمامي من ٥ إلى ٩. أين الباندا؟{{ else }}Start at the top left. Back row 1–4, front row 5–9. Can you spot number 6?{{ end }}</p>
+    <a href="{{ $media.full.RelPermalink }}">{{ if $ar }}افتح صورة السلسلة{{ else }}Open the lineup photo{{ end }} ↗</a>
+  </figcaption>
+</figure>
+{{ $license := resources.Get "vendor/qrcode-generator-LICENSE.txt" }}
+{{ $js := resources.Get "swap.js" | js.Build (dict "minify" true "targetPath" "js/swap-board.js") }}
+{{ $bundle := slice (resources.FromString "js/swap-notice.js" (printf "/*\n%s\n*/\n" $license.Content)) $js | resources.Concat "js/swap.js" | fingerprint }}
+<script defer src="{{ $bundle.RelPermalink }}"></script>

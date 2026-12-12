@@ -19,13 +19,15 @@
   {{ if eq .TranslationKey "corporate-gift-sourcing-dubai" }}{{ partial "quote-comparison.html" . }}{{ end }}
   {{ if .Params.pack_catalogue }}{{ partial "pack-guide.html" . }}{{ end }}
   {{ if .Params.wishlist }}{{ partial "wishlist.html" . }}{{ end }}
+  {{ if .Params.swap }}{{ partial "swap-list.html" . }}{{ end }}
   {{ .Content }}
   <section aria-labelledby="guide-faq-title">
     <h2 id="guide-faq-title">{{ if eq .Lang "ar" }}أسئلة قبل بدء المشروع{{ else }}Questions before you start{{ end }}</h2>
     {{ range .Params.faq }}<h3>{{ .q }}</h3><p>{{ .a }}</p>{{ end }}
   </section>
   <div class="guide-contact">
-    {{ if or .Params.wishlist .Params.pack_catalogue (eq .TranslationKey "designer-toy-buying-guide-dubai") }}<p>{{ if eq .Lang "ar" }}أرسل رمز المنتج والكمية والمدينة واسأل عن محتويات العبوة.{{ else }}Send the SKU, quantity and city to confirm what comes in the box.{{ end }}</p>{{ else }}
+    {{ if .Params.swap }}<p>{{ if eq .Lang "ar" }}لم تجد قطعة للتبادل؟ اسأل ميوز عن الشخصية بالاسم مع ذكر السلسلة والنوع والمدينة.{{ else }}Still missing a piece? Ask MUSE about the named character, series and format in your city.{{ end }}</p>
+    {{ else if or .Params.wishlist .Params.pack_catalogue (eq .TranslationKey "designer-toy-buying-guide-dubai") }}<p>{{ if eq .Lang "ar" }}أرسل رمز المنتج والكمية والمدينة واسأل عن محتويات العبوة.{{ else }}Send the SKU, quantity and city to confirm what comes in the box.{{ end }}</p>{{ else }}
     <p>{{ if eq .Lang "ar" }}أرسل المناسبة والمستلمين والكمية وموعد التسليم ومتطلبات العلامة إلى MUSE.{{ else }}Send MUSE your occasion, recipients, quantity, delivery date and branding needs.{{ end }}</p>
     {{ end }}
     <a class="cta" href="{{ partial "wa-url.html" . }}">{{ .Params.cta_label }}</a>

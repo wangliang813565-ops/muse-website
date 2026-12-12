@@ -27,3 +27,5 @@ faq:
 Check the code and the photo together. In the picture with two charms, Bamboo Panda is at the upper left and Ingot Tiger is at the lower right. If the recipient only wants the panda charm, ask for **DXD-ACP-KC-PANDA** as an identified piece. If only random boxes are available, check with the recipient before substituting one.
 
 [See the full photo catalogue](/products/) · [Plan quantities for a shop](/locations/blind-box-wholesale-dubai-uae/#order-sheet)
+
+[Pulled a double? Compare swap lists with a friend.](/guides/blind-box-swap-list/)
