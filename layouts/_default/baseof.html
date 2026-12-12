@@ -186,6 +186,31 @@
       padding: 3rem 2rem;
     }
 
+    {{ if and .IsPage (eq .Section "blog") (in .Content "<table") }}
+    .content article table {
+      width: 100%;
+      margin-block: 1.25rem;
+      border-collapse: collapse;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.5;
+    }
+    .content article :is(th, td) {
+      padding: .65rem .55rem;
+      border-bottom: 1px solid var(--cream-dark);
+      vertical-align: top;
+      text-align: start;
+    }
+    .content article th { background: var(--cream-dark); }
+    @media (max-width: 640px) {
+      .content article table {
+        display: block;
+        max-width: 100%;
+        overflow-x: auto;
+        font-size: .9rem;
+      }
+      .content article :is(th, td) { padding: .5rem .3rem; }
+    }
+    {{ end }}
     /* ── Section headings ── */
     .section-title {
       font-family: var(--font-heading);

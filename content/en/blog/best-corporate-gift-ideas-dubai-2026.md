@@ -2,12 +2,13 @@
 title: "Corporate Gift Ideas in Dubai: Match the Format to the Recipient"
 slug: "best-corporate-gift-ideas-dubai-2026"
 date: 2026-04-04
-lastmod: 2026-12-03
+lastmod: 2026-12-12
 description: "Compare designer-toy gift formats for employees, clients and VIPs in Dubai, from display collectibles to carryable characters and original mascot projects."
 categories: ["Corporate Gifts", "Buying Guide"]
 tags: ["corporate gifts dubai", "designer toys UAE", "employee gifts", "client gifts", "collectibles"]
 keywords: ["corporate gift ideas Dubai", "designer toy corporate gifts UAE", "client gifts Dubai", "employee gifts UAE"]
 cta: true
+cta_message: "Please quote for corporate gifts. Occasion __, quantity __, city __, delivery date __."
 faq:
   - q: "How should a company choose a designer-toy gift?"
     a: "Start with the recipient and how the gift will be used: displayed, carried or developed as an original company character. Then confirm the exact model, variant, included items, presentation and handover details in the proposal."
@@ -53,4 +54,6 @@ Before confirming a direction, align the team on:
 4. **Presentation:** product packaging, outer gift presentation, card and language.
 5. **Handover:** quantity, delivery city and required date.
 
-Ask MUSE to confirm the chosen specification, price and delivery terms in a written proposal. Browse the [MUSE collection](/products/) or send a project brief through [WhatsApp](https://wa.me/971525682660).
+Before production, check the logo position, colour and packaging on the sample with the [eight-point sample approval checklist](https://gifts.aimuse.ae/guides/corporate-gift-customisation/#sample-checklist).
+
+Ask MUSE to confirm the chosen specification, price and delivery terms in a written proposal. Browse the [MUSE collection](/products/) or send a project brief through {{< enquiry "WhatsApp" >}}.
