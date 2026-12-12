@@ -26,7 +26,7 @@
     <image:image><image:loc>{{ (index hugo.Data.series .).image | absURL }}</image:loc></image:image>
     {{- end }}
     {{- if and .IsSection (eq .Section "hala") }}
-      {{- range (slice "hero_scene.png" "hala_main_3d.jpg") | append hugo.Data.hala.story | append hugo.Data.hala.merch }}
+      {{- range (slice "hero_scene.png" "hala_main_3d.jpg" "scenes/scene_plush_pile.png") | append hugo.Data.hala.story | append hugo.Data.hala.merch }}
         {{- $photo := partialCached "hala-photo.html" . . }}
     <image:image><image:loc>{{ $photo.wide.Permalink }}</image:loc></image:image>
       {{- end }}

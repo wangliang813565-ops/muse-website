@@ -1,0 +1,96 @@
+{{ $ar := eq .Lang "ar" }}{{ $s := .Params.sofa }}
+<style>
+.hala #sofa{background:#f4e8d9}
+.hala #sofa .wrap{display:grid;grid-template-columns:1fr 1fr;gap:2.2rem;align-items:center}
+#sofa .controls{gap:.6rem}
+#sofa .controls a{padding:.5rem .15rem}
+#sofa .premise{font-family:Georgia,serif;font-size:1.32rem;line-height:1.45;margin-block:.75rem}
+#sofa details{margin-block:.6rem;background:#fffaf4;border:1px solid #d5b697;border-radius:.9rem}
+#sofa details[open]{border-color:#85432b}
+#sofa details p{padding:.15rem 1rem 1rem;margin:0}
+#sofa summary{padding:.8rem 1rem;cursor:pointer;font-weight:bold;color:#73371f}
+#sofa summary:focus-visible{outline:3px solid currentColor;border-radius:.9rem}
+#sofa .actions{margin-block:1rem .5rem}
+#sofa input{padding:.6rem;font:inherit;width:100%}
+#sofa output{font-size:.95rem}
+@media(max-width:760px){
+ .hala #sofa .wrap{grid-template-columns:1fr;gap:1.25rem;padding-block:1.4rem}
+ #sofa img{max-height:33vh;width:auto;max-width:100%;margin:auto;object-fit:contain}
+ #sofa .premise{font-size:1.17rem}
+ #sofa p{font-size:1rem;line-height:1.5;margin-block:.65rem}
+}
+</style>
+<section id="sofa" aria-labelledby="sofa-title" data-story-url="{{ .Permalink }}">
+ <div class="wrap">
+  <div>
+   <div class="controls">{{ range .Translations }}<a href="{{ .RelPermalink }}#sofa" lang="{{ .Lang }}" hreflang="{{ .Lang }}">{{ .Language.LanguageName }}</a>{{ end }}</div>
+   {{ partial "hala-img.html" (dict "file" "scenes/scene_plush_pile.png" "alt" $s.image "sizes" "(max-width:760px) 90vw, 550px") }}
+  </div>
+  <div>
+   <h2 id="sofa-title">{{ $s.title }}</h2>
+   <p class="premise">{{ $s.rule }}</p>
+   <p>{{ $s.body }}</p>
+   <h3>{{ $s.choose }}</h3>
+   {{ range $s.options }}
+    <details name="rematch" id="sofa-{{ .id }}"><summary>{{ .action }}</summary><p>{{ .ending }}</p></details>
+   {{ end }}
+   <div class="controls actions" hidden>
+    <button class="pill" type="button" data-copy>{{ $s.copy }}</button>
+    <button class="pill" type="button" data-send hidden>{{ $s.share }}</button>
+    <input hidden readonly dir="ltr" aria-label="{{ $s.copy }}">
+    <output></output>
+   </div>
+   <div class="controls">
+    <a href="#race">{{ if $ar }}اقرأ قصة السباق{{ else }}Read The Race{{ end }} ↗</a>
+    <a href="#projects">{{ if $ar }}تعاون مع ميوز{{ else }}Work with MUSE{{ end }} ↗</a>
+   </div>
+  </div>
+ </div>
+</section>
+<script>
+(() => {
+ const root = document.querySelector('#sofa');
+ const items = [...root.querySelectorAll('details')];
+ const actions = root.querySelector('.actions'), field = actions.querySelector('input'), note = actions.querySelector('output');
+ const send = actions.querySelector('[data-send]');
+ const links = [...document.querySelectorAll('a[hreflang]')].filter(a => a.pathname.endsWith('/hala/'));
+ const current = () => items.find(d => d.open);
+ const url = () => root.dataset.storyUrl + '#' + (current()?.id || 'sofa');
+ function refresh(){
+   actions.hidden = !current();
+   note.textContent = '';
+   field.hidden = true;
+   links.forEach(a => a.hash = current()?.id || (location.hash === '#sofa' ? 'sofa' : a.closest('#sofa') ? 'sofa' : ''));
+ }
+ function restore(){
+   const selected = items.find(d => '#' + d.id === location.hash);
+   for (const d of items) d.open = d === selected;
+   refresh();
+ }
+ items.forEach(d => d.addEventListener('toggle', () => {
+   if (d.open) items.filter(x => x !== d).forEach(x => x.open = false);
+   if (current() || items.some(x => '#'+x.id === location.hash)) {
+     history.replaceState(null, '', location.pathname + location.search + '#' + (current()?.id || 'sofa'));
+   }
+   refresh();
+ }));
+ window.addEventListener('hashchange', restore);
+ restore();
+ function manual(){
+   field.value = url();
+   field.hidden = false; field.select();
+   note.textContent = {{ if $ar }}"انسخ الرابط المحدّد"{{ else }}"Copy the selected link"{{ end }};
+ }
+ actions.querySelector('[data-copy]').onclick = async () => {
+   try { await navigator.clipboard.writeText(url()); note.textContent={{ if $ar }}"تم نسخ الرابط"{{ else }}"Link copied"{{ end }}; }
+   catch { manual(); }
+ };
+ if (navigator.share) {
+   send.hidden = false;
+   send.onclick = async () => {
+     try { await navigator.share({title:root.querySelector('h2').textContent,url:url()}); }
+     catch(e) { if(e.name !== 'AbortError') manual(); }
+   };
+ }
+})();
+</script>

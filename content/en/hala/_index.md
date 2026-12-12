@@ -54,7 +54,29 @@
   ],
   "cta_message": "Hello MUSE, I’d like to discuss a Hala project. Product or event __. Market and channels __. Quantity __. Required date __. Please advise on character usage, samples and packaging.",
   "layout": "hala",
-  "lastmod": "2026-12-12"
+  "sofa": {
+    "title": "The sofa trick",
+    "rule": "“First one to move loses the sofa,” said Hala’s big sister.",
+    "body": "Hala waved a wing. Her sister grabbed the best seat. Hala climbed straight onto her lap. Softer. Warmer. And now her sister couldn’t move.",
+    "choose": "Rematch! What do you slip to her sister?",
+    "image": "Hala raises one wing from a pile of cushions and plush toys",
+    "options": [
+      {
+        "id": "blanket",
+        "action": "A blanket",
+        "ending": "Her sister spread the blanket across the whole sofa. No room for Hala. A tiny beak popped out at the other end. Hala had got in first."
+      },
+      {
+        "id": "remote",
+        "action": "The remote",
+        "ending": "Her sister turned on a cartoon and tiptoed to the sofa. Hala waved without looking up. She’d already lined up all her plush toys to watch. Standing room only."
+      }
+    ],
+    "copy": "Copy this ending",
+    "share": "Share this ending",
+    "hint": "Pick an ending to share it."
+  },
+  "lastmod": "2026-12-12T21:44:00+04:00"
 }
 
 Hala is MUSE’s baby Saker falcon from Abu Dhabi. In an Emirati family comedy, she plays the little sister who answers every prank with a look, a chirp or a plan.

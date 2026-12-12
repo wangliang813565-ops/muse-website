@@ -49,6 +49,7 @@
         <h1>{{ $p.hero_title }}</h1>
         <p>{{ .Description }}</p>
         <div class="controls">
+          <a href="#sofa" class="pill">{{ $p.sofa.title }}</a>
           <a href="#race" class="pill">{{ if $ar }}اقرأ قصة السباق{{ else }}Read the race story{{ end }}</a>
           <a href="#projects">{{ if $ar }}هدايا وتعاون{{ else }}Gifts and collaborations{{ end }}</a>
         </div>
@@ -56,6 +57,7 @@
       {{ partial "hala-img.html" (dict "file" "hero_scene.png" "eager" true "sizes" "(max-width:760px) 90vw, 54vw" "alt" (cond $ar "هلا في ساحة مسجد وقت الغروب" "Hala in a mosque courtyard in golden light")) }}
     </div>
   </section>
+  {{ partial "hala-sofa.html" . }}
   <section class="race wrap" id="race">
     <h2>{{ $p.story }}</h2>
     <p>{{ $p.story_intro }}</p>
