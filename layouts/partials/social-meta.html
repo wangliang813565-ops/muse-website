@@ -1,6 +1,6 @@
 {{- $article := and .IsPage (in (slice "blog" "guides" "case-studies") .Section) -}}
 {{- $photo := .Params.image | default "" -}}
-{{- $alt := .Title -}}
+{{- $alt := .Params.image_alt | default .Title -}}
 {{- $media := false -}}
 {{- with .Params.gift_photos -}}
   {{- $lead := index . 0 -}}

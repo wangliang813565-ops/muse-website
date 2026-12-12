@@ -138,6 +138,10 @@
   {{ end }}
   {{ $page = merge $page (dict "mainEntity" $article) }}
 {{ end }}
+{{ if eq .Layout "parts" }}
+  {{ $clip := dict "@type" "VideoObject" "name" .Title "description" .Description "thumbnailUrl" (.Params.image | absURL) "uploadDate" (.Date.Format "2006-01-02T15:04:05Z07:00") "duration" "PT4.04S" "contentUrl" ("images/plush-parts/split.mp4" | absURL) "publisher" $org }}
+  {{ $page = merge $page (dict "video" $clip "image" (slice (.Params.image | absURL) ("images/plush-parts/panels.jpg" | absURL))) }}
+{{ end }}
 <script type="application/ld+json">{{ $page | jsonify | safeJS }}</script>
 
 {{/* Only pages that render their front matter questions as visible text. */}}

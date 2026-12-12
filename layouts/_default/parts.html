@@ -1,0 +1,81 @@
+{{ define "main" }}
+{{ $ar := eq .Lang "ar" }}
+<style>
+.calf{max-width:66rem;margin:clamp(1rem,4vw,4rem) auto;padding-inline:clamp(1rem,4vw,3rem);color:#302e24;line-height:1.55}
+.calf .pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(1.2rem,4vw,4rem);align-items:center}
+.calf h1,.calf h2{font-family:var(--font-heading);font-weight:500;line-height:1.18;letter-spacing:0;margin:.5em 0;padding:0;border:0;color:#173c30;text-align:start}
+.calf h1{font-size:clamp(1.85rem,4.2vw,3.15rem)}.calf h2{font-size:clamp(1.4rem,3vw,2.1rem)}
+.calf p{margin:.6rem 0}.calf .label{color:#745335;font-weight:650;font-size:.85rem}
+.calf video,.calf img{display:block;width:100%;height:auto;aspect-ratio:1;border-radius:1rem;background:#f9f4eb}
+.calf figure{margin:0}.calf figcaption{font-size:.88rem;margin-block-start:.5rem}
+.calf .row{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem 1.15rem;margin-top:.7rem}
+.calf a,.calf button{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:.2em;font:inherit;font-weight:600;color:#194734;cursor:pointer}
+.calf .primary,.calf button{padding:.7rem 1rem;border-radius:2rem;border:1px solid #174632;background:#174632;color:white;text-decoration:none}
+.calf button{background:transparent;color:#174632}.calf [hidden]{display:none}.calf :focus-visible{outline:3px solid #d15b22;outline-offset:3px}
+.calf section{border-top:1px solid #d8cfbf;margin-top:2rem;padding-top:1.5rem;scroll-margin-top:6rem}
+.calf [role=status]{overflow-wrap:anywhere}
+@media(max-width:720px){.calf .pair{display:flex;flex-direction:column;align-items:stretch;gap:.75rem}.calf .intro{display:contents}.calf .headline{order:-1}.calf figure{max-width:26rem;margin-inline:auto}.calf h1{margin:.25em 0}.calf section{margin-top:1.4rem}.calf .row{margin-top:.3rem}}
+</style>
+<article class="calf">
+ <div class="pair">
+  <figure>
+   <video width="900" height="900" controls playsinline preload="none" poster="{{ .Params.image }}" src="/images/plush-parts/split.mp4" aria-label="{{ if $ar }}فيديو صامت يظهر انفصال أجزاء تعليقة العجل{{ else }}Silent 3D view of the calf separating into its parts{{ end }}"></video>
+   <figcaption>{{ if $ar }}شغّل المقطع وشاهد أين يذهب الأنف البني الصغير.{{ else }}Press play. Keep an eye on that tiny brown nose.{{ end }}</figcaption>
+  </figure>
+  <div class="intro">
+   <div class="headline">
+    <span class="label">{{ if $ar }}استوديو ميوز · مزرعة الرميلة{{ else }}MUSE Plush Studio · Rumailah Farm{{ end }} · <bdi>RF-C</bdi></span>
+    <h1>{{ .Title }}</h1>
+   </div>
+   <div>
+    <p>{{ if $ar }}جرّب التخمين قبل العدّ. احسب قطع جسم العجل الجالس وحدها، واترك القميص والمشبك جانباً.{{ else }}Make a guess before you count. Just the seated calf this time. Leave the green T-shirt and clip out.{{ end }}</p>
+    <div class="row">
+     <a class="primary" href="#answer">{{ if $ar }}اكشف العدد{{ else }}Reveal the count{{ end }}</a>
+     <button type="button" id="pass" hidden>{{ if $ar }}شارك السؤال{{ else }}Ask a friend{{ end }}</button>
+    </div>
+    <p role="status" id="pass-status"></p>
+   </div>
+  </div>
+ </div>
+ <section class="pair" id="answer">
+  <div>
+   <h2>{{ if $ar }}٣٨ قطعة للجسم وحده{{ else }}38 panels just for the body{{ end }}</h2>
+   <p>{{ if $ar }}يبلغ ارتفاع العجل الجالس ٧٠ مم من دون الشريط والمشبك. انظر إلى القطعة في أقصى يمين الصف الأول والأخرى في أقصى يسار الصف الثاني. البطانة الوردية والظهر البني يُشكّلان أذناً واحدة.{{ else }}The seated calf measures 70 mm without the strap and clip. Look at the last piece in the top row and the first one on the next row. The pink lining and brown back make one ear.{{ end }}</p>
+   <p>{{ if $ar }}يظهر الأنف على القطعة رقم ٣٥ في أقصى يمين الصف الخامس. أما آخر قطعتين من الجسم، ٣٧ و٣٨، فتُشكّلان الذيل المستدير.{{ else }}The little nose lands on panel 35 at the far right of row five. The last two body panels, 37 and 38, make one round tail.{{ end }}</p>
+   <p>{{ if $ar }}افتح النموذج واختر <bdi>Body only</bdi> ثم <bdi>Exploded</bdi>. اختر <bdi>P07</bdi> و<bdi>P08</bdi> بالتتابع لرؤية وجهي الأذن. واجهة الاستوديو بالإنجليزية وبعض أسماء القطع بالصينية.{{ else }}In the 3D studio, choose <strong>Body only</strong>, then <strong>Exploded</strong>. Select P07 and P08 in turn to inspect both sides of the ear. Some part labels are in Chinese.{{ end }}</p>
+   <div class="row">
+    <a class="primary" hreflang="en" href="/plush-studio/rumailah-farm/patterns.en.html?sku=C&amp;lang=en">{{ if $ar }}افتح النموذج ثلاثي الأبعاد{{ else }}Open the 3D model{{ end }}</a>
+    <a href="/plush-studio/rumailah-farm/RF-C-Body.pdf">{{ if $ar }}باترون الجسم (PDF){{ else }}Body sewing pattern (PDF){{ end }}</a>
+   </div>
+  </div>
+  <figure>
+   <img src="/images/plush-parts/panels.jpg" width="900" height="900" alt="{{ if $ar }}قطع جسم العجل مرتبة في صفوف وتحتها القميص والمشبك والشريط{{ else }}3D body panels arranged in rows with the green shirt, strap and clip below{{ end }}" loading="lazy">
+   <figcaption>{{ if $ar }}أجزاء النموذج ثلاثي الأبعاد. للطباعة استخدم ملف الباترون بالحجم الفعلي وتحقّق من مربّع القياس ٥٠ × ٥٠ مم.{{ else }}These are the 3D parts. For a first sample, print the PDF at actual size and check its 50 × 50 mm square.{{ end }}</figcaption>
+  </figure>
+ </section>
+ <section>
+  <h2>{{ if $ar }}ماذا ستعلّق على حقيبتك؟{{ else }}What would you clip to your bag?{{ end }}</h2>
+  <div class="row">
+   <a href="{{ "guides/animal-carnival-checklist/" | relLangURL }}">{{ if $ar }}اختر من بين ١٢ تعليقة وشارك قائمتك{{ else }}Pick from 12 charms and share your list{{ end }}</a>
+   <a href="{{ "hala/" | relLangURL }}#sofa">{{ if $ar }}اكتشف حيلة هلا على الأريكة{{ else }}Try Hala’s sofa trick{{ end }}</a>
+   <a href="{{ "custom/" | relLangURL }}#brief">{{ if $ar }}خطّط لتعليقة بشخصيتك{{ else }}Plan a charm with your own character{{ end }}</a>
+  </div>
+ </section>
+</article>
+<script>
+(()=>{
+const btn=document.getElementById('pass'),status=document.getElementById('pass-status');
+const url=document.querySelector('link[rel=canonical]').href;
+if(navigator.share || navigator.clipboard)btn.hidden=false;
+btn.onclick=async()=>{
+ status.textContent='';
+ if(navigator.share){
+  try{await navigator.share({title:document.querySelector('.calf h1').textContent,url});return}
+  catch(e){if(e.name==='AbortError')return}
+ }
+ try{await navigator.clipboard.writeText(url);status.textContent=document.documentElement.lang==='ar'?'نُسخ رابط السؤال':'Question link copied'}
+ catch{status.textContent=url}
+};
+})();
+</script>
+{{ end }}
