@@ -3,7 +3,7 @@ title: "Wholesale blind boxes and plush keychains in Dubai"
 description: "MUSE Trendy Toy supplies UAE shops with designer toys from Dubai. For a wholesale quote, separate sealed blind boxes from named figures and plush keychains. We confirm the minimum order, pack size and availability by item."
 destination: "United Arab Emirates"
 date: 2026-12-12
-lastmod: 2026-12-12
+lastmod: 2026-12-12T22:12:00+04:00
 wholesale: true
 cta_message: "Please quote a UAE wholesale order. Sealed boxes by format __, identified pieces by SKU __, city __, arrival date __. Please confirm minimums, carton contents, availability and delivery cost."
 faq:

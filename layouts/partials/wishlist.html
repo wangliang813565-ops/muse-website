@@ -6,7 +6,6 @@
     <p>{{ if $ar }}حدّد القطع ثم انسخ الرابط. يمكن لكل من يفتح الرابط رؤية اختياراتك. احتفظ به للعودة إليها لاحقاً.{{ else }}Tick the pieces you want, then copy the link. Anyone with the link can see your picks. Keep it to reopen this list later.{{ end }}</p>
     <div class="wish-panel">
       <strong role="status" data-total></strong>
-      <div data-picks></div>
       <div class="wish-actions">
         <button data-copy>{{ if $ar }}نسخ رابط القائمة{{ else }}Copy wishlist link{{ end }}</button>
         <button data-share hidden>{{ if $ar }}مشاركة{{ else }}Share{{ end }}</button>
@@ -14,6 +13,15 @@
         <button data-reset>{{ if $ar }}مسح الاختيارات{{ else }}Clear picks{{ end }}</button>
       </div>
       <p role="status" data-status></p>
+      <details data-qr hidden>
+        <summary>{{ if $ar }}عرض رمز الاستجابة السريعة أو تنزيله{{ else }}Show or save a QR code{{ end }}</summary>
+        <p>{{ if $ar }}امسح الرمز لفتح القائمة على هاتف آخر. يظهر في الرمز كل ما اخترته، ويمكن لأي شخص يملكه رؤية اختياراتك.{{ else }}Scan to open this checklist on another phone. Anyone with the code can see your picks.{{ end }}</p>
+        <canvas role="img" aria-label="{{ if $ar }}رمز لفتح القائمة على الهاتف{{ else }}Scan to open this checklist{{ end }}"></canvas>
+        <a download="MUSE-Animal-Carnival-{{ .Lang }}.png">{{ if $ar }}تنزيل الرمز (PNG){{ else }}Save QR code (PNG){{ end }}</a>
+      </details>
+      <div data-picks></div>
+      <a hidden data-shop href="{{ "locations/blind-box-wholesale-dubai-uae/" | relLangURL }}#order-sheet">{{ if $ar }}للمتاجر، حدّد الكميات لهذه الاختيارات{{ else }}Buying for a shop? Set quantities for these picks{{ end }} ↗</a>
+      {{ partial "discovery-choice.html" . }}
       <input hidden type="text" dir="ltr" readonly aria-label="{{ if $ar }}رابط القائمة{{ else }}Wishlist link{{ end }}">
       <a hidden data-ask href="{{ partial "wa-url.html" . }}">{{ if $ar }}اسأل ميوز عن القطع المختارة عبر واتساب{{ else }}Ask MUSE about these picks on WhatsApp{{ end }}</a>
     </div>
@@ -46,6 +54,11 @@
     </div>
     <a class="wish-back" href="#wish">{{ if $ar }}العودة إلى القائمة ومشاركتها{{ else }}Review and share picks{{ end }} ↑</a>
   {{ end }}
-  <p class="wish-source" dir="ltr">MUSE Trendy Toy · {{ .Permalink }}</p>
+  <div class="wish-source"><canvas hidden data-qr-print aria-hidden="true"></canvas><div><bdi dir="ltr">MUSE Trendy Toy · toys.aimuse.ae</bdi><br>{{ if $ar }}امسح الرمز لفتح قائمة كرنفال الحيوانات كما كانت عند الطباعة.{{ else }}Scan to open the Animal Carnival checklist as printed.{{ end }}</div></div>
 </section>
-<script src="{{ "js/wishlist.js" | relURL }}" defer></script>
+{{ $license := resources.Get "vendor/qrcode-generator-LICENSE.txt" }}
+{{ $qr := resources.Get "wish-qr.js" | js.Build (dict "minify" true "targetPath" "js/wish-qr.js") }}
+{{ $bundle := slice (resources.FromString "js/wish-notice.js" (printf "/*\n%s\n*/\n" $license.Content)) $qr | resources.Concat "js/wish-scan.js" | fingerprint }}
+{{ $wish := resources.FromString "js/wishlist.js" (readFile "static/js/wishlist.js") | fingerprint }}
+<script src="{{ $bundle.RelPermalink }}" defer></script>
+<script src="{{ $wish.RelPermalink }}" defer></script>

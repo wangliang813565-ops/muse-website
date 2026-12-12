@@ -13,11 +13,15 @@
 #order-sheet button[data-clear]{color:var(--taupe);background:none;text-decoration:underline}
 #order-sheet [hidden]{display:none}
 #order-sheet button:disabled{opacity:.55;cursor:default}
+#order-sheet .sku-line.picked{background:#f0e6d6;border-inline-start:4px solid #765132;padding-inline:.55rem}
+#order-sheet [data-return-list]{display:block;padding-block:.8rem}
 </style>
 <section id="order-sheet" aria-labelledby="order-title">
 <h2 id="order-title">{{ if $ar }}طلب سعر الجملة لمجموعة كرنفال الحيوانات{{ else }}Animal Carnival wholesale enquiry{{ end }}</h2>
 <p>{{ if $ar }}حدّد عدد العلب العشوائية المغلقة. أضف القطع المطلوبة بالاسم في الخانة المخصّصة لها. اترك الحقول الأخرى فارغة وأكمل المدينة والتاريخ في رسالتك.{{ else }}Count sealed random boxes first. Enter named pieces separately below. Leave unused fields blank and add your city and date in the message.{{ end }}</p>
 <div data-order-inputs hidden>
+ <p role="status" data-order-picks></p>
+ <a data-return-list href="{{ "guides/animal-carnival-checklist/" | relLangURL }}">{{ if $ar }}اختر من الصور وشارك القائمة من دون الكميات{{ else }}Choose by photo and share the list without quantities{{ end }} ↗</a>
  <div class="gcc-inputs">
   <label>{{ if $ar }}علب مجسّمات مغلقة{{ else }}Sealed figure boxes{{ end }}<input type="text" dir="ltr" inputmode="numeric" autocomplete="off" placeholder="0"></label>
   <label>{{ if $ar }}علب تعليقات مغلقة{{ else }}Sealed charm boxes{{ end }}<input type="text" dir="ltr" inputmode="numeric" autocomplete="off" placeholder="0"></label>
@@ -36,6 +40,7 @@
   </details>
 {{ end }}
 <output aria-live="polite" aria-atomic="true"></output>
+{{ partial "discovery-choice.html" . }}
 <pre hidden></pre>
 <button type="button" data-copy-order hidden>{{ if $ar }}نسخ الطلب{{ else }}Copy enquiry{{ end }}</button>
 <a class="cta" href="{{ partial "wa-url.html" . }}" target="_blank" rel="noopener noreferrer">{{ if $ar }}راجع الطلب في واتساب{{ else }}Review in WhatsApp{{ end }}</a>

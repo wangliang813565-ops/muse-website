@@ -3,7 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  {{- if .Params.wishlist }}<link rel="stylesheet" href="{{ "css/wishlist.css" | relURL }}">{{ end }}
+  {{- if .Params.wishlist }}
+  {{- $style := resources.FromString "css/wishlist.css" (readFile "static/css/wishlist.css") | fingerprint }}
+  <link rel="stylesheet" href="{{ $style.RelPermalink }}">{{ end }}
+  {{- if or .Params.wishlist .Params.wholesale }}
+  <style>.discovery-choice:not([hidden]){display:grid;font-size:.92rem;gap:.4rem;margin-block:1rem}.discovery-choice select{padding:.65rem;min-height:44px;max-width:100%;min-width:0;font:inherit;background:#fff;color:#45372e;border:1px solid #82705e;border-radius:.5rem}</style>{{ end }}
   <title>{{ .Title }}{{ if not (in .Title "MUSE") }} | MUSE{{ end }}</title>
   <meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ .Site.Params.description }}{{ end }}">
   <link rel="canonical" href="{{ .Permalink }}">

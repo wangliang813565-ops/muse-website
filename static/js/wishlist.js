@@ -8,6 +8,8 @@
   const message = q("[data-status]");
   const fallback = q("[readonly]");
   const ask = q("[data-ask]");
+  const shop = q("[data-shop]");
+  const discovery = q("[data-discovery]");
   const endpoint = new URL(ask.href);
   const languages = document.querySelectorAll("a[hreflang][lang]");
   const fragment = () => {
@@ -39,12 +41,20 @@
     for (const selector of ["[data-share]", "[data-copy]", "[data-reset]"]) q(selector).disabled = empty;
     languages.forEach(a => { if (new URL(a.href).pathname.endsWith("/animal-carnival-checklist/")) a.hash = fragment(); });
     ask.hidden = empty;
+    shop.hidden = empty;
+    shop.hash = empty ? "order-sheet" : fragment();
+    discovery.closest("label").hidden = empty;
+    if (empty) discovery.value = "";
+    root.dispatchEvent(new CustomEvent("wish-selection", {detail: link()}));
     const intro = ar ? "مرحباً ميوز، هل تتوفر هذه القطع بالاسم؟ أرجو تأكيد السعر مع التوصيل. المدينة __، الكمية __." :
       "Hello MUSE, can I order these specific pieces? Please confirm the price with delivery. City __, quantity __.";
-    endpoint.searchParams.set("text", [intro, ...chosen.map(box => box.value), root.dataset.url].join("\n"));
+    const lines = [intro, ...chosen.map(box => box.value)];
+    if (discovery.value) lines.push(discovery.dataset.intro + " " + discovery.value);
+    endpoint.searchParams.set("text", [...lines, root.dataset.url].join("\n"));
     ask.href = endpoint.href;
   }
   function restore() {
+    discovery.value = "";
     const hash = location.hash;
     const seed = hash.startsWith("#pick-") ? document.getElementById(hash.slice(1))?.querySelector("input[type=checkbox]") : null;
     const keys = hash.startsWith("#list=") && hash.length < 400 ? hash.slice(6).split(",").map(k => "DXD-ACP-" + k) : [];
@@ -62,7 +72,10 @@
     update();
     history.replaceState(null, "", location.pathname + location.search + fragment());
   }
-  root.addEventListener("change", keepPicks);
+  root.addEventListener("change", event => {
+    if (event.target === discovery) update();
+    else keepPicks();
+  });
   q("[data-reset]").onclick = () => {
     boxes.forEach(box => { box.checked = false; });
     keepPicks();
@@ -103,7 +116,7 @@
     target.scrollIntoView({block:"start"});
   });
   window.addEventListener("hashchange", () => {
-    if (location.hash.startsWith("#list=")) restore();
+    if (location.hash.startsWith("#list=") || location.hash.startsWith("#pick-") || !location.hash) restore();
   });
   restore();
   if (location.hash.startsWith("#list=")) root.scrollIntoView({block:"start"});

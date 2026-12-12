@@ -1,0 +1,14 @@
+{{ $ar := eq .Lang "ar" }}
+<label class="discovery-choice" hidden>
+  <span>{{ if $ar }}كيف عرفت ميوز؟ (اختياري){{ else }}How did you find MUSE? (optional){{ end }}</span>
+  <select autocomplete="off" data-discovery data-intro="{{ if $ar }}عرفت ميوز عبر{{ else }}I found MUSE through{{ end }}">
+    <option value="">{{ if $ar }}تخطَّ هذا السؤال{{ else }}Skip this question{{ end }}</option>
+    <option>{{ if $ar }}البحث على الإنترنت{{ else }}Web search{{ end }}</option>
+    <option>{{ if $ar }}مساعد ذكاء اصطناعي{{ else }}An AI assistant{{ end }}</option>
+    <option>Instagram</option>
+    <option>Facebook</option>
+    <option>{{ if $ar }}صديق أو زميل{{ else }}A friend or colleague{{ end }}</option>
+    <option>{{ if $ar }}رمز في متجر أو فعالية{{ else }}A QR code at a shop or event{{ end }}</option>
+    <option>{{ if $ar }}مصدر آخر{{ else }}Another source{{ end }}</option>
+  </select>
+</label>

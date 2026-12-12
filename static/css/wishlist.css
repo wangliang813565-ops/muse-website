@@ -21,6 +21,11 @@
 #wish [data-picks] img{width:64px;height:64px;border-radius:.6rem}
 #wish [data-picks] bdi{display:block;font-size:.84rem;unicode-bidi:isolate}
 .wish-source{display:none}
+#wish [data-qr]{margin-block:1rem}
+#wish [data-qr] summary{cursor:pointer;font-weight:600;min-height:44px;padding-block:.5rem}
+#wish [data-qr] canvas{display:block;width:min(100%,300px);height:auto;image-rendering:pixelated;margin:1rem auto}
+#wish [data-qr] a{display:block;text-align:center;padding:.65rem}
+#wish [data-shop]:not([hidden]){display:block;margin-block:1rem}
 .wish-lineup summary{padding-block:.7rem;cursor:pointer}
 #wish .wish-lineup img{aspect-ratio:auto;max-width:480px}
 #wish :focus-visible{outline:3px solid #205e70;outline-offset:2px}
@@ -34,7 +39,9 @@
  #wish h2,#wish h3{font-size:11pt;margin:4pt 0}
  #wish .wish-grid{display:block;columns:2;column-gap:14pt}
  #wish .wish-lineup{display:none}
- #wish .wish-source{display:block;font-size:10pt;border-top:1px solid #826f58;padding-top:10pt}
+ #wish .wish-source{display:flex;gap:5mm;align-items:center;break-inside:avoid;font-size:10pt;border-top:1px solid #826f58;padding-top:6pt}
+ #wish .wish-source canvas{width:40mm;height:40mm;flex-shrink:0;image-rendering:pixelated}
+ #wish .wish-source:has([hidden]){display:none}
  #wish .wish-card{break-inside:avoid;border:none;border-radius:0}
  #wish .wish-card img{display:none}
  #wish .wish-item{break-inside:avoid;padding:3pt 0}

@@ -2,7 +2,7 @@
 title: "DaiXiaoDai Animal Carnival checklist and gift wishlist"
 description: "Identify 9 Animal Carnival figures and 12 plush bag charms by photo and code. Pick your favourites, print a checklist or send a wishlist in English or Arabic."
 date: 2026-12-12T21:28:00+04:00
-lastmod: 2026-12-12T21:28:00+04:00
+lastmod: 2026-12-12T22:12:00+04:00
 layout: buying-guide
 translationKey: animal-carnival-checklist
 wishlist: true
@@ -12,6 +12,8 @@ summary: "The MUSE Animal Carnival catalogue shows 9 figures and 12 bag charms. 
 cta_label: "Ask MUSE about specific pieces"
 cta_message: "Hello MUSE, can I order these Animal Carnival pieces by code? Codes __, city __, quantity __. Please confirm the delivered price."
 faq:
+  - q: "How can I share a shortlist at a shop or event?"
+    a: "Select the figures and charms, then show the QR code on your phone or print the checklist. Scanning opens the same picks with their photos and product codes. For a shop enquiry, open the wholesale sheet and add quantities beside the highlighted codes."
   - q: "Will all 21 pieces come in one set?"
     a: "The checklist covers two product formats sold in different packs. Ask for a packing list and the confirmed characters before ordering a set."
   - q: "Does the photo with two charms mean I get both?"
