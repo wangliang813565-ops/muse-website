@@ -1,14 +1,10 @@
 ---
-title: "Customer Case Studies — MUSE Trendy Toy"
-description: "Real GCC distribution and corporate gifting projects MUSE Trendy Toy has delivered, with named partners, project scope, and outcome metrics."
+title: "MUSE projects in collectibles and corporate gifts"
+description: "MUSE delivered blind boxes for Majid Al Futtaim and digital-display flasks for Dr. Sulaiman Al Habib Medical Group. Explore the Magic Planet proposal and retail discussions with Geekay."
 date: 2026-05-27
-lastmod: 2026-05-27
+lastmod: 2026-12-12
 ---
 
-## How MUSE Delivers in the Real World
+MUSE delivered blind-box collections for Majid Al Futtaim and branded digital-display flasks for Dr. Sulaiman Al Habib Medical Group.
 
-Below are anonymised but verifiable case studies of GCC distribution, IP licensing, and corporate gifting projects MUSE Trendy Toy has shipped since 2024.
-
-These are not theoretical — each project has a named partner (where disclosure is permitted), defined deliverables, and measurable outcomes. We share these so prospective B2B retailers, mall operators, and corporate gifting buyers can verify our operating capability before committing to a project.
-
-For project enquiries: {{< enquiry "+971 52 568 2660" >}} · [leon@evplus.ae](mailto:leon@evplus.ae)
+Compare the decisions behind a retail assortment and a gift for every guest, then [prepare a merchandise brief](/collaboration/#brief).

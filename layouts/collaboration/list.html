@@ -1,363 +1,83 @@
 {{ define "main" }}
-
+{{ $ar := eq .Lang "ar" }}
 <style>
-  .collab-hero { position: relative; width: 100%; aspect-ratio: 16/9; overflow: hidden; background: var(--taupe); }
-  .collab-hero img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
-  .collab-hero-overlay {
-    position: absolute; top: 0; left: 0; right: 0; bottom: 0;
-    background: linear-gradient(to right, rgba(58,48,40,0.78) 0%, rgba(58,48,40,0.4) 45%, transparent 75%);
-    display: flex; align-items: center; justify-content: flex-start; padding: 0 6%;
-  }
-  .collab-hero-text { max-width: 500px; }
-  .collab-hero h1 { font-family: var(--font-heading); font-size: 2.6rem; color: var(--pearl); margin-bottom: 1rem; letter-spacing: 2px; }
-  .collab-hero p { color: var(--blush); font-size: 1.05rem; line-height: 1.8; }
-
-  /* Collab models */
-  .collab-models {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 2rem;
-    max-width: var(--max-width);
-    margin: 0 auto 3rem;
-    padding: 0 2rem;
-  }
-  .collab-model-card {
-    background: var(--white);
-    border-radius: 8px;
-    padding: 2.5rem 1.8rem;
-    text-align: center;
-    border: 1px solid var(--cream-dark);
-    transition: transform 0.2s, box-shadow 0.2s;
-  }
-  .collab-model-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 8px 24px rgba(58,48,40,0.08);
-  }
-  .collab-model-card .icon { font-size: 2.2rem; margin-bottom: 1rem; display: block; }
-  .collab-model-card h3 {
-    font-family: var(--font-heading);
-    font-size: 1.1rem;
-    color: var(--taupe);
-    margin-bottom: 0.8rem;
-  }
-  .collab-model-card p { font-size: 0.88rem; color: var(--greige); line-height: 1.6; }
-
-  /* ── Case Study: Spotlight hero ── */
-  .case-intro {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 3rem;
-    max-width: var(--max-width);
-    margin: 0 auto 2.5rem;
-    padding: 0 2rem;
-    align-items: center;
-  }
-  .case-intro img {
-    width: 100%;
-    border-radius: 8px;
-    box-shadow: 0 12px 40px rgba(58,48,40,0.12);
-  }
-  .case-intro-text h3 {
-    font-family: var(--font-heading);
-    font-size: 1.4rem;
-    color: var(--taupe);
-    margin-bottom: 1rem;
-    border: none;
-    padding: 0;
-  }
-  .case-intro-text p {
-    color: var(--greige);
-    line-height: 1.8;
-    font-size: 0.95rem;
-  }
-  .case-intro-text .badge {
-    display: inline-block;
-    background: var(--sand);
-    color: var(--white);
-    padding: 0.3rem 1rem;
-    border-radius: 20px;
-    font-size: 0.75rem;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    margin-bottom: 1rem;
-  }
-
-  /* ── Character Grid ── */
-  .char-grid {
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    gap: 1.2rem;
-    max-width: var(--max-width);
-    margin: 0 auto 3rem;
-    padding: 0 2rem;
-  }
-  .char-card {
-    background: var(--white);
-    border-radius: 10px;
-    overflow: hidden;
-    transition: transform 0.3s, box-shadow 0.3s;
-  }
-  .char-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 12px 36px rgba(58,48,40,0.12);
-  }
-  .char-card img {
-    width: 100%;
-    aspect-ratio: 3/4;
-    object-fit: cover;
-    display: block;
-  }
-  .char-card .char-info {
-    padding: 0.6rem 0.8rem;
-    text-align: center;
-  }
-  .char-card .char-name {
-    font-family: var(--font-heading);
-    font-size: 0.85rem;
-    color: var(--taupe);
-    letter-spacing: 0.5px;
-    margin-bottom: 0.15rem;
-  }
-  .char-card .char-role {
-    font-size: 0.72rem;
-    color: var(--greige);
-    letter-spacing: 0.3px;
-  }
-
-  /* ── Process Flow ── */
-  .process-flow {
-    display: grid;
-    grid-template-columns: repeat(6, 1fr);
-    gap: 1rem;
-    max-width: var(--max-width);
-    margin: 0 auto 3rem;
-    padding: 0 2rem;
-  }
-  .flow-step {
-    text-align: center;
-    position: relative;
-  }
-  .flow-step img {
-    width: 80%;
-    max-width: 160px;
-    aspect-ratio: 1/1;
-    object-fit: contain;
-    margin: 0 auto 0.6rem;
-    display: block;
-    filter: drop-shadow(0 4px 8px rgba(58,48,40,0.1));
-  }
-  .flow-num {
-    display: inline-block;
-    font-family: var(--font-heading);
-    font-size: 0.75rem;
-    color: var(--sand);
-    letter-spacing: 2px;
-    margin-bottom: 0.3rem;
-  }
-  .flow-step h3 {
-    font-family: var(--font-heading);
-    font-size: 0.9rem;
-    color: var(--taupe);
-    margin-bottom: 0.2rem;
-  }
-  .flow-step p {
-    font-size: 0.75rem;
-    color: var(--greige);
-    line-height: 1.4;
-  }
-
-  @media (max-width: 1100px) {
-    .char-grid { grid-template-columns: repeat(4, 1fr); }
-    .process-flow { grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
-  }
-  @media (max-width: 900px) {
-    .collab-models { grid-template-columns: 1fr; }
-    .case-intro { grid-template-columns: 1fr; gap: 1.5rem; }
-    .char-grid { grid-template-columns: repeat(3, 1fr); }
-  }
-  @media (max-width: 768px) {
-    .collab-hero { aspect-ratio: 4/3; }
-    .collab-hero h1 { font-size: 1.5rem; }
-    .collab-hero p { font-size: 0.88rem; }
-    .collab-hero-overlay { padding: 2rem 1.2rem; }
-    .char-grid { grid-template-columns: repeat(2, 1fr); gap: 0.8rem; }
-    .process-flow { grid-template-columns: repeat(2, 1fr); }
-  }
+.partner-hero{display:grid;grid-template-columns:1fr 1fr;align-items:center;max-width:var(--max-width);margin:1.5rem auto 0;background:var(--taupe);color:var(--pearl)}
+.partner-hero img{width:100%;height:100%;object-fit:cover;min-height:0}
+.partner-hero>div{padding:clamp(1.25rem,4vw,4rem)}
+.partner-hero h1{font:600 clamp(1.7rem,3vw,2.7rem)/1.3 var(--font-heading);margin-bottom:1rem;letter-spacing:0;color:inherit}
+.partner-hero .cta{background:var(--pearl);color:var(--taupe);letter-spacing:normal;text-transform:none}
+.partners{max-width:1100px;padding:1rem clamp(1.2rem,4vw,3rem);margin:auto}
+.partners h2{margin:2.5rem 0 1rem;letter-spacing:0}
+.partners a:not(.cta){color:#65472b;text-decoration:underline;text-underline-offset:.2em}
+.partners h3{margin:.5rem 0;font-size:1.12rem}
+.project-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5rem}
+.project-grid section{border-top:2px solid var(--sand);padding-top:.7rem}
+.partner-art{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1rem;margin:1rem 0}
+.partner-art figure{margin:0;text-align:center;font-size:.93rem}
+.partner-art img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:.45rem;margin-bottom:.45rem}
+#brief{padding:1.4rem;background:var(--cream-dark);margin:2rem 0;scroll-margin-top:2rem}
+#brief h2{margin-top:0}
+#brief pre{font:inherit;white-space:pre-wrap;overflow-wrap:anywhere;margin:1rem 0}
+#brief .cta{font:inherit;letter-spacing:0;text-transform:none;background:var(--taupe);border:0;cursor:pointer;padding:.65rem 1rem;margin:.3rem 0}
+#brief button[hidden]{display:none}#brief button.cta{background:white;color:var(--taupe)}
+.partners details{padding:.85rem 0;border-bottom:1px solid var(--cream-dark)}
+.partners summary{font-weight:bold;cursor:pointer}
+.partners details p{margin:.65rem 0}
+@media(max-width:810px){.partner-hero,.project-grid{grid-template-columns:1fr}.partner-hero{margin-top:0}.partner-hero img{aspect-ratio:16/8;height:auto}.partner-art{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
-
-<!-- Hero -->
-<div class="collab-hero">
-  <img src="{{ "images/collab_hero.jpg" | relURL }}" alt="MUSE IP Collaboration">
-  <div class="collab-hero-overlay">
-    <div class="collab-hero-text">
-      <h1>{{ .Params.hero_title | default "IP Collaboration" }}</h1>
-      <p>{{ .Params.hero_subtitle }}</p>
-    </div>
-  </div>
+<div class="partner-hero">
+ <div><h1>{{ .Title }}</h1><p>{{ .Description }}</p>
+ <a class="cta" href="#brief">{{ if $ar }}جهّز طلبك{{ else }}Prepare a project brief{{ end }}</a></div>
+ <img src="{{ "images/collab_hero.jpg" | relURL }}" alt="" fetchpriority="high">
 </div>
-
-<p class="content"><a href="{{ "hala/" | relLangURL }}">{{ if eq .Lang "ar" }}تعرّف إلى هالا{{ else }}Meet Hala{{ end }}</a> · <a href="{{ "custom/" | relLangURL }}">{{ if eq .Lang "ar" }}قارن المنتجات المخصصة{{ else }}Compare merchandise formats{{ end }}</a></p>
-<h2 class="section-title">{{ if eq .Lang "ar" }}خيارات التعاون{{ else }}Collaboration Models{{ end }}</h2>
-<div class="section-line"></div>
-<div class="collab-models">
-  <div class="collab-model-card">
-    <span class="icon">&#9830;</span>
-    <h3>{{ if eq .Lang "ar" }}تخصيص شخصية{{ else }}Character Crossover{{ end }}</h3>
-    <p>{{ if eq .Lang "ar" }}اختر هالا وحدّد عناصر هويتك التي تريد إبرازها في ملابس الشخصية أو إكسسواراتها.{{ else }}Choose Hala and identify how your colours or motifs should appear on the character’s outfit or accessories.{{ end }}</p>
-  </div>
-  <div class="collab-model-card">
-    <span class="icon">&#9733;</span>
-    <h3>{{ if eq .Lang "ar" }}مجموعة بعلامتين{{ else }}Co-Branded Collection{{ end }}</h3>
-    <p>{{ if eq .Lang "ar" }}اختر صناديق مفاجآت أو دمى قماشية أو تعليقات. اتفق على موضع الشعارين وقنوات التوزيع.{{ else }}Choose blind boxes, plush toys or keychains. Agree where each logo appears and which retail channels will carry the collection.{{ end }}</p>
-  </div>
-  <div class="collab-model-card">
-    <span class="icon">&#9998;</span>
-    <h3>{{ if eq .Lang "ar" }}ابتكار شخصية جديدة{{ else }}Custom IP Development{{ end }}</h3>
-    <p>{{ if eq .Lang "ar" }}نبتكر شخصية من موجزك. اتفق على الملكية والأسواق والاستخدامات المسموحة قبل اعتماد العينة.{{ else }}We design a new character from your brief. Agree ownership, territories and permitted uses before sample approval.{{ end }}</p>
-  </div>
+<div class="partners">
+<h2>{{ if $ar }}ما نقطة البداية؟{{ else }}Which character will you use?{{ end }}</h2>
+<div class="project-grid">
+<section><h3><a href="{{ "hala/" | relLangURL }}">{{ if $ar }}هالا من ميوز{{ else }}Hala by MUSE{{ end }}</a></h3>
+<p>{{ if $ar }}اختر لوناً أو قطعة ملابس أو إكسسواراً يربط هالا بعلامتك، وحدّد أين ستُعرض المجموعة.{{ else }}Pick an outfit, colour or accessory that connects Hala to your brand. Tell us where the collection will appear.{{ end }}</p></section>
+<section><h3><a href="{{ "custom/" | relLangURL }}#spec-choice-title">{{ if $ar }}شخصيتك الحالية{{ else }}Your existing mascot{{ end }}</a></h3>
+<p>{{ if $ar }}أرسل صور الشخصية من الأمام والجانب والألوان المعتمدة. قارن التفاصيل التي يمكن إظهارها في دمية قماشية أو مجسّم صغير.{{ else }}Share front and side views and approved colours. Compare which details will read clearly on a plush toy or a small figure.{{ end }}</p></section>
+<section><h3><a href="{{ "case-studies/muse-magic-planet-majid-al-futtaim-collaboration/" | relLangURL }}">{{ if $ar }}مجموعة لموقع ترفيهي{{ else }}A new venue collection{{ end }}</a></h3>
+<p>{{ if $ar }}ابدأ بقصة المكان والجمهور. احسب كمية البيع لكل منفذ وعدد مجسّمات العرض التي تحتاجها بشكل منفصل.{{ else }}Start with the venue’s story and audience. Count sealed boxes for sale and open display figures separately for each counter.{{ end }}</p></section>
 </div>
-
-<!-- Case Study: Chocolate Collection -->
-<h2 class="section-title">{{ if eq .Lang "ar" }}مجموعة داما للشوكولاتة{{ else }}Case Study: Dama Chocolate Collection{{ end }}</h2>
-<div class="section-line"></div>
-
-<!-- Spotlight: hero image + text -->
-<div class="case-intro">
-  <img src="{{ "images/hala/collab/hala-cacao-master.png" | relURL }}" alt="Hala x Dama — Cacao Master" loading="lazy">
-  <div class="case-intro-text">
-    <span class="badge">Blind Box Series</span>
-    <h3>Hala x Dama Chocolate</h3>
-    <p>A premium blind box collection designed for Dama Chocolate. Hala is reimagined as a cast of chocolate artisans — each character tells a story at the intersection of Gulf heritage and global confectionery craft.</p>
-    <p>10 unique characters. From the regal Cacao Master to the mysterious Chocolate Phantom, every figure is a collectible piece of the chocolate universe.</p>
-  </div>
+<section id="brief">
+<h2>{{ if $ar }}موجز مشروعك{{ else }}Your merchandise brief{{ end }}</h2>
+<p>{{ if $ar }}انسخ البنود لفريقك أو أكملها في واتساب قبل الإرسال.{{ else }}Copy these fields for your team or fill them in on WhatsApp before sending.{{ end }}</p>
+<pre>{{ .Params.cta_message }}
+{{ .Permalink }}#brief</pre>
+<button type="button" class="cta" hidden>{{ if $ar }}نسخ الموجز{{ else }}Copy brief{{ end }}</button>
+<a href="{{ partial "wa-url.html" . }}" class="cta">{{ if $ar }}افتح واتساب{{ else }}Open WhatsApp{{ end }}</a>
+<p role="status"></p>
+</section>
+<script>
+(() => {
+ const box=document.getElementById("brief"),button=box.querySelector("button"),text=box.querySelector("pre"),status=box.querySelector('[role="status"]');
+ button.hidden=false;
+ button.addEventListener("click",async()=>{
+   try{await navigator.clipboard.writeText(text.textContent);status.textContent={{ if $ar }}"تم نسخ الموجز."{{ else }}"Brief copied."{{ end }}}
+   catch{const range=document.createRange();range.selectNodeContents(text);const selection=window.getSelection();selection.removeAllRanges();selection.addRange(range);status.textContent={{ if $ar }}"انسخ النص المحدد."{{ else }}"Copy the selected text."{{ end }}}
+ });
+})();
+</script>
+<h2>{{ if $ar }}هالا في عالم الشوكولاتة{{ else }}Hala in a chocolate collection{{ end }}</h2>
+<p>{{ if $ar }}تجمع هذه التصاميم العشرة بين شخصية هالا وعالم الشوكولاتة. قارن الرداء والقناع وأدوات صانع الشوكولاتة، واختر تفصيلاً يبقى واضحاً حتى في أصغر حجم.{{ else }}These ten Hala designs explore a chocolate theme. Compare the cape, mask and chocolatier’s tools. Which detail will still be recognisable at the smallest size you plan to sell?{{ end }}</p>
+<div class="partner-art">
+{{ range slice
+ (slice "cacao-master" "Cacao Master" "خبير الكاكاو")
+ (slice "cacao-cape" "Cacao Cape" "رداء الكاكاو")
+ (slice "chocolate-phantom" "Chocolate Phantom" "شبح الشوكولاتة")
+ (slice "chocolatier-v2" "The Chocolatier" "صانع الشوكولاتة")
+ (slice "connoisseur-v3" "The Connoisseur" "الذوّاق")
+ (slice "cacao-priest" "Cacao Priest" "كاهن الكاكاو")
+ (slice "pastry-queen" "Pastry Queen" "ملكة الحلويات")
+ (slice "grandmaster-v2" "Grand Master" "المعلّم الكبير")
+ (slice "merchant-v2" "The Merchant" "التاجر")
+ (slice "willy-v2" "Willy" "ويلي") }}
+ <figure><img src="{{ printf "images/hala/collab/hala-%s.png" (index . 0) | relURL }}" alt="{{ if $ar }}هالا في دور {{ index . 2 }}{{ else }}Hala as {{ index . 1 }}{{ end }}" loading="lazy"><figcaption>{{ cond $ar (index . 2) (index . 1) }}</figcaption></figure>
+{{ end }}
 </div>
-
-<!-- Character Grid -->
-<div class="char-grid">
-  <div class="char-card">
-    <img src="{{ "images/hala/collab/hala-cacao-master.png" | relURL }}" alt="Cacao Master" loading="lazy">
-    <div class="char-info">
-      <div class="char-name">Cacao Master</div>
-      <div class="char-role">The guild leader</div>
-    </div>
-  </div>
-  <div class="char-card">
-    <img src="{{ "images/hala/collab/hala-cacao-cape.png" | relURL }}" alt="Cacao Cape" loading="lazy">
-    <div class="char-info">
-      <div class="char-name">Cacao Cape</div>
-      <div class="char-role">The elegant guardian</div>
-    </div>
-  </div>
-  <div class="char-card">
-    <img src="{{ "images/hala/collab/hala-chocolate-phantom.png" | relURL }}" alt="Chocolate Phantom" loading="lazy">
-    <div class="char-info">
-      <div class="char-name">Chocolate Phantom</div>
-      <div class="char-role">The masked mystery</div>
-    </div>
-  </div>
-  <div class="char-card">
-    <img src="{{ "images/hala/collab/hala-chocolatier-v2.png" | relURL }}" alt="The Chocolatier" loading="lazy">
-    <div class="char-info">
-      <div class="char-name">The Chocolatier</div>
-      <div class="char-role">Master of pralines</div>
-    </div>
-  </div>
-  <div class="char-card">
-    <img src="{{ "images/hala/collab/hala-connoisseur-v3.png" | relURL }}" alt="The Connoisseur" loading="lazy">
-    <div class="char-info">
-      <div class="char-name">The Connoisseur</div>
-      <div class="char-role">The refined taster</div>
-    </div>
-  </div>
-  <div class="char-card">
-    <img src="{{ "images/hala/collab/hala-cacao-priest.png" | relURL }}" alt="Cacao Priest" loading="lazy">
-    <div class="char-info">
-      <div class="char-name">Cacao Priest</div>
-      <div class="char-role">Keeper of ancient beans</div>
-    </div>
-  </div>
-  <div class="char-card">
-    <img src="{{ "images/hala/collab/hala-pastry-queen.png" | relURL }}" alt="Pastry Queen" loading="lazy">
-    <div class="char-info">
-      <div class="char-name">Pastry Queen</div>
-      <div class="char-role">Ruler of sweet kingdoms</div>
-    </div>
-  </div>
-  <div class="char-card">
-    <img src="{{ "images/hala/collab/hala-grandmaster-v2.png" | relURL }}" alt="Grand Master" loading="lazy">
-    <div class="char-info">
-      <div class="char-name">Grand Master</div>
-      <div class="char-role">The golden sovereign</div>
-    </div>
-  </div>
-  <div class="char-card">
-    <img src="{{ "images/hala/collab/hala-merchant-v2.png" | relURL }}" alt="The Merchant" loading="lazy">
-    <div class="char-info">
-      <div class="char-name">The Merchant</div>
-      <div class="char-role">Trader of rare cacao</div>
-    </div>
-  </div>
-  <div class="char-card">
-    <img src="{{ "images/hala/collab/hala-willy-v2.png" | relURL }}" alt="Willy" loading="lazy">
-    <div class="char-info">
-      <div class="char-name">Willy</div>
-      <div class="char-role">The dreamer</div>
-    </div>
-  </div>
+<h2>{{ if $ar }}قبل اعتماد المجموعة{{ else }}Before approving a collection{{ end }}</h2>
+{{ range .Params.faq }}<details><summary>{{ .q }}</summary><p>{{ .a }}</p></details>{{ end }}
+<p style="margin-top:2rem"><a href="{{ "case-studies/" | relLangURL }}">{{ if $ar }}مشاريع ميوز ومقترحاتها{{ else }}MUSE projects and proposals{{ end }}</a> · <a href="{{ "case-studies/hmg-geekay-corporate-gifting-partnership/" | relLangURL }}">{{ if $ar }}اختيار هدية لكل مدعو{{ else }}Plan one gift per guest{{ end }}</a> · <a href="#brief">{{ if $ar }}موجز المشروع{{ else }}Project brief{{ end }}</a></p>
 </div>
-
-<!-- Process -->
-<h2 class="section-title">{{ if eq .Lang "ar" }}خطوات المشروع{{ else }}How We Work{{ end }}</h2>
-<div class="section-line"></div>
-<div class="process-flow">
-  <div class="flow-step">
-    <img src="{{ "images/hala/steps/step1-design.png" | relURL }}" alt="Design" loading="lazy">
-    <span class="flow-num">01</span>
-    <h3>{{ if eq .Lang "ar" }}الموجز{{ else }}Brief{{ end }}</h3>
-    <p>{{ if eq .Lang "ar" }}أهداف المشروع{{ else }}Your vision, our pen{{ end }}</p>
-  </div>
-  <div class="flow-step">
-    <img src="{{ "images/hala/steps/step2-concept.png" | relURL }}" alt="Concept Art" loading="lazy">
-    <span class="flow-num">02</span>
-    <h3>{{ if eq .Lang "ar" }}الفكرة{{ else }}Concept{{ end }}</h3>
-    <p>{{ if eq .Lang "ar" }}تصميم الشخصية{{ else }}Character design{{ end }}</p>
-  </div>
-  <div class="flow-step">
-    <img src="{{ "images/hala/steps/step3-prototype.png" | relURL }}" alt="Prototype" loading="lazy">
-    <span class="flow-num">03</span>
-    <h3>{{ if eq .Lang "ar" }}النموذج الأولي{{ else }}Prototype{{ end }}</h3>
-    <p>{{ if eq .Lang "ar" }}المخطط والعينة{{ else }}Blueprint & sampling{{ end }}</p>
-  </div>
-  <div class="flow-step">
-    <img src="{{ "images/hala/steps/step4-production.png" | relURL }}" alt="Production" loading="lazy">
-    <span class="flow-num">04</span>
-    <h3>{{ if eq .Lang "ar" }}الإنتاج{{ else }}Production{{ end }}</h3>
-    <p>{{ if eq .Lang "ar" }}التصنيع وفحص الجودة{{ else }}Factory & QC{{ end }}</p>
-  </div>
-  <div class="flow-step">
-    <img src="{{ "images/hala/steps/step5-logistics.png" | relURL }}" alt="Logistics" loading="lazy">
-    <span class="flow-num">05</span>
-    <h3>{{ if eq .Lang "ar" }}الشحن{{ else }}Logistics{{ end }}</h3>
-    <p>{{ if eq .Lang "ar" }}التسليم في الخليج{{ else }}GCC-wide delivery{{ end }}</p>
-  </div>
-  <div class="flow-step">
-    <img src="{{ "images/hala/steps/step6-retail.png" | relURL }}" alt="Retail Launch" loading="lazy">
-    <span class="flow-num">06</span>
-    <h3>{{ if eq .Lang "ar" }}الإطلاق{{ else }}Launch{{ end }}</h3>
-    <p>{{ if eq .Lang "ar" }}العرض في المتاجر{{ else }}On shelf, on brand{{ end }}</p>
-  </div>
-</div>
-
-<!-- CTA with Phantom Banner -->
-<div style="position:relative; width:100%; min-height:400px; overflow:hidden; margin-top:2rem;">
-  <img src="{{ "images/hala/phantom-banner.png" | relURL }}" alt="" style="width:100%; height:100%; object-fit:cover; object-position:left center; position:absolute; top:0; left:0;" loading="lazy">
-  <div style="position:absolute; top:0; left:0; right:0; bottom:0; background:linear-gradient(to right, rgba(10,10,10,0.2) 0%, rgba(10,10,10,0.6) 45%, rgba(10,10,10,0.85) 100%); display:flex; align-items:center; justify-content:flex-end; padding:0 8%;">
-    <div style="max-width:420px; text-align:right;">
-      <h2 style="font-family:var(--font-heading); font-size:2rem; color:var(--sand); margin-bottom:1rem; letter-spacing:2px; border:none; padding:0;">{{ if eq .Lang "ar" }}ابدأ التعاون{{ else }}Start a Collaboration{{ end }}</h2>
-      <p style="color:var(--blush); font-size:1rem; line-height:1.8; margin-bottom:1.5rem;">{{ if eq .Lang "ar" }}أرسل تفاصيل الشخصية والسوق المستهدف وقنوات البيع وموعد الإطلاق.{{ else }}Share the character, target market, sales channels and launch date.{{ end }}</p>
-      <a href="{{ partial "wa-url.html" . }}" class="cta">{{ if eq .Lang "ar" }}راسلنا عبر واتساب{{ else }}WhatsApp Us{{ end }}</a>
-    </div>
-  </div>
-</div>
-
 {{ end }}

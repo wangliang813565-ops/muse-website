@@ -48,16 +48,16 @@
   {{ $page = merge $page (dict "@type" "AboutPage" "mainEntity" $org) }}
 {{ else if and (eq .Section "locations") .IsPage }}
   {{ $page = merge $page (dict "about" (dict "@type" "Country" "name" .Params.destination) "dateModified" (.Lastmod.Format "2006-01-02")) }}
-{{ else if and (in (slice "products" "locations") .Section) .IsSection }}
+{{ else if and (in (slice "products" "locations" "case-studies") .Section) .IsSection }}
   {{ $items := slice }}
-  {{ $list := .Pages }}{{ if eq .Section "locations" }}{{ $list = .Pages.ByTitle }}{{ end }}
+  {{ $list := .Pages }}{{ if eq .Section "case-studies" }}{{ $list = .Pages.ByDate.Reverse }}{{ end }}{{ if eq .Section "locations" }}{{ $list = .Pages.ByTitle }}{{ end }}
   {{ range $i, $p := $list }}
     {{ $items = $items | append (dict "@type" "ListItem" "position" (add $i 1) "url" $p.Permalink "name" $p.Title) }}
   {{ end }}
   {{ $page = merge $page (dict "mainEntity" (dict "@type" "ItemList" "name" .Title "numberOfItems" (len $items) "itemListElement" $items)) }}
 {{ else if in (slice "custom" "collaboration") .Section }}
   {{ $page = merge $page (dict "@type" "WebPage" "mainEntity" (dict "@type" "Service" "provider" $org "name" .Title "description" .Description "url" .Permalink)) }}
-{{ else if and (in (slice "blog" "guides") .Section) .IsPage }}
+{{ else if and (in (slice "blog" "guides" "case-studies") .Section) .IsPage }}
   {{ $article := dict "@type" "Article" "@id" (printf "%s#article" .Permalink) "url" .Permalink "headline" .Title "description" .Description "publisher" $org "mainEntityOfPage" (dict "@id" (printf "%s#webpage" .Permalink)) "inLanguage" .Lang }}
   {{ if .Params.showBuyerAnswer }}{{ $article = merge $article (dict "abstract" .Description) }}{{ end }}
   {{ if eq .Layout "buying-guide" }}{{ $article = merge $article (dict "abstract" .Params.summary) }}{{ end }}
@@ -68,7 +68,7 @@
 <script type="application/ld+json">{{ $page | jsonify | safeJS }}</script>
 
 {{/* Only pages that render their front matter questions as visible text. */}}
-{{ if and .Params.faq (or .IsHome (eq .Layout "buying-guide") (eq .Section "custom")) }}
+{{ if and .Params.faq (or .IsHome (eq .Layout "buying-guide") (in (slice "custom" "collaboration") .Section)) }}
   {{ $questions := slice }}
   {{ range .Params.faq }}
     {{ $questions = $questions | append (dict "@type" "Question" "name" .q "acceptedAnswer" (dict "@type" "Answer" "text" .a)) }}

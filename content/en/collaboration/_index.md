@@ -1,44 +1,21 @@
 ---
-title: "IP Collaboration"
-description: "Partner with MUSE for IP collaborations. Co-branded designer toys, themed collections, and exclusive character crossovers for the Gulf market."
+title: "Custom character merchandise for Gulf brands"
+description: "MUSE in Dubai develops blind boxes, plush toys and charms for Gulf retailers and events. Choose Hala, bring your own mascot or commission a new character."
 layout: "collaboration"
-hero_title: "IP Collaboration"
-hero_subtitle: "Co-branded designer toys, themed collections, and exclusive character crossovers for the Gulf market."
-sections:
-  - heading: "Collaboration Models"
-    body: "**Character Crossover** — Your IP meets our design team. We create co-branded figures that blend both worlds.
-
-**Co-Branded Collection** — Full product line under both brands. Joint marketing, shared distribution.
-
-**Custom IP Development** — From concept art to mass production. We handle everything from sculpting to packaging."
-  - heading: "Case Study: Dama Chocolate Collection"
-    body: "10 unique characters created for Dama Chocolate: Cacao Master, Cape, Phantom, Chocolatier, Connoisseur, Priest, Pastry Queen, Grand Master, Merchant, Willy."
-  - heading: "Process"
-    body: "1. Brief
-2. Concept
-3. Prototype
-4. Production
-5. Logistics
-6. Launch"
+lastmod: 2026-12-12
+cta_message: |-
+  I would like to discuss a character project with MUSE.
+  Character or brand __
+  Product and intended use __
+  Markets and sales channels __
+  Quantity per design __
+  Packaging and sample approver __
+  Arrival city and date __
+faq:
+  - q: "Can every guest receive the same character?"
+    a: "Ask for a named design and agree how to identify it on the pack. Random blind boxes can contain repeats."
+  - q: "Is artwork approval enough to start production?"
+    a: "Identify who approves character and logo use in each market. Then review a physical sample at the intended size with its packaging and record any changes before production."
+  - q: "How do I compare two quotes for a collection?"
+    a: "Ask for the same quantity per design and separate charges for tooling, samples, packaging and freight. Compare the total cost at your destination and the number of units ready to hand out."
 ---
-
-## Collaboration Models
-
-**Character Crossover** — Your IP meets our design team. We create co-branded figures that blend both worlds.
-
-**Co-Branded Collection** — Full product line under both brands. Joint marketing, shared distribution.
-
-**Custom IP Development** — From concept art to mass production. We handle everything from sculpting to packaging.
-
-## Case Study: Dama Chocolate Collection
-
-10 unique characters created for Dama Chocolate: Cacao Master, Cape, Phantom, Chocolatier, Connoisseur, Priest, Pastry Queen, Grand Master, Merchant, Willy.
-
-## Process
-
-1. Brief
-2. Concept
-3. Prototype
-4. Production
-5. Logistics
-6. Launch

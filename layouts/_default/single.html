@@ -5,7 +5,10 @@
     {{ if .Params.showBuyerAnswer }}<p class="buyer-answer">{{ .Description }}</p>{{ end }}
     <div class="meta" style="color: var(--greige); font-size: 0.9rem; margin-bottom: 2rem;">
       {{ if not .Date.IsZero }}<time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>{{ end }}
-      {{ with .Params.categories }} · {{ delimit . ", " }}{{ end }}
+      {{ if eq .Section "case-studies" }}
+        · <a href="{{ "case-studies/" | relLangURL }}">{{ if eq .Lang "ar" }}مشاريع ميوز{{ else }}MUSE projects{{ end }}</a>
+        · {{ if eq .Lang "ar" }}آخر تحديث{{ else }}Updated{{ end }} <time datetime="{{ .Lastmod.Format "2006-01-02" }}">{{ .Lastmod.Format "2006-01-02" }}</time>
+      {{ else }}{{ with .Params.categories }} · {{ delimit . ", " }}{{ end }}{{ end }}
       {{ with .ReadingTime }} · {{ . }} {{ if eq $.Lang "ar" }}دقيقة للقراءة{{ else }}min read{{ end }}{{ end }}
     </div>
     {{ .Content }}

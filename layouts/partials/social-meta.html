@@ -1,4 +1,4 @@
-{{- $article := and .IsPage (in (slice "blog" "guides") .Section) -}}
+{{- $article := and .IsPage (in (slice "blog" "guides" "case-studies") .Section) -}}
 {{- $photo := .Params.image | default "" -}}
 {{- $alt := .Title -}}
 {{- $media := false -}}
