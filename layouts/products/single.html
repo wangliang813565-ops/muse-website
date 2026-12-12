@@ -100,6 +100,9 @@
     {{ with .Params.price }}<div class="price">AED {{ . }}</div>{{ end }}
     {{ with .Params.price_note }}<div class="price-note">{{ . }}</div>{{ end }}
     <p><bdi dir="ltr">{{ .Params.sku }}</bdi></p>
+    {{ if in (slice "figure" "charm" "group") .Params.format }}
+    <p><a href="{{ "guides/animal-carnival-checklist/" | relLangURL }}{{ if ne .Params.format "group" }}#pick-{{ .File.ContentBaseName }}{{ end }}">{{ if eq .Params.format "group" }}{{ if $ar }}شاهد قائمة المقتنيات الكاملة{{ else }}See the full checklist{{ end }}{{ else }}{{ if $ar }}ابدأ قائمة أمنياتك بهذه القطعة{{ else }}Start a wishlist with this piece{{ end }}{{ end }} ↗</a></p>
+    {{ end }}
     {{ with .Params.position_label }}
       <p class="photo-key"><strong>{{ if $ar }}الموضع في الصورة{{ else }}In the photo{{ end }} · {{ . }}</strong><br>{{ $.Params.photo_detail }}</p>
     {{ end }}

@@ -10,6 +10,14 @@
       {{- $media := partialCached "catalogue-photo.html" . . }}
     <image:image><image:loc>{{ $media.full.Permalink }}</image:loc></image:image>
     {{- end }}
+    {{- if .Params.wishlist }}
+      {{- range where (.Site.GetPage "/products").Pages "Params.format" "in" (slice "figure" "charm") }}
+        {{- if not .Params.second_in_photo }}
+          {{- $photo := partialCached "catalogue-photo.html" .Params.photo_source .Params.photo_source }}
+    <image:image><image:loc>{{ $photo.full.Permalink }}</image:loc></image:image>
+        {{- end }}
+      {{- end }}
+    {{- end }}
     {{- range .Params.gift_photos }}
       {{- $m := partialCached "brief-photo.html" .file .file }}
     <image:image><image:loc>{{ $m.full.Permalink }}</image:loc></image:image>

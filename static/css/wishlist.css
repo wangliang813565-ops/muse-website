@@ -1,0 +1,45 @@
+#wish { --ink:#45372e; color:var(--ink); }
+#wish [hidden]{display:none}
+#wish h2,#wish h3,#wish,.wish-item{scroll-margin-top:6rem}
+.wish-panel{padding:1.1rem;border:1px solid var(--sand);border-radius:1rem;background:#f6efe6}
+.wish-actions,.wish-nav,.wish-back{display:flex;gap:.55rem;flex-wrap:wrap;margin-block:.75rem;align-items:center}
+.wish-actions button{border:1px solid #82705e;background:white;color:var(--ink);border-radius:2rem;padding:.65rem 1rem;font:inherit;font-weight:600;min-height:44px;cursor:pointer}
+.wish-actions button:first-child{color:white;background:var(--ink)}
+.wish-actions button:disabled{opacity:.55;cursor:default}
+.wish-panel input{width:100%;font:inherit;padding:.4rem}
+#wish [data-status]:empty{display:none}
+.wish-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.wish-card{border:1px solid var(--sand);border-radius:1rem;background:#fff;overflow:hidden}
+#wish img{display:block;margin:0;width:100%;height:auto;aspect-ratio:1;object-fit:contain;border-radius:0}
+.wish-item{padding:.5rem .75rem;border-top:1px solid #ede3d6}
+.wish-item:has(:checked){background:#e5f2e7}
+.wish-item label{display:flex;gap:.55rem;align-items:center;cursor:pointer;font-weight:bold;min-height:44px;line-height:1.35}
+.wish-item input{width:1.3rem;height:1.3rem;flex:none;accent-color:#275637}
+.wish-item small{display:block}
+#wish .wish-item a{display:block;font-size:.86rem;padding-block:.55rem;color:var(--ink)}
+#wish [data-picks] a{display:flex;gap:.6rem;align-items:center;padding-block:.55rem;border-bottom:1px solid #d8ccbc;color:var(--ink);font-size:.94rem;line-height:1.45}
+#wish [data-picks] img{width:64px;height:64px;border-radius:.6rem}
+#wish [data-picks] bdi{display:block;font-size:.84rem;unicode-bidi:isolate}
+.wish-source{display:none}
+.wish-lineup summary{padding-block:.7rem;cursor:pointer}
+#wish .wish-lineup img{aspect-ratio:auto;max-width:480px}
+#wish :focus-visible{outline:3px solid #205e70;outline-offset:2px}
+@media(max-width:640px){.wish-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem}.wish-item{padding:.45rem}.wish-item label{font-size:.93rem}.wish-item span{overflow-wrap:normal}}
+@media(max-width:360px){.wish-grid{grid-template-columns:1fr}}
+@media print{
+ @page{margin:12mm;size:A4}
+ body:has(#wish) :is(header,footer,nav,.guide-contact,.guide-summary,.wish-tools,.wish-back,.floating-wa),.buying-guide #wish ~ *{display:none!important}
+ body:has(#wish),body:has(#wish) main,body:has(#wish) .buying-guide{padding:0!important;margin:0!important;max-width:none!important}
+ body:has(#wish) .buying-guide h1{font-size:15pt;margin:0}
+ #wish h2,#wish h3{font-size:11pt;margin:4pt 0}
+ #wish .wish-grid{display:block;columns:2;column-gap:14pt}
+ #wish .wish-lineup{display:none}
+ #wish .wish-source{display:block;font-size:10pt;border-top:1px solid #826f58;padding-top:10pt}
+ #wish .wish-card{break-inside:avoid;border:none;border-radius:0}
+ #wish .wish-card img{display:none}
+ #wish .wish-item{break-inside:avoid;padding:3pt 0}
+ #wish .wish-item label{min-height:0;line-height:1.3;font-size:12pt;gap:5pt}
+ #wish .wish-item input{width:12pt;height:12pt}
+ #wish .wish-item a{font-size:10pt;line-height:1.3;padding:2pt 0;text-decoration:none}
+ #wish .wish-item small{display:none}
+}

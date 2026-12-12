@@ -1,0 +1,51 @@
+{{ $ar := eq .Lang "ar" }}
+{{ $products := (.Site.GetPage "/products").Pages }}
+<section id="wish" aria-labelledby="wish-heading" data-url="{{ .Permalink }}">
+  <h2 id="wish-heading">{{ if $ar }}اختر ما تتمنى الحصول عليه{{ else }}Which pieces are on your wishlist?{{ end }}</h2>
+  <div class="wish-tools" hidden>
+    <p>{{ if $ar }}حدّد القطع ثم انسخ الرابط. يمكن لكل من يفتح الرابط رؤية اختياراتك. احتفظ به للعودة إليها لاحقاً.{{ else }}Tick the pieces you want, then copy the link. Anyone with the link can see your picks. Keep it to reopen this list later.{{ end }}</p>
+    <div class="wish-panel">
+      <strong role="status" data-total></strong>
+      <div data-picks></div>
+      <div class="wish-actions">
+        <button data-copy>{{ if $ar }}نسخ رابط القائمة{{ else }}Copy wishlist link{{ end }}</button>
+        <button data-share hidden>{{ if $ar }}مشاركة{{ else }}Share{{ end }}</button>
+        <button data-print>{{ if $ar }}طباعة{{ else }}Print{{ end }}</button>
+        <button data-reset>{{ if $ar }}مسح الاختيارات{{ else }}Clear picks{{ end }}</button>
+      </div>
+      <p role="status" data-status></p>
+      <input hidden type="text" dir="ltr" readonly aria-label="{{ if $ar }}رابط القائمة{{ else }}Wishlist link{{ end }}">
+      <a hidden data-ask href="{{ partial "wa-url.html" . }}">{{ if $ar }}اسأل ميوز عن القطع المختارة عبر واتساب{{ else }}Ask MUSE about these picks on WhatsApp{{ end }}</a>
+    </div>
+  </div>
+  <nav class="wish-nav"><a href="#figures">{{ if $ar }}المجسّمات{{ else }}Figures{{ end }}</a> · <a href="#charms">{{ if $ar }}تعليقات الحقائب{{ else }}Bag charms{{ end }}</a></nav>
+  <details class="wish-lineup"><summary>{{ if $ar }}صورة المجسّمات التسعة معاً{{ else }}See all nine figures together{{ end }}</summary>
+    {{ partial "catalogue-img.html" (dict "page" . "card" true) }}
+  </details>
+  {{ range $kind := slice "figure" "charm" }}
+    {{ $figure := eq $kind "figure" }}
+    {{ $label := cond $figure (cond $ar "مجسّم" "Figure") (cond $ar "تعليقة" "Charm") }}
+    <h3 id="{{ $kind }}s">{{ if $figure }}{{ if $ar }}مجسّمات للعرض · نحو <bdi dir="ltr">8–10</bdi> سم{{ else }}Display figures · approx. 8–10 cm{{ end }}{{ else }}{{ if $ar }}تعليقات للحقائب · نحو <bdi dir="ltr">5–6</bdi> سم{{ else }}Bag charms · approx. 5–6 cm{{ end }}{{ end }}</h3>
+    <div class="wish-grid">
+    {{ range where $products "Params.format" $kind }}
+      {{ if not .Params.second_in_photo }}
+        <div class="wish-card">
+          {{ partial "catalogue-img.html" (dict "page" . "card" true) }}
+          {{ $items := slice . }}
+          {{ with .Params.pictured_with }}{{ $items = $items | append ($.Site.GetPage (printf "/products/%s" .)) }}{{ end }}
+          {{ range $items }}
+          <div class="wish-item" id="pick-{{ .File.ContentBaseName }}">
+            <label><input type="checkbox" hidden autocomplete="off" value="{{ .Params.sku }}" data-format="{{ $label }}"><span>{{ .Params.character }}</span></label>
+            {{ with .Params.position_label }}<small>{{ . }}</small>{{ end }}
+            <a href="{{ .RelPermalink }}"><bdi dir="ltr">{{ .Params.sku }}</bdi> ↗</a>
+          </div>
+          {{ end }}
+        </div>
+      {{ end }}
+    {{ end }}
+    </div>
+    <a class="wish-back" href="#wish">{{ if $ar }}العودة إلى القائمة ومشاركتها{{ else }}Review and share picks{{ end }} ↑</a>
+  {{ end }}
+  <p class="wish-source" dir="ltr">MUSE Trendy Toy · {{ .Permalink }}</p>
+</section>
+<script src="{{ "js/wishlist.js" | relURL }}" defer></script>

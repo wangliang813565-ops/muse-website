@@ -3,6 +3,9 @@ title: "Buying guides for designer toys and corporate gifts in Dubai"
 description: "For a shop, count whole displays. For a collector, check whether you can choose the character. For an event, compare the delivered cost per gift."
 translationKey: "buyer-guides"
 examples:
+  animal-carnival-checklist:
+    question: "Which Bamboo Panda should I ask for?"
+    answer: "Choose DXD-ACP-PANDA for the figure or DXD-ACP-KC-PANDA for the bag charm. Send a photo wishlist with the exact item codes."
   blind-box-display-packs:
     question: "How many displays cover 25 pieces?"
     answer: "A shop needs five displays of six to get 30 pieces, or seven displays of four to get 28. Check the pack size for the exact series before deciding how much shelf space to reserve."

@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  {{- if .Params.wishlist }}<link rel="stylesheet" href="{{ "css/wishlist.css" | relURL }}">{{ end }}
   <title>{{ .Title }}{{ if not (in .Title "MUSE") }} | MUSE{{ end }}</title>
   <meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ .Site.Params.description }}{{ end }}">
   <link rel="canonical" href="{{ .Permalink }}">

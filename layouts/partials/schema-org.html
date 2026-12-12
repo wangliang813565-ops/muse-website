@@ -90,6 +90,14 @@
       {{ $article = merge $article (dict "image" $photos) }}
     {{ end }}
   {{ end }}
+  {{ if .Params.wishlist }}
+    {{ $items := slice }}
+    {{ range where (.Site.GetPage "/products").Pages "Params.format" "in" (slice "figure" "charm") }}
+      {{ $media := partialCached "catalogue-photo.html" .Params.photo_source .Params.photo_source }}
+      {{ $items = $items | append (dict "@type" "Thing" "name" .Title "identifier" .Params.sku "url" .Permalink "image" $media.full.Permalink) }}
+    {{ end }}
+    {{ $article = merge $article (dict "about" $items "image" (partialCached "catalogue-photo.html" .Params.photo_source .Params.photo_source).full.Permalink) }}
+  {{ end }}
   {{- with .Params.series_codes }}
     {{ $things := slice }}{{ $photos := slice }}
     {{ range . }}
