@@ -19,22 +19,27 @@
     <link rel="alternate" hreflang="{{ .Lang }}" href="{{ .Permalink }}">
   {{ end }}
   <link rel="alternate" hreflang="x-default" href="{{ with where .AllTranslations "Lang" "en" }}{{ (index . 0).Permalink }}{{ else }}{{ .Permalink }}{{ end }}">
-  {{/* W3: OG image fallback */}}
-  {{ with .Params.image }}<meta property="og:image" content="{{ . }}">{{ else }}<meta property="og:image" content="{{ "images/brand/muse-logo.png" | absURL }}">{{ end }}
-  {{ template "_internal/opengraph.html" . }}
-  {{ template "_internal/twitter_cards.html" . }}
-  {{/* QW2 override Hugo defaults: og:locale en_US not en, twitter:card summary_large_image not summary, og:image:width/height/alt */}}
-<meta property="og:locale" content="{{ if eq .Lang "ar" }}ar_AE{{ else }}en_US{{ end }}">
-  {{ range .Translations }}<meta property="og:locale:alternate" content="{{ if eq .Lang "ar" }}ar_AE{{ else }}en_US{{ end }}">
-  {{ end }}
-  {{/* QW2: og:image dimensions + alt + twitter:card=summary_large_image */}}
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="{{ with .Description }}{{ . }}{{ else }}{{ .Site.Params.description }}{{ end }}">
-  <meta name="twitter:card" content="summary_large_image">
-
+  {{ partial "social-meta.html" . }}
   {{ partial "schema-org.html" . }}
   <style>
+    {{ if eq .Section "locations" }}
+    .gcc-order { overflow-wrap:anywhere; line-height:1.72; }
+    .gcc-order h1 { font-size:clamp(1.7rem,4vw,2.55rem); line-height:1.22; margin:.55em 0; }
+    .gcc-order h2 { font-size:1.35rem; line-height:1.4; margin:1.6em 0 .6em; }
+    .gcc-order p,.gcc-order li { margin-bottom:.85rem; }
+    .gcc-order ul,.gcc-order ol { padding-inline-start:1.4em; }
+    .gcc-order a:not(.cta) { text-decoration:underline; text-underline-offset:.19em; color:var(--taupe); }
+    .gcc-index,.gcc-inputs { display:grid; gap:1rem; grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr)); }
+    .gcc-index { margin:1.5rem 0; }
+    .gcc-index a { padding:1rem; border:1px solid var(--sand); border-radius:.6rem; }
+    .gcc-index a:hover,.gcc-index a:focus { background:var(--ivory); }
+    .gcc-index strong { display:block; font-size:1.13rem; }
+    .gcc-order [data-restock] { background:var(--ivory); padding:1.1rem; border-radius:.6rem; }
+    .gcc-order input { display:block; width:100%; box-sizing:border-box; font:inherit; color:inherit; background:white; padding:.55rem; border:1px solid var(--greige); border-radius:.35rem; }
+    .gcc-order output { display:block; margin:1rem 0; font-weight:700; }
+    .gcc-order button,.gcc-next .cta { font:inherit; padding:.7rem 1rem; border-radius:.4rem; color:white; background:var(--taupe); border:0; cursor:pointer; white-space:normal; letter-spacing:normal; }
+    #restock { scroll-margin-top:6rem; }
+    {{ end }}
     :root {
       /* Tier 1: Quiet Luxury Palette — design_mideast_luxury_aesthetic.md v2.1 */
       --sand: #C2A87D;
@@ -519,11 +524,7 @@
       <a href="{{ "products/" | relLangURL }}">{{ if eq .Lang "ar" }}المنتجات{{ else }}Products{{ end }}</a>
       <a href="{{ "blog/" | relLangURL }}">{{ if eq .Lang "ar" }}المدونة{{ else }}Blog{{ end }}</a>
       <a href="{{ "about/" | relLangURL }}">{{ if eq .Lang "ar" }}من نحن{{ else }}About{{ end }}</a>
-      {{ with .Site.GetPage "/locations" }}
-        <a href="{{ .RelPermalink }}">Locations</a>
-      {{ else }}
-        <a href="{{ "locations/" | relURL }}" lang="en">Locations (English)</a>
-      {{ end }}
+      <a href="{{ "locations/" | relLangURL }}">{{ if eq .Lang "ar" }}دول الخليج{{ else }}GCC orders{{ end }}</a>
       {{ range .Translations }}
         <a href="{{ .RelPermalink }}" lang="{{ .Lang }}" hreflang="{{ .Lang }}">{{ .Language.LanguageName }}</a>
       {{ else }}
@@ -540,6 +541,7 @@
     <p>
       <a href="{{ partial "wa-url.html" . }}">WhatsApp</a> &middot;
       <a href="https://instagram.com/musetrendytoy">Instagram</a> &middot;
+      <a href="https://www.facebook.com/profile.php?id=61587038683351">Facebook</a> &middot;
       <a href="mailto:{{ .Site.Params.email }}">Email</a>
     </p>
     <p style="font-size:.78rem;margin-top:.5rem;">

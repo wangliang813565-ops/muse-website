@@ -1,0 +1,13 @@
+<section class="gcc-next">
+  {{ if eq .Lang "ar" }}
+    <h2>متى يصل الطلب؟</h2>
+    <p>تذكر <a href="{{ "terms/" | relLangURL }}">شروط ميوز</a> أن مدة التوصيل العادي من مستودع دبي إلى دول الخليج تتراوح بين يومين و5 أيام عمل. يستغرق الإنتاج المخصّص عادةً من 4 إلى 6 أسابيع قبل الشحن. نتحقّق من التوافر والحد الأدنى وتكلفة النقل وموعد الوصول لكل طلب.</p>
+    <p><a href="{{ "products/" | relLangURL }}#retail">اختر الأصناف</a> · <a href="{{ "custom/" | relLangURL }}">تجهيز منتجات مخصّصة</a></p>
+    <a class="cta" href="{{ partial "wa-url.html" . }}">اطلب عرض سعر عبر واتساب</a>
+  {{ else }}
+    <h2>When can my order arrive?</h2>
+    <p><a href="{{ "terms/" | relLangURL }}">MUSE order terms</a> list 2–5 business days for standard GCC delivery from the Dubai warehouse. Custom production typically takes 4–6 weeks before shipping. We check availability, minimum quantities, freight and arrival dates for the specific order.</p>
+    <p><a href="{{ "products/" | relLangURL }}#retail">Choose retail items</a> · <a href="{{ "custom/" | relLangURL }}">Plan a custom order</a></p>
+    <a class="cta" href="{{ partial "wa-url.html" . }}">Request a quote on WhatsApp</a>
+  {{ end }}
+</section>

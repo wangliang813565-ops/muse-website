@@ -7,7 +7,7 @@
   "legalName" .Site.Params.company "url" .Site.BaseURL "email" .Site.Params.email
   "telephone" .Site.Params.phone "logo" ("images/brand/muse-logo.png" | absURL)
   "address" (dict "@type" "PostalAddress" "addressLocality" "Dubai" "addressCountry" "AE")
-  "sameAs" (slice "https://instagram.com/musetrendytoy") }}
+  "sameAs" (slice "https://instagram.com/musetrendytoy" "https://www.facebook.com/profile.php?id=61587038683351") }}
 <script type="application/ld+json">{{ $company | jsonify | safeJS }}</script>
 {{ if .IsHome }}
 <script type="application/ld+json">{{ merge $site (dict "@context" "https://schema.org" "@type" "WebSite" "publisher" $org "name" $name "url" .Site.BaseURL "inLanguage" (slice "en" "ar")) | jsonify | safeJS }}</script>
@@ -32,9 +32,14 @@
   {{ $item := dict "@type" (cond (eq .Params.sku "DXD-ACP-GROUP") "Thing" "Product") "@id" (printf "%s#item" .Permalink) "name" .Title (cond (eq .Params.sku "DXD-ACP-GROUP") "identifier" "sku") .Params.sku "description" .Description "url" .Permalink }}
   {{ with .Params.image }}{{ $item = merge $item (dict "image" (. | absURL)) }}{{ end }}
   {{ $page = merge $page (dict "about" $item "mainEntity" (dict "@id" (printf "%s#item" .Permalink))) }}
-{{ else if and (eq .Section "products") .IsSection }}
+{{ else if and .IsPage (eq .RelPermalink (relLangURL "about/")) }}
+  {{ $page = merge $page (dict "@type" "AboutPage" "mainEntity" $org) }}
+{{ else if and (eq .Section "locations") .IsPage }}
+  {{ $page = merge $page (dict "about" (dict "@type" "Country" "name" .Params.destination) "dateModified" (.Lastmod.Format "2006-01-02")) }}
+{{ else if and (in (slice "products" "locations") .Section) .IsSection }}
   {{ $items := slice }}
-  {{ range $i, $p := .Pages }}
+  {{ $list := .Pages }}{{ if eq .Section "locations" }}{{ $list = .Pages.ByTitle }}{{ end }}
+  {{ range $i, $p := $list }}
     {{ $items = $items | append (dict "@type" "ListItem" "position" (add $i 1) "url" $p.Permalink "name" $p.Title) }}
   {{ end }}
   {{ $page = merge $page (dict "mainEntity" (dict "@type" "ItemList" "name" .Title "numberOfItems" (len $items) "itemListElement" $items)) }}

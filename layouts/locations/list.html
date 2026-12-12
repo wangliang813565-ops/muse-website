@@ -1,0 +1,36 @@
+{{ define "main" }}
+{{ $ar := eq .Lang "ar" }}
+<div class="content gcc-order">
+  <h1>{{ .Title }}</h1>
+  <p class="buyer-answer">{{ .Description }}</p>
+  {{ .Content }}
+  <nav class="gcc-index" aria-label="{{ if $ar }}أدلة الشراء{{ else }}Destination guides{{ end }}">
+    {{ range .Pages.ByTitle }}
+      <a href="{{ .RelPermalink }}"><strong>{{ .Params.destination }}</strong>{{ .Title }}</a>
+    {{ end }}
+  </nav>
+  <section id="restock" aria-labelledby="restock-title">
+    <h2 id="restock-title">{{ if $ar }}حاسبة إعادة الطلب بالكرتون{{ else }}Restock and carton calculator{{ end }}</h2>
+    {{ if $ar }}
+      <p>اطرح المخزون الصالح للبيع والكميات التي ستصل في الموعد من الكمية المستهدفة. اقسم النقص على عدد الوحدات في الكرتون وقرّب إلى العدد الصحيح الأعلى إذا كان الشراء بكراتين كاملة.</p>
+      <p>مثال لصنف واحد يحتاج إلى 30 وحدة، مع 11 في المخزون و6 في الطريق. النقص 13 وحدة. إذا احتوى الكرتون على 12 وحدة، فشراء كرتونين يترك 11 وحدة إضافية.</p>
+    {{ else }}
+      <p>Subtract sellable stock and incoming units due on time from your target. For full cartons, divide the shortfall by units per carton and round up. Use one SKU and the same unit throughout.</p>
+      <p>Example: 30 needed, 11 on hand and six due leaves 13 to order. At 12 per carton, two full cartons leave 11 extra units.</p>
+    {{ end }}
+    <div data-restock hidden>
+      <div class="gcc-inputs">
+        {{ $fields := cond $ar (slice "الكمية المستهدفة" "المخزون الصالح للبيع" "الوحدات التي ستصل في الموعد" "عدد الوحدات في الكرتون") (slice "Target units" "Sellable units on hand" "Incoming units due on time" "Units per carton") }}
+        {{ range $i, $label := $fields }}
+          <label>{{ $label }}<input type="text" inputmode="numeric" dir="ltr" value="{{ index (slice 30 11 6 12) $i }}" autocomplete="off"></label>
+        {{ end }}
+      </div>
+      <output aria-live="polite" aria-atomic="true"></output>
+      <button type="button">{{ if $ar }}مسح المثال{{ else }}Clear example{{ end }}</button>
+    </div>
+    {{ $js := resources.Get "restock.js" | fingerprint }}
+    <script defer src="{{ $js.RelPermalink }}"></script>
+  </section>
+  {{ partial "gcc-order.html" . }}
+</div>
+{{ end }}

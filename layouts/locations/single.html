@@ -1,0 +1,11 @@
+{{ define "main" }}
+{{ $ar := eq .Lang "ar" }}
+<article class="content gcc-order">
+  <a href="{{ .Parent.RelPermalink }}">{{ if $ar }}أدلة الشراء في الخليج{{ else }}Gulf buying guides{{ end }}</a>
+  <h1>{{ .Title }}</h1>
+  <p class="buyer-answer">{{ .Description }}</p>
+  {{ .Content }}
+  <p><a href="{{ .Parent.RelPermalink }}#restock">{{ if $ar }}احسب الكمية الناقصة وعدد الكراتين والفائض{{ else }}Calculate order quantity, full cartons and surplus{{ end }}</a></p>
+  {{ partial "gcc-order.html" . }}
+</article>
+{{ end }}
