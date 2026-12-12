@@ -44,7 +44,7 @@ The Ula Weather concept — a character whose mood shifts with meteorological co
 
 #### Aria Snow Whisper Crossbody Bag (20CM)
 
-Covered in depth in our [Aria collection feature](/blog/aria-snow-whisper-collection-dubai), the Aria crossbody deserves a mention here because it represents the most fashion-forward end of the spectrum. The frosted white finish, the champagne gold chain, the pearl shimmer — this is a bag designed to complement Dubai's luxury aesthetic, not disrupt it.
+Covered in depth in our [Aria collection feature](/blog/aria-snow-whisper-collection-dubai/), the Aria crossbody deserves a mention here because it represents the most fashion-forward end of the spectrum. The frosted white finish, the champagne gold chain, the pearl shimmer — this is a bag designed to complement Dubai's luxury aesthetic, not disrupt it.
 
 ### Why Dubai Is the Perfect Market
 
@@ -78,4 +78,4 @@ Aria Snow Whisper TE50100 packs four bags per display. Cloud Elf XK40900 packs s
 
 ---
 
-*For more on the Aria Snow Whisper collection, read our [full feature here](/blog/aria-snow-whisper-collection-dubai). Interested in the bag charm trend that preceded the crossbody wave? Explore the [Daimio Animal Carnival keychain series](/blog/daimio-animal-carnival-keychains-gcc-trend) — still one of the strongest performers in the GCC accessories market.*
+*For more on the Aria Snow Whisper collection, read our [full feature here](/blog/aria-snow-whisper-collection-dubai/). Interested in the bag charm trend that preceded the crossbody wave? Explore the [Daimio Animal Carnival keychain series](/blog/daimio-animal-carnival-keychains-gcc-trend/) — still one of the strongest performers in the GCC accessories market.*

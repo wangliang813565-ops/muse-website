@@ -11,4 +11,6 @@ description: "For a retail order, compare pack sizes and delivery costs. For a c
 - **A personal collection.** [Compare a blind box, a display figure and a bag charm](/guides/designer-toy-buying-guide-dubai/) by how you plan to use the piece.
 - **A branded event.** [Compare the delivered cost per gift](/guides/corporate-gift-sourcing-dubai/#compare-quotes) including packaging and sampling.
 
+[See worked examples for display quantities, character selection and event costs](/guides/).
+
 ## Latest articles

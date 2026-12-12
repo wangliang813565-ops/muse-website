@@ -1,0 +1,22 @@
+{{ define "main" }}
+<style>
+  .guide-index { max-width: 50rem; line-height: 1.75; }
+  .guide-index h1,.guide-index h2 { line-height: 1.35; }
+  .guide-index section { border-block-start: 1px solid var(--sand); margin-block-start: 1.4rem; padding-block-start: 1.4rem; }
+  .guide-index h2 { margin: 0 0 .6rem; font-size: clamp(1.25rem,3vw,1.55rem); }
+  .guide-index a { display: inline-block; padding-block: .6rem; color: var(--taupe); text-decoration: underline; text-underline-offset: .2em; font-weight: 600; }
+  .guide-index a:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+</style>
+<div class="content guide-index">
+  <h1>{{ .Title }}</h1>
+  <p>{{ .Description }}</p>
+  {{ range .Pages.ByDate.Reverse }}
+    {{ $example := index $.Params.examples .TranslationKey }}
+    <section>
+      <h2>{{ with $example }}{{ .question }}{{ else }}{{ .Title }}{{ end }}</h2>
+      <p>{{ with $example }}{{ .answer }}{{ else }}{{ .Description }}{{ end }}</p>
+      <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+    </section>
+  {{ end }}
+</div>
+{{ end }}

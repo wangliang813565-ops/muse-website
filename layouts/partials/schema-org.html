@@ -60,9 +60,9 @@
   {{ if .Params.wholesale }}
     {{ $page = merge $page (dict "mainEntity" (dict "@type" "Service" "name" .Title "url" .Permalink "description" .Description "provider" $org "areaServed" (dict "@type" "Country" "name" .Params.destination))) }}
   {{ end }}
-{{ else if and (in (slice "products" "locations" "case-studies") .Section) .IsSection }}
+{{ else if and (in (slice "products" "locations" "case-studies" "guides") .Section) .IsSection }}
   {{ $items := slice }}
-  {{ $list := .Pages }}{{ if eq .Section "case-studies" }}{{ $list = .Pages.ByDate.Reverse }}{{ end }}{{ if eq .Section "locations" }}{{ $list = .Pages.ByTitle }}{{ end }}
+  {{ $list := .Pages }}{{ if in (slice "case-studies" "guides") .Section }}{{ $list = .Pages.ByDate.Reverse }}{{ end }}{{ if eq .Section "locations" }}{{ $list = .Pages.ByTitle }}{{ end }}
   {{ range $i, $p := $list }}
     {{ $items = $items | append (dict "@type" "ListItem" "position" (add $i 1) "url" $p.Permalink "name" $p.Title) }}
   {{ end }}

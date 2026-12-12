@@ -10,7 +10,8 @@
   .buying-guide .guide-contact .cta { background: var(--taupe); color: var(--white); text-decoration: none; letter-spacing: normal; text-transform: none; min-height: 44px; }
 </style>
 <article class="content buying-guide{{ if .Params.pack_catalogue }} pack-page{{ end }}">
-  <nav class="guide-language" aria-label="{{ if eq .Lang "ar" }}لغة الدليل{{ else }}Guide language{{ end }}">
+  <nav class="guide-language" aria-label="{{ if eq .Lang "ar" }}أدلة الشراء واللغة{{ else }}Buying guides and language{{ end }}">
+    <a href="{{ .Parent.RelPermalink }}">{{ if eq .Lang "ar" }}جميع أدلة الشراء{{ else }}All buying guides{{ end }}</a>
     {{ range .Translations }}<a href="{{ .RelPermalink }}" lang="{{ .Lang }}" hreflang="{{ .Lang }}">{{ .Language.LanguageName }}</a>{{ end }}
   </nav>
   <h1>{{ .Title }}</h1>
