@@ -5,4 +5,4 @@ lastmod: 2026-12-12
 cta_message: "Please quote a GCC order. Product code __, box format __, quantity __, city __, required arrival __."
 ---
 
-For a **Dubai or UAE order**, start with the [retail catalogue](/products/#retail). For other Gulf destinations, choose a buying guide below. Confirm what is inside each pack, where it will be received and when it needs to be on the shelf.
+For a **Dubai or UAE order**, start with the [wholesale order sheet](/locations/blind-box-wholesale-dubai-uae/#order-sheet). For other Gulf destinations, choose a buying guide below. Confirm what is inside each pack, where it will be received and when it needs to be on the shelf.

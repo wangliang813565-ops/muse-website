@@ -1,5 +1,10 @@
 {{ define "main" }}
 <div class="content">
+  {{ if eq .RelPermalink (relLangURL "terms/") }}
+  <nav aria-label="{{ if eq .Lang "ar" }}طلبات المتاجر{{ else }}Retail orders{{ end }}" style="margin-bottom:1.5rem">
+    <a style="color:var(--taupe);text-decoration:underline" href="{{ "locations/blind-box-wholesale-dubai-uae/" | relLangURL }}">{{ if eq .Lang "ar" }}توريد علب المفاجآت بالجملة في الإمارات وطلب تسعير الأصناف{{ else }}UAE wholesale blind boxes and retail quote requests{{ end }} ↗</a>
+  </nav>
+  {{ end }}
   <article>
     <h1>{{ .Title }}</h1>
     {{ if .Params.showBuyerAnswer }}<p class="buyer-answer">{{ .Description }}</p>{{ end }}

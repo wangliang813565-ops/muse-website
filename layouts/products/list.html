@@ -50,6 +50,7 @@
   <h2 id="collection-choice-title">{{ if eq .Lang "ar" }}للعرض أم للحمل أم لهدية؟{{ else }}Display, carry or give?{{ end }}</h2>
   <p>{{ if eq .Lang "ar" }}قارن شكل المنتج وأبعاده وخاماته ومحتويات العبوة والعناية قبل اختيار الإصدار.{{ else }}Compare format, dimensions, materials, package contents and care before choosing the variant.{{ end }}</p>
   <a href="{{ "guides/designer-toy-buying-guide-dubai/" | relLangURL }}">{{ if eq .Lang "ar" }}اقرأ دليل اختيار المقتنيات{{ else }}Read the designer toy buying guide{{ end }}</a>
+  <p><a style="text-decoration:underline;color:var(--taupe)" href="{{ "locations/blind-box-wholesale-dubai-uae/" | relLangURL }}#order-sheet">{{ if eq .Lang "ar" }}جهّز قائمة الجملة لمتجرك في الإمارات حسب رمز الصنف{{ else }}Build a UAE wholesale enquiry by item code{{ end }} ↗</a></p>
   <h2 id="retail">{{ if eq .Lang "ar" }}هل تشتري لمتجر في الخليج؟{{ else }}Buying for a GCC store?{{ end }}</h2>
   <p>{{ if eq .Lang "ar" }}أرسل رمز كل صنف وكميته ومدينة المتجر وموعد بدء العرض. قارن الحد الأدنى لكل صنف وعدد القطع في الكرتون وتوزيع الشخصيات وتكلفة الشحن. للعرض المعلّق، اطلب ارتفاع العبوة وأبعاد الخطاف.{{ else }}Send the SKU and quantity for each format, store city and first shelf date. Compare the minimum order per SKU, units per carton, assortment and freight. For a hanging display, ask for the packed height and hook dimensions.{{ end }}</p>
   <a class="cta" href="{{ partial "wa-url.html" . }}">{{ if eq .Lang "ar" }}اطلب عرض سعر لمتجرك عبر واتساب{{ else }}Request a retail quote on WhatsApp{{ end }}</a>

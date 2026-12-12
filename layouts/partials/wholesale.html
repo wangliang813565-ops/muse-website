@@ -1,0 +1,52 @@
+{{ $ar := eq .Lang "ar" }}
+<style>
+#order-sheet{scroll-margin-top:1rem;padding:clamp(1rem,3vw,1.6rem);background:var(--ivory);border-radius:.55rem;margin:2rem 0}
+#order-sheet h2{margin-top:0}
+#order-sheet summary,.wholesale-faq summary{cursor:pointer;font-weight:600;padding-block:.85rem}
+#order-sheet details,.wholesale-faq details{border-bottom:1px solid var(--cream-dark)}
+#order-sheet [aria-invalid="true"]{outline:2px solid #96302b}
+#order-sheet .sku-line{display:grid;grid-template-columns:minmax(0,1fr) minmax(5.5rem,24%);gap:.6rem;align-items:center;margin-block:.85rem}
+#order-sheet bdi{display:block;font-family:monospace;font-size:.9rem}
+#order-sheet pre{font:inherit;font-size:.95rem;white-space:pre-wrap;overflow-wrap:anywhere;margin-bottom:1rem;padding:1rem;background:white}
+#order-sheet button,#order-sheet .cta{font:inherit;letter-spacing:0;text-transform:none;line-height:1.45;margin:0 .15rem .75rem 0;padding:.7rem .85rem;border-radius:.35rem}
+#order-sheet .cta{color:white;background:#28593d}
+#order-sheet button[data-clear]{color:var(--taupe);background:none;text-decoration:underline}
+#order-sheet [hidden]{display:none}
+#order-sheet button:disabled{opacity:.55;cursor:default}
+</style>
+<section id="order-sheet" aria-labelledby="order-title">
+<h2 id="order-title">{{ if $ar }}طلب سعر الجملة لمجموعة كرنفال الحيوانات{{ else }}Animal Carnival wholesale enquiry{{ end }}</h2>
+<p>{{ if $ar }}حدّد عدد العلب العشوائية المغلقة. أضف القطع المطلوبة بالاسم في الخانة المخصّصة لها. اترك الحقول الأخرى فارغة وأكمل المدينة والتاريخ في رسالتك.{{ else }}Count sealed random boxes first. Enter named pieces separately below. Leave unused fields blank and add your city and date in the message.{{ end }}</p>
+<div data-order-inputs hidden>
+ <div class="gcc-inputs">
+  <label>{{ if $ar }}علب مجسّمات مغلقة{{ else }}Sealed figure boxes{{ end }}<input type="text" dir="ltr" inputmode="numeric" autocomplete="off" placeholder="0"></label>
+  <label>{{ if $ar }}علب تعليقات مغلقة{{ else }}Sealed charm boxes{{ end }}<input type="text" dir="ltr" inputmode="numeric" autocomplete="off" placeholder="0"></label>
+ </div>
+</div>
+{{ $catalogue := .Site.GetPage "/products" }}
+{{ range $kind := slice "figure" "charm" }}
+  {{ $rows := where $catalogue.Pages "Params.format" $kind }}
+  <details><summary>{{ if eq $kind "figure" }}{{ if $ar }}مجسّمات محددة بالاسم{{ else }}Identified figures{{ end }}{{ else }}{{ if $ar }}تعليقات محددة بالاسم{{ else }}Identified bag charms{{ end }}{{ end }} ({{ len $rows }})</summary>
+  {{ range $rows }}
+  <div class="sku-line">
+    <a href="{{ .RelPermalink }}">{{ .Params.character }}<bdi dir="ltr">{{ .Params.sku }}</bdi></a>
+    <input type="text" dir="ltr" aria-label="{{ if $ar }}الكمية{{ else }}Quantity{{ end }} · {{ .Params.sku }}" data-sku="{{ .Params.sku }}" inputmode="numeric" autocomplete="off" placeholder="0" hidden>
+  </div>
+  {{ end }}
+  </details>
+{{ end }}
+<output aria-live="polite" aria-atomic="true"></output>
+<pre hidden></pre>
+<button type="button" data-copy-order hidden>{{ if $ar }}نسخ الطلب{{ else }}Copy enquiry{{ end }}</button>
+<a class="cta" href="{{ partial "wa-url.html" . }}" target="_blank" rel="noopener noreferrer">{{ if $ar }}راجع الطلب في واتساب{{ else }}Review in WhatsApp{{ end }}</a>
+<button type="button" data-clear hidden>{{ if $ar }}مسح الكميات{{ else }}Clear quantities{{ end }}</button>
+<p role="status"></p>
+<p>{{ if $ar }}تبقى الكميات على هذه الصفحة إلى أن تنسخ الطلب أو تفتح واتساب. راجع التوافر والحد الأدنى قبل اعتماد الكميات.{{ else }}Quantities stay on this page until you copy the enquiry or open WhatsApp. Check availability and minimums before confirming quantities.{{ end }}</p>
+</section>
+{{ $script := resources.Get "wholesale.js" | fingerprint }}
+<script defer src="{{ $script.RelPermalink }}"></script>
+<section class="wholesale-faq">
+ <h2>{{ if $ar }}أسئلة تجار التجزئة في الإمارات{{ else }}UAE retailer questions{{ end }}</h2>
+ {{ range .Params.faq }}<details open><summary>{{ .q }}</summary><p>{{ .a }}</p></details>{{ end }}
+ <p><a href="{{ "terms/" | relLangURL }}">{{ if $ar }}شروط الطلب{{ else }}Ordering terms{{ end }}</a> · <a href="{{ "collaboration/" | relLangURL }}">{{ if $ar }}ابتكار شخصيات لمتجرك{{ else }}Develop a store character{{ end }}</a></p>
+</section>

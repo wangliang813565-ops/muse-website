@@ -5,7 +5,8 @@
   <h1>{{ .Title }}</h1>
   <p class="buyer-answer">{{ .Description }}</p>
   {{ .Content }}
+  {{ if .Params.wholesale }}{{ partial "wholesale.html" . }}{{ end }}
   <p><a href="{{ .Parent.RelPermalink }}#restock">{{ if $ar }}احسب الكمية الناقصة وعدد الكراتين والفائض{{ else }}Calculate order quantity, full cartons and surplus{{ end }}</a></p>
-  {{ partial "gcc-order.html" . }}
+  {{ if not .Params.wholesale }}{{ partial "gcc-order.html" . }}{{ end }}
 </article>
 {{ end }}
