@@ -18,10 +18,11 @@
         <bdi dir="ltr">{{ $code }}</bdi>
         <dl>
           <dt>{{ if $ar }}مقاس القطعة{{ else }}Item size{{ end }}</dt><dd>{{ $item.size }} {{ if $ar }}سم{{ else }}cm{{ end }}</dd>
-          <dt>{{ if $ar }}أبعاد العلبة بالسنتيمتر{{ else }}Individual box in cm{{ end }}</dt><dd><bdi dir="ltr">{{ $item.box }}</bdi></dd>
+          {{ with $item.box }}<dt>{{ if $ar }}أبعاد العلبة بالسنتيمتر{{ else }}Individual box in cm{{ end }}</dt><dd><bdi dir="ltr">{{ . }}</bdi></dd>{{ end }}
           <dt>{{ if $ar }}عدد القطع في علبة العرض{{ else }}Pieces per display{{ end }}</dt><dd>{{ $item.display }}</dd>
           <dt>{{ if $ar }}عدد القطع في الكرتون{{ else }}Pieces per carton{{ end }}</dt><dd>{{ $item.carton }}</dd>
         </dl>
+        {{ if not $item.box }}<p>{{ if $ar }}اطلب مقاس العبوة قبل تخطيط مساحة العرض.{{ else }}Ask for the packed dimensions before planning shelf space.{{ end }}</p>{{ end }}
         <a class="series-quote" href="{{ partial "wa-url.html" (dict "Lang" $page.Lang "Site" $page.Site "Permalink" $page.Permalink "Params" (dict "cta_message" $msg)) }}">{{ if $ar }}اسأل عبر واتساب عن{{ else }}Ask on WhatsApp about{{ end }} <bdi>{{ $code }}</bdi> ↗</a>
       </div>
     </section>

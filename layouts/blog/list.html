@@ -39,6 +39,7 @@
 
 <div class="content">
   <div class="blog-routes">{{ .Content }}</div>
+  {{ partial "journal-subscribe.html" . }}
   <div class="blog-list">
     {{ range .Pages.ByDate.Reverse }}
     <article>

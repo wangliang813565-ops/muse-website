@@ -128,5 +128,184 @@
     "carton": 36,
     "box": "12 × 10.3 × 17",
     "image": "/images/series/xk40900.jpg"
+  },
+  "ZX50700": {
+    "en": "Dumia Faded Tea Party",
+    "ar": "دوميا حفلة الشاي",
+    "caption": {
+      "en": "Five characters in vintage outfits stand in a café setting.",
+      "ar": "خمس شخصيات بأزياء عتيقة في مشهد مقهى."
+    },
+    "size": 20,
+    "display": 4,
+    "carton": 72,
+    "box": "13 × 10.5 × 17",
+    "image": "/images/series/zx50700.jpg"
+  },
+  "NY50700": {
+    "en": "SHUYA Cream Puff Bunny Joy",
+    "ar": "شويا كريم باف باني جوي",
+    "caption": {
+      "en": "Illustrations of bunny pairs sharing small moments.",
+      "ar": "رسوم لأزواج من الأرانب في مواقف يومية."
+    },
+    "size": 12,
+    "display": 6,
+    "carton": 108,
+    "box": "8 × 6 × 10",
+    "image": "/images/series/ny50700.jpg"
+  },
+  "NY50800": {
+    "en": "SHUYA Cream Puff Bunny Mood keychain",
+    "ar": "تعليقة شويا كريم باف باني مود",
+    "caption": {
+      "en": "A drawing of eight expressions in two rows.",
+      "ar": "رسم لثمانية تعابير وجه في صفّين."
+    },
+    "size": 7,
+    "display": 6,
+    "carton": 108,
+    "image": "/images/series/ny50800.jpg"
+  },
+  "HX50920": {
+    "en": "Zodic Doodle keychain",
+    "ar": "تعليقة زوديك دودل",
+    "caption": {
+      "en": "Colourful hooded characters arranged together on a grey background.",
+      "ar": "شخصيات بأغطية رأس ملوّنة على خلفية رمادية."
+    },
+    "size": 10,
+    "display": 12,
+    "carton": 144,
+    "image": "/images/series/hx50920.jpg"
+  },
+  "MR50900": {
+    "en": "Dumia Picnic Party",
+    "ar": "دوميا حفلة النزهة",
+    "caption": {
+      "en": "Five outfit designs, including pink curls and a brown rabbit hood.",
+      "ar": "خمسة أزياء، بينها شعر وردي مجعّد وغطاء رأس بأذني أرنب بنيّتين."
+    },
+    "size": 15,
+    "display": 4,
+    "carton": 72,
+    "image": "/images/series/mr50900.jpg"
+  },
+  "TE50830": {
+    "en": "Dreamy Utopia",
+    "ar": "دريمي يوتوبيا",
+    "caption": {
+      "en": "The designs include long grey ears, a green hood and a black hood.",
+      "ar": "من التصاميم أذنان رماديّتان طويلتان وغطاء أخضر وآخر أسود."
+    },
+    "size": 17,
+    "display": 4,
+    "carton": 36,
+    "box": "13 × 10.5 × 17",
+    "image": "/images/series/te50830.jpg"
+  },
+  "HX41100": {
+    "en": "Dumia Forest Galaxy Tales Season 2",
+    "ar": "دوميا حكايات مجرة الغابة، الموسم الثاني",
+    "caption": {
+      "en": "Pastel characters with large ears and tails on grass.",
+      "ar": "شخصيات بألوان هادئة وآذان كبيرة وذيول على العشب."
+    },
+    "size": 17,
+    "display": 6,
+    "carton": 36,
+    "box": "12 × 10.3 × 17",
+    "image": "/images/series/hx41100.jpg"
+  },
+  "SL40900": {
+    "en": "Dumia Forest Family",
+    "ar": "دوميا عائلة الغابة",
+    "caption": {
+      "en": "Two characters on a swing and three standing below.",
+      "ar": "شخصيتان على أرجوحة وثلاث أمامها."
+    },
+    "size": 20,
+    "display": 4,
+    "carton": 72,
+    "box": "10 × 8 × 20",
+    "image": "/images/series/sl40900.jpg"
+  },
+  "MT41200": {
+    "en": "Dumia MS Cute Beast pendant",
+    "ar": "تعليقة دوميا إم إس كيوت بيست",
+    "caption": {
+      "en": "Five hooded characters in a miniature room.",
+      "ar": "خمس شخصيات بأغطية رأس في غرفة مصغّرة."
+    },
+    "size": 11,
+    "display": 4,
+    "carton": 108,
+    "box": "10 × 8 × 12",
+    "image": "/images/series/mt41200.jpg"
+  },
+  "MT40800": {
+    "en": "Forest of Spring",
+    "ar": "غابة الربيع",
+    "caption": {
+      "en": "Characters with flower details in front of a circular window.",
+      "ar": "شخصيات بزينة زهرية أمام نافذة مستديرة."
+    },
+    "size": 13.5,
+    "display": 6,
+    "carton": 72,
+    "box": "17 × 12 × 6",
+    "image": "/images/series/mt40800.jpg"
+  },
+  "HX31200": {
+    "en": "Dumia Forest Galaxy Tales movable plush",
+    "ar": "دوميا حكايات مجرة الغابة، دمية قابلة للتحريك",
+    "caption": {
+      "en": "Pastel plush characters against a blue and peach sky.",
+      "ar": "شخصيات قطيفة أمام سماء بدرجات الأزرق والخوخي."
+    },
+    "size": 18,
+    "display": 6,
+    "carton": 36,
+    "box": "12 × 10.3 × 17",
+    "image": "/images/series/hx31200.jpg"
+  },
+  "HX40200": {
+    "en": "Dumia Forest Galaxy Tales crossbody bag",
+    "ar": "حقيبة دوميا حكايات مجرة الغابة",
+    "caption": {
+      "en": "Character bags hanging in a row against a cloudy sky.",
+      "ar": "حقائب على شكل شخصيات معلّقة في صفّ أمام خلفية من الغيوم."
+    },
+    "size": 21,
+    "display": 6,
+    "carton": 36,
+    "box": "12 × 10.3 × 17",
+    "image": "/images/series/hx40200.jpg"
+  },
+  "MT30300": {
+    "en": "Maytree Zodiac Season 1",
+    "ar": "مايتري الأبراج، الموسم الأول",
+    "caption": {
+      "en": "A group of characters on a bright blue background.",
+      "ar": "مجموعة شخصيات على خلفية زرقاء فاتحة."
+    },
+    "size": 13.5,
+    "display": 6,
+    "carton": 72,
+    "box": "17 × 12 × 6",
+    "image": "/images/series/mt30300.jpg"
+  },
+  "MT30600": {
+    "en": "Maytree Zodiac Season 2",
+    "ar": "مايتري الأبراج، الموسم الثاني",
+    "caption": {
+      "en": "The second series is pictured against a dark, starry sky.",
+      "ar": "تظهر شخصيات الموسم الثاني أمام سماء داكنة مرصّعة بالنجوم."
+    },
+    "size": 13.5,
+    "display": 6,
+    "carton": 72,
+    "box": "17 × 12 × 6",
+    "image": "/images/series/mt30600.jpg"
   }
 }
