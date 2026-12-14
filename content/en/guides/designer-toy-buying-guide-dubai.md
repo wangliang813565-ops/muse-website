@@ -2,12 +2,12 @@
 title: "Designer toys in Dubai: blind box, display figure or plush keychain?"
 description: "Choose a designer toy by recipient, display space, format and daily use. Ask MUSE about the exact series, materials, box contents, care and delivery before buying."
 date: 2026-10-08T01:00:00+04:00
-lastmod: 2026-12-12
+lastmod: 2026-12-14T17:36:00+04:00
 layout: buying-guide
 translationKey: designer-toy-buying-guide-dubai
 summary: "Start with what the recipient will do with the piece: collect a series, display a character or carry it on a bag. Then check the exact product, size, materials and buying conditions."
-cta_label: "Ask about a collectible"
-cta_message: "Hello MUSE, I am choosing a designer toy. Character or series: __. Recipient and age group: __. Display or daily use: __. Preferred format: __. Quantity and destination: __. Questions: __."
+cta_label: "Ask about a product or sample"
+cta_message: "Hello MUSE, I need a sample or product details. Age group: __. Intended use or play activity: __. Item or reference, if known: __. Samples to compare: __. Order quantity (can be undecided): __. City and date: __. Please confirm the age marking, contents, sample cost and delivery separately."
 faq:
   - q: "Is this collectible a suitable gift for a child?"
     a: "Check the age marking, small parts and product-safety information for the exact item. A display collectible and a toy intended for children's play are different buying decisions. Tell us the recipient's age group before choosing."
@@ -28,6 +28,12 @@ faq:
 ## Choose for the person, not only the character
 
 A collector may want a named series or a particular character. A gift buyer needs to know whether the recipient prefers a display piece or something to carry. A parent also needs the exact age and safety information. Share who the piece is for and how it will be used when you [browse our collection](/products/).
+
+## How do I shortlist learning toys for ages two to three before I know the order size?
+
+Start with the activity. For example, ask for one option for matching shapes and another for sorting colours. Request the exact model number, a photo of the age label and warnings, the instructions, and a list of everything in each box. A photo of a collectible does not establish that it is intended for this age group.
+
+For each option, request a separate price for one sample and delivery to your city. Leave the bulk quantity open. Compare the two samples against the brief, record the chosen model and revision, then ask for the minimum order and quantity breaks for that model. Sample availability needs confirmation.
 
 ## Make the format clear before comparing prices
 

@@ -27,7 +27,8 @@
   </section>
   <div class="guide-contact">
     {{ if .Params.swap }}<p>{{ if eq .Lang "ar" }}لم تجد قطعة للتبادل؟ اسأل ميوز عن الشخصية بالاسم مع ذكر السلسلة والنوع والمدينة.{{ else }}Still missing a piece? Ask MUSE about the named character, series and format in your city.{{ end }}</p>
-    {{ else if or .Params.wishlist .Params.pack_catalogue (eq .TranslationKey "designer-toy-buying-guide-dubai") }}<p>{{ if eq .Lang "ar" }}أرسل رمز المنتج والكمية والمدينة واسأل عن محتويات العبوة.{{ else }}Send the SKU, quantity and city to confirm what comes in the box.{{ end }}</p>{{ else }}
+    {{ else if eq .TranslationKey "designer-toy-buying-guide-dubai" }}<p>{{ if eq .Lang "ar" }}اذكر الفئة العمرية والاستخدام والمدينة. أضف رمز المنتج إن وجد، ويمكنك تحديد الكمية بعد مقارنة العيّنات.{{ else }}Tell us the age group, intended use and city. Include a product code if you have one. You can leave the order quantity open while comparing samples.{{ end }}</p>
+    {{ else if or .Params.wishlist .Params.pack_catalogue }}<p>{{ if eq .Lang "ar" }}أرسل رمز المنتج والكمية والمدينة واسأل عن محتويات العبوة.{{ else }}Send the SKU, quantity and city to confirm what comes in the box.{{ end }}</p>{{ else }}
     <p>{{ if eq .Lang "ar" }}أرسل المناسبة والمستلمين والكمية وموعد التسليم ومتطلبات العلامة إلى MUSE.{{ else }}Send MUSE your occasion, recipients, quantity, delivery date and branding needs.{{ end }}</p>
     {{ end }}
     <a class="cta" href="{{ partial "wa-url.html" . }}">{{ .Params.cta_label }}</a>
