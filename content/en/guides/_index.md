@@ -3,6 +3,9 @@ title: "Buying guides for designer toys and corporate gifts in Dubai"
 description: "For a shop, count whole displays. For a collector, check whether you can choose the character. For an event, compare the delivered cost per gift."
 translationKey: "buyer-guides"
 examples:
+  custom-plush-mascot-sample-dubai:
+    question: "Will our mascot face the visitor when it hangs on the exhibition bag?"
+    answer: "Let the sewn sample hang freely on the bag you will give visitors. Photograph the face and logo, then record the body height and the full length with the clip separately."
   blind-box-swap-list:
     question: "Who has a double I need?"
     answer: "Share a numbered lineup with a friend. Compare your spare figures against their missing numbers and see what each person could offer."

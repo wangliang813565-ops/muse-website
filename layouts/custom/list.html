@@ -90,6 +90,7 @@
   <h2>{{ if $ar }}العيّنات والكميات ومدة الإنتاج{{ else }}Samples, minimum orders and production time{{ end }}</h2>
   {{ range $p.faq }}<div class="cm-faq"><h3>{{ .q }}</h3><p>{{ .a }}</p></div>{{ end }}
   <div class="cm-links">
+   <a href="{{ "guides/custom-plush-mascot-sample-dubai/" | relLangURL }}">{{ if $ar }}قارن الرسم والباترون بالعيّنة المخيطة{{ else }}Compare your artwork and pattern with the sewn sample{{ end }}</a>
    <a href="{{ "terms/" | relLangURL }}">{{ if $ar }}شروط الطلب{{ else }}Order terms{{ end }}</a>
    <a href="{{ "products/" | relLangURL }}">{{ if $ar }}تصفّح الكتالوج{{ else }}Browse existing products{{ end }}</a>
    <a href="{{ "guides/corporate-gift-sourcing-dubai/" | relLangURL }}#compare-quotes" id="gift-route-guide">{{ if $ar }}قارن التكلفة بعد التسليم{{ else }}Compare two delivered costs{{ end }}</a>

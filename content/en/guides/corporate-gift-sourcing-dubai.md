@@ -2,7 +2,7 @@
 title: "Corporate gifts in Dubai: ready-made, branded or custom?"
 description: "Choose a corporate gift sourcing route by recipient, deadline and branding needs. Compare product use, materials, packaging, sample approval and original character projects with MUSE."
 date: 2026-09-29
-lastmod: 2026-12-12
+lastmod: 2026-12-14
 layout: buying-guide
 translationKey: corporate-gift-sourcing-dubai
 summary: "Start with the recipient and required delivery date. Choose an existing product when the object already fits; add branding when presentation matters; develop an original character when the object itself must tell your brand story."
@@ -44,6 +44,8 @@ For an original falcon character, describe the personality, intended audience an
 Agree design, prototype, tooling and pre-production approvals as separate stages. Some samples need tooling; settle that stage and its cost before authorising it. Approving a digital render does not approve the physical product, and approving one sample does not replace production quality checks. For children's products, agree the applicable safety and testing requirements for the intended market and age group.
 
 Send MUSE your character references, intended format and recipient setting through [IP collaboration](/collaboration/). [Hala](/hala/) shows our falcon character direction; an original brand commission needs its own agreed brief.
+
+For a plush giveaway, [check the sewn mascot against the pattern and try it on the exhibition bag](/guides/custom-plush-mascot-sample-dubai/).
 
 ## Compare the three routes
 
