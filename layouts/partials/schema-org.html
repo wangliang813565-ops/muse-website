@@ -94,6 +94,15 @@
   {{ $page = merge $page (dict "@type" "CollectionPage" "mainEntity" $list "dateModified" (.Lastmod.Format "2006-01-02")) }}
 {{ else if and (in (slice "blog" "guides" "case-studies") .Section) .IsPage }}
   {{ $article := dict "@type" "Article" "@id" (printf "%s#article" .Permalink) "url" .Permalink "headline" .Title "description" .Description "publisher" $org "mainEntityOfPage" (dict "@id" (printf "%s#webpage" .Permalink)) "inLanguage" .Lang }}
+  {{ if eq .Section "blog" }}
+    {{ $article = merge $article (dict "author" $org) }}
+    {{ with .Params.image }}
+      {{ $article = merge $article (dict "image" (. | absURL)) }}
+    {{ end }}
+    {{ with .Params.buyer_answer }}
+      {{ $article = merge $article (dict "abstract" .) }}
+    {{ end }}
+  {{ end }}
   {{ if .Params.showBuyerAnswer }}{{ $article = merge $article (dict "abstract" .Description) }}{{ end }}
   {{ if eq .Layout "buying-guide" }}{{ $article = merge $article (dict "abstract" .Params.summary) }}{{ end }}
   {{ with (cond (isset .Params "gift_route") .PublishDate .Date) }}{{ $article = merge $article (dict "datePublished" (.Format "2006-01-02T15:04:05Z07:00")) }}{{ end }}

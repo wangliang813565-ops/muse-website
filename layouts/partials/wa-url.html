@@ -2,6 +2,8 @@
 {{- $message := cond $ar "مرحباً MUSE، أود الاستفسار عن المقتنيات والهدايا." "Hello MUSE, I have a question about collectibles and gifts." -}}
 {{- if .Params.cta_message -}}
   {{- $message = .Params.cta_message -}}
+{{- else if and .IsPage (eq .Section "blog") -}}
+  {{- $message = printf (cond $ar "مرحباً ميوز، لدي استفسار عن %s\nالصنف أو التصميم: __\nالكمية أو عدد العيّنات: __\nالمدينة والموعد: __\nأرجو تأكيد الحد الأدنى للطلب والتكلفة مع التوصيل." "Hello MUSE, I’m enquiring about %s\nProduct or design: __\nQuantity or samples: __\nCity and date: __\nPlease confirm minimums and delivered cost.") .Title -}}
 {{- else if .Params.pictured_with -}}
   {{- $message = printf (cond $ar "أرغب في تعليقة %s (%s، %s في الصورة). هل يمكن طلب هذه الشخصية بالاسم؟ الكمية __، المدينة __. يرجى تأكيد السعر مع التوصيل." "I am interested in the %s bag charm (%s, %s in the photo). Can I order this specific character? Quantity __, city __. Please confirm the delivered price.") .Params.character .Params.sku .Params.position_label -}}
 {{- else if eq .Params.format "group" -}}

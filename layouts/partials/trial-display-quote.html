@@ -1,0 +1,22 @@
+{{ $ar := eq .Lang "ar" }}
+<style>
+  .trial-quote{border-block:1px solid var(--sand);padding:1.15rem 0;margin:1.3rem 0 2rem}
+  .trial-quote p{font-size:.94rem;line-height:1.55;margin:0 0 .85rem}
+  .trial-quote div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(170px,100%),1fr));gap:.6rem}
+  .trial-quote div a{display:flex;align-items:center;justify-content:space-between;gap:.4rem;min-height:62px;padding:.65rem .8rem;background:var(--cream-dark);border:1px solid transparent;color:#382d27;line-height:1.5;text-decoration:none}
+  .trial-quote div a:is(:hover,:focus-visible){border-color:var(--taupe)}
+  .trial-quote bdi,.trial-quote small{display:block;font-size:.9rem}
+  .trial-quote bdi{font-weight:700;letter-spacing:.05em}
+</style>
+<section class="trial-quote" aria-labelledby="trial-caption">
+  <p id="trial-caption">{{ if $ar }}اختر الصنف لفتح مسوّدة طلب تسعير على واتساب. أضف المدينة وموعد الاستلام قبل الإرسال.{{ else }}Choose a line to open a WhatsApp draft. Add the delivery city and date before sending.{{ end }}</p>
+  <div>
+    {{ range slice "HX50800" "XK50500" }}
+      {{ $code := . }}{{ $pack := int (index hugo.Data.series .).display }}
+      {{ $qty := div 12 $pack }}
+      {{ if ne (mul $qty $pack) 12 }}{{ errorf "Update retail trial for %s: 12 is not a complete display multiple" $code }}{{ end }}
+      {{ $request := printf (cond $ar "مرحباً ميوز، أرجو تسعير 12 علبة فقط من %s لمتجري (%d × %d). هل يمكن طلب عبوات عرض من دون كرتون كامل؟ أرجو تأكيد الحد الأدنى والإجمالي بالدرهم شاملاً التوصيل. المدينة __ موعد الاستلام __" "Hello MUSE, can I order exactly 12 sealed %s boxes (%d displays of %d) without a full carton? Please quote the minimum and delivered total in AED. City __ Arrival date __") $code $qty $pack }}
+      <a href="{{ printf "https://wa.me/%s?text=%s" $.Site.Params.whatsapp (urlquery (printf "%s\n%s" $request $.Permalink)) }}" target="_blank" rel="noopener noreferrer"><span><bdi>{{ $code }}</bdi><small>{{ if $ar }}عبوات العرض × العلب{{ else }}Displays × boxes{{ end }} · <bdi dir="ltr">{{ $qty }} × {{ $pack }}</bdi></small></span><span aria-hidden="true">↗</span></a>
+    {{ end }}
+  </div>
+</section>

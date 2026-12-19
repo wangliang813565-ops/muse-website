@@ -7,6 +7,7 @@
   {{ end }}
   <article>
     <h1>{{ .Title }}</h1>
+    {{ with .Params.buyer_answer }}<p class="buyer-answer">{{ . }}</p>{{ end }}
     {{ if .Params.showBuyerAnswer }}<p class="buyer-answer">{{ .Description }}</p>{{ end }}
     <div class="meta" style="color: var(--greige); font-size: 0.9rem; margin-bottom: 2rem;">
       {{ if and .Params.gift_route (ne .PublishDate .Date) }}نُشرت الترجمة العربية في <time datetime="{{ .PublishDate.Format "2006-01-02" }}">{{ .PublishDate.Format "2006-01-02" }}</time>{{ else if not .Date.IsZero }}<time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>{{ end }}
@@ -16,7 +17,9 @@
         · {{ if eq .Lang "ar" }}آخر تحديث{{ else }}Updated{{ end }} <time datetime="{{ .Lastmod.Format "2006-01-02" }}">{{ .Lastmod.Format "2006-01-02" }}</time>
       {{ else }}{{ with .Params.categories }} · {{ delimit . ", " }}{{ end }}{{ end }}
       {{ with .ReadingTime }} · {{ . }} {{ if eq $.Lang "ar" }}دقيقة للقراءة{{ else }}min read{{ end }}{{ end }}
+      {{ if eq .Section "blog" }} · <a href="{{ .Site.Home.RelPermalink }}" rel="author">MUSE Trendy Toy</a>{{ end }}
     </div>
+    {{ if eq .TranslationKey "blind-box-trial-order-12-slots-uae" }}{{ partial "trial-display-quote.html" . }}{{ end }}
     {{ if .Params.gift_route }}
     <style>
       .gift-next{display:block;margin:1.5rem 0;padding:1rem 1.2rem;background:var(--ivory);border-inline-start:4px solid var(--sand);color:var(--taupe);font-weight:600;line-height:1.5}
@@ -55,7 +58,7 @@
     </section>
     {{ end }}
     {{ if .Params.cta }}
-    <a href="{{ partial "wa-url.html" . }}" class="cta">{{ if .Params.gift_route }}{{ if eq .Lang "ar" }}اطلب عرض سعر عبر واتساب{{ else }}Request a WhatsApp quote{{ end }}{{ else if eq .Lang "ar" }}تواصل معنا{{ else }}Get in Touch{{ end }}</a>
+    <a href="{{ partial "wa-url.html" . }}" class="cta">{{ if .Params.cta_label }}{{ .Params.cta_label }}{{ else if .Params.gift_route }}{{ if eq .Lang "ar" }}اطلب عرض سعر عبر واتساب{{ else }}Request a WhatsApp quote{{ end }}{{ else if eq .Lang "ar" }}اسأل ميوز عبر واتساب{{ else }}Ask MUSE on WhatsApp{{ end }}</a>
     {{ end }}
   </article>
 

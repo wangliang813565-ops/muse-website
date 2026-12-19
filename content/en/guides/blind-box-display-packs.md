@@ -2,7 +2,7 @@
 title: "Dumia and Cloud Elf blind boxes: display packs and cartons"
 description: "Compare Dumia, Aria and LULUYA codes by photo, size, display pack and carton. Plan whole displays for a Dubai or GCC shop and request a quote by code."
 date: 2026-12-12T19:27:00+04:00
-lastmod: 2026-12-12T19:42:00+04:00
+lastmod: 2026-12-20T03:18:00+04:00
 layout: buying-guide
 translationKey: blind-box-display-packs
 pack_catalogue: true
@@ -22,6 +22,8 @@ faq:
 ---
 
 ## Read the order before you send it
+
+[See why a six-and-six trial can arrive as 14 boxes and how to cap the order at 12](/blog/blind-box-trial-order-12-slots-uae/).
 
 A display is the pack a shop can put out for sale. The carton count is the total number of pieces in the shipping carton. For Cloud Elf, code **XK40800** is an 11 cm keychain with six pieces per display and 108 per carton. **XK40900** is a 40 cm crossbody bag with six per display and 36 per carton. The same number of displays can use very different amounts of storage space.
 

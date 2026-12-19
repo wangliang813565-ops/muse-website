@@ -41,9 +41,9 @@
   <div class="blog-routes">{{ .Content }}</div>
   {{ partial "journal-subscribe.html" . }}
   <div class="blog-list">
-    {{ range .Pages.ByDate.Reverse }}
+    {{ range .RegularPages.ByPublishDate.Reverse }}
     <article>
-      <div class="meta">{{ .Date.Format "January 2, 2006" }} {{ with .Params.categories }}· {{ delimit . ", " }}{{ end }}</div>
+      <div class="meta"><time datetime="{{ .PublishDate.Format "2006-01-02" }}">{{ .PublishDate.Format (cond (eq .Lang "ar") "2006/01/02" "January 2, 2006") }}</time> {{ with .Params.categories }}· {{ delimit . ", " }}{{ end }}</div>
       <h3><a href="{{ .Permalink }}">{{ .Title }}</a></h3>
       <p>{{ .Description | default .Summary }}</p>
     </article>
