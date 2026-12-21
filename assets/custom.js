@@ -6,6 +6,9 @@
   const label=(en,arabic)=>ar?arabic:en;
   const rows=el('[data-rows]'),result=el('[data-result]'),text=el('pre'),link=el('[data-chat]');
   const base=link.href.split('?')[0],canonical=document.querySelector('link[rel="canonical"]').href;
+  const journalKey=new URLSearchParams(location.search).get('journal');
+  const article=journalKey && Array.from(document.querySelectorAll('a[data-journal]'))
+    .find(a=>a.dataset.journal===journalKey);
   const normalized=value=>value.trim().replace(/[٠-٩]/g,c=>String(c.charCodeAt(0)-1632)).replace(/[۰-۹]/g,c=>String(c.charCodeAt(0)-1776)).replace(/[٫,]/g,'.');
   const sections=()=>Array.from(rows.children);
   const totalText=n=>label('Total pieces','إجمالي القطع')+' · '+n;
@@ -66,6 +69,7 @@
       label('Packaging','التغليف')+' · '+el('[data-pack]').value,
       label('Colours by design __. City __. Required date __.','الألوان لكل تصميم __. المدينة __. تاريخ الاستلام __.'),
       label('Please confirm the minimum per design, sample cost, production time and delivered price.','يرجى تأكيد الحد الأدنى لكل تصميم وتكلفة العيّنة ومدة الإنتاج والسعر شاملاً التوصيل.'),
+      ...(article ? [label('Reference article','المقالة المرجعية')+' · '+article.href] : []),
       canonical
     ].join('\n');
     text.textContent=body;
