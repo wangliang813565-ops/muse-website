@@ -19,6 +19,10 @@
   </div>
   <div dir="ltr" id="sw-grid"></div>
   <div role="status"><p id="sw-me"></p><div id="sw-match" hidden></div></div>
+  <div id="sw-enquiry" hidden>
+    <p>{{ if $ar }}تحتوي المسودة على أرقام المواضع التي اخترتها في «أطلب» فقط. أضف اسم السلسلة والإصدار وأرفق صورة المجموعة في واتساب لتحديد القطع.{{ else }}The draft lists only your Wanted positions. Add the series and edition, then attach the lineup photo in WhatsApp to identify the pieces.{{ end }}</p>
+    <a id="sw-quote" href="{{ partial "wa-url.html" . }}" target="_blank" rel="noopener noreferrer">{{ if $ar }}راجع طلب القطع الناقصة في واتساب{{ else }}Review my missing figures on WhatsApp{{ end }} ↗</a>
+  </div>
   <div class="sw-actions">
     <button id="sw-copy" disabled>{{ if $ar }}انسخ رابط قائمتي{{ else }}Copy my link{{ end }}</button>
     <button id="sw-send" hidden disabled>{{ if $ar }}شارك قائمتي{{ else }}Share my list{{ end }}</button>
@@ -48,6 +52,7 @@
     <a href="{{ $media.full.RelPermalink }}">{{ if $ar }}افتح صورة السلسلة{{ else }}Open the lineup photo{{ end }} ↗</a>
   </figcaption>
 </figure>
+<p><a id="sw-journal" data-journal="blind-box-restock-missing-characters" href="{{ "blog/blind-box-restock-missing-characters/" | relLangURL }}">{{ if $ar }}هل أطلب الشخصيتين الناقصتين بالاسم أم أشتري مجموعة أخرى؟{{ else }}Should I order the two missing characters by name or buy another set?{{ end }}</a></p>
 {{ $license := resources.Get "vendor/qrcode-generator-LICENSE.txt" }}
 {{ $js := resources.Get "swap.js" | js.Build (dict "minify" true "targetPath" "js/swap-board.js") }}
 {{ $bundle := slice (resources.FromString "js/swap-notice.js" (printf "/*\n%s\n*/\n" $license.Content)) $js | resources.Concat "js/swap.js" | fingerprint }}

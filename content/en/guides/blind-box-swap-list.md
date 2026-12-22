@@ -4,6 +4,7 @@ description: "Mark spare and missing figures on a numbered checklist. Send a fri
 translationKey: blind-box-swap-list
 layout: buying-guide
 date: 2026-12-12T23:49:00+04:00
+lastmod: 2026-12-22T08:00:00+04:00
 swap: true
 photo_source: "daixiaodai/animal-carnival-lineup.png"
 photo_alt: "Nine Animal Carnival figures in two rows. Bamboo Panda is second from the left in the front row."
@@ -11,6 +12,8 @@ summary: "Use the same series card and count left to right, one row at a time. M
 cta_label: "Ask about a specific figure"
 cta_message: "Hello MUSE, can you source an identified piece? Series __, character and format __, quantity __, city __. Please confirm the price with delivery."
 faq:
+  - q: "What goes into a missing-figure enquiry?"
+    a: "Only the positions you mark Wanted on your own list are added to the draft. Attach the same lineup photo and specify the edition, format and quantity. The numbers identify positions on your photo. Ask the supplier to confirm the actual figures before ordering."
   - q: "Can I use this for a series without numbers?"
     a: "Yes. Agree on one lineup photo for the same edition and format. Start at the top left. Count each pictured character once, skipping empty spaces. Use a separate list for bag charms."
   - q: "Does a match confirm the figure inside a sealed box?"

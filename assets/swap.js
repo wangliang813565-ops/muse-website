@@ -8,6 +8,11 @@ const names = {s:say('Spare','أعرض'), w:say('Wanted','أطلب'), x:say('Unm
 const invalid = say('Check the full MUSE swap link.','تحقّق من رابط التبادل كاملاً.');
 const valid = value => /^[swx]{2,36}$/.test(value) && /[sw]/.test(value);
 const peerURL = new URL(root.dataset.url);
+const quote = el('quote');
+const baseQuote = quote.href;
+const guideQuote = document.querySelector('.guide-contact .cta');
+const article = el('journal');
+const fromArticle = new URLSearchParams(location.search).get('journal') === article.dataset.journal;
 const english = '/guides/blind-box-swap-list/';
 const paths = [english, '/ar' + english];
 const langs = [...document.querySelectorAll('a[hreflang], .guide-language a, header a')].filter(a=>paths.includes(a.pathname) && a.pathname!==location.pathname);
@@ -17,6 +22,22 @@ const numbers = (data,mark,other,match) => Array.from(data, (v,i)=>v===mark && (
 const join = values => values.join(ar?'، ':', ') || '—';
 const describe = data => names.s+' · '+join(numbers(data,'s'))+'\n'+names.w+' · '+join(numbers(data,'w'));
 const uri = () => root.dataset.url + '#swap=' + mine.join('');
+function updateEnquiry() {
+  const wanted = numbers(mine, 'w');
+  el('enquiry').hidden = !wanted.length;
+  const url = new URL(baseQuote);
+  const lines = url.searchParams.get('text').split('\n');
+  const source = lines.pop();
+  if (wanted.length) {
+    lines.push(say('Wanted positions in the lineup photo', 'المواضع المطلوبة في صورة المجموعة') + ' · ' + join(wanted));
+    lines.push(say('Edition __. Acceptable alternatives __. Please confirm the exact figures before dispatch.',
+      'الإصدار __. البدائل المقبولة __. أرجو تأكيد الشخصيات المحددة قبل الشحن.'));
+  }
+  if (fromArticle) lines.push(article.href);
+  url.searchParams.set('text', [...lines, source].join('\n'));
+  quote.href = url.href;
+  if (guideQuote) guideQuote.href = url.href;
+}
 function qr(url) {
   const code = qrcode(0,'M');
   code.addData(url,'Byte');
@@ -36,6 +57,7 @@ function show() {
   el('peer').textContent=peer ? describe(peer) : '';
   el('adopt').hidden=!empty;
   el('me').textContent=say('My list','قائمتي')+'\n'+describe(mine);
+  updateEnquiry();
   el('match').hidden=!peer;
   if(peer){
     const give=numbers(mine,'s',peer,'w'), get=numbers(mine,'w',peer,'s');
@@ -64,17 +86,20 @@ function show() {
   if(!empty)qr(uri());
   // Only the language buttons may carry local draft state. Shared links contain just my side.
   const state = (peer?'swap='+peer:'') + (empty?'':(peer?'&':'')+'draft='+mine.join(''));
-  langs.forEach(a=>{a.hash=state;});
+  langs.forEach(a=>{
+    a.hash=state;
+    if (fromArticle) a.search='?journal='+article.dataset.journal;
+  });
 }
 function read(hash) {
   const match=/^#swap=([swx]{2,36})$/.exec(hash);
   return match && valid(match[1]) ? match[1] : '';
 }
 function openList(){
-  const hash=location.hash, parts=hash.split('&');
+  const hash=location.hash==='#swap'?'':location.hash, parts=hash.split('&');
   const incoming=read(parts[0]), draft=(incoming?parts[1]:hash.slice(1))||'';
   const local=draft.startsWith('draft=')?draft.slice(6):'';
-  const ok=(!hash || hash==='#swap' || incoming || hash.startsWith('#draft=')) &&
+  const ok=(!hash || incoming || hash.startsWith('#draft=')) &&
     parts.length<=(incoming?2:1) && (!draft || (valid(local)&&(!incoming || local.length===incoming.length)));
   peer=ok?incoming:'';
   mine=Array.from(ok && local ? local : 'x'.repeat(peer.length||9));
