@@ -39,6 +39,7 @@
    </div>
    <div class="cm-links">
     <a data-journal="mascot-keyring-or-seated-sample" href="{{ "blog/mascot-keyring-or-seated-sample/" | relLangURL }}">{{ if $ar }}أيّ عيّنة نطلب أولاً، تعليقة مفاتيح أم دمية جالسة؟{{ else }}Which sample should we order first, a keyring or a seated plush?{{ end }}</a>
+    <a data-journal="plush-bag-charm-length-with-clip" data-charm-guide href="{{ "blog/plush-bag-charm-length-with-clip/" | relLangURL }}">{{ if $ar }}قياس التعليقة مع المشبك وبدونه{{ else }}Measure a charm with and without the clip{{ end }}</a>
     <a href="{{ "hala/" | relLangURL }}#projects">{{ if $ar }}شاهد هدايا هلا{{ else }}Explore Hala gifts{{ end }}</a>
     <a href="{{ "parts/" | relLangURL }}">{{ if $ar }}فكّك تعليقة عجل بطول ٧ سم وشاهد قطع الباترون{{ else }}Take apart a 7 cm plush keychain in 3D{{ end }}</a>
     <a href="{{ "collaboration/" | relLangURL }}#brief">{{ if $ar }}حدّد نطاق استخدام الشخصية{{ else }}Define character usage rights{{ end }}</a></div>
@@ -53,11 +54,16 @@
      <legend>{{ if $ar }}التصميم{{ else }}Design{{ end }} <span></span></legend>
      <label>{{ if $ar }}المنتج{{ else }}Product{{ end }}<select data-item>
       <option>{{ index $p.extra 0 }}</option>
-      {{ range $p.labels }}<option>{{ . }}</option>{{ end }}
+      {{ range $index, $item := $p.labels }}<option{{ if eq $index 0 }} data-charm{{ end }}>{{ $item }}</option>{{ end }}
       {{ range after 1 $p.extra }}<option>{{ . }}</option>{{ end }}
      </select></label>
-     <label>{{ if $ar }}المقاس بالسنتيمتر، اختياري{{ else }}Size in cm, optional{{ end }}<input type="text" inputmode="decimal" data-size dir="ltr"></label>
+     <label data-standard-size>{{ if $ar }}المقاس بالسنتيمتر، اختياري{{ else }}Size in cm, optional{{ end }}<input type="text" inputmode="decimal" data-size dir="ltr"></label>
      <label>{{ if $ar }}عدد القطع{{ else }}Pieces{{ end }}<input type="text" inputmode="numeric" data-qty dir="ltr" required></label>
+     <div data-charm-size hidden>
+      <label>{{ if $ar }}ارتفاع الجسم دون المشبك (مم){{ else }}Body height without clip (mm){{ end }}<input type="text" inputmode="decimal" data-body-mm dir="ltr"></label>
+      <label>{{ if $ar }}الطول الكامل مع المشبك (مم){{ else }}Full hanging length with clip (mm){{ end }}<input type="text" inputmode="decimal" data-drop-mm dir="ltr"></label>
+      <small>{{ if $ar }}اترك أي مقاس غير معروف فارغاً. سنطلب تأكيد أبعاد العيّنة بصورة بجوار مسطرة.{{ else }}Leave unknown measurements blank. The brief asks for a photo of the sample beside a ruler.{{ end }}</small>
+     </div>
      <button type="button" data-remove>{{ if $ar }}احذف{{ else }}Remove{{ end }}</button>
     </fieldset>
    </template>

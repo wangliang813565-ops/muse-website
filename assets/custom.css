@@ -30,6 +30,11 @@
 #cm-builder{background:white;border-radius:12px;border:1px solid #dbcbb8;padding:clamp(.85rem,3vw,2.1rem)}
 #cm-builder fieldset,.cm-options{display:grid;grid-template-columns:1.4fr 1fr .65fr auto;align-items:end;gap:1rem;min-width:0;border:0;margin:0;padding:0}
 #cm-builder fieldset+fieldset{margin-top:1.5rem}
+#cm-builder [data-charm-size]{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:end;gap:.65rem 1rem}
+#cm-builder [data-charm-size] small{grid-column:1/-1}
+#cm-builder fieldset.charm-row{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
+#cm-builder fieldset.charm-row [data-remove]{grid-column:1/-1;justify-self:start}
+@media(max-width:780px){#cm-builder fieldset.charm-row,#cm-builder [data-charm-size]{grid-template-columns:minmax(0,1fr)}}
 #cm-builder legend{color:#85532e;font-size:.9rem;font-weight:bold;padding-bottom:.6rem}
 #cm-builder label{display:grid;gap:.3rem;min-width:0;font-size:.95rem}
 #cm-builder :is(input,select){border-radius:5px;background:white;font-size:1rem;padding:.6rem;border:1px solid #988675;width:100%;min-height:46px}

@@ -2,6 +2,7 @@
 title: "كم قطعة قماش تحتاج دمية عجل بطول ٧ سم؟"
 description: "فكّك تعليقة العجل من مزرعة الرميلة في عرض ثلاثي الأبعاد. تتبّع الأذنين والأنف والذيل، ثم استكشف باترونات الخياطة."
 translationKey: calf-parts
+lastmod: 2026-12-23T08:05:00+04:00
 date: 2026-12-12T22:47:00+04:00
 layout: parts
 image: /images/plush-parts/calf.jpg
