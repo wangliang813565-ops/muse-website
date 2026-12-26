@@ -4,6 +4,7 @@ description: "Check a plush mascot or bag charm before a Dubai event. Compare th
 translationKey: custom-plush-mascot-sample-dubai
 layout: buying-guide
 date: 2026-12-14T09:00:00+04:00
+lastmod: 2026-12-26T08:03:14+04:00
 image: /images/plush-parts/calf.jpg
 image_alt: "3D model of a seated calf bag charm with a green shirt and an oval clip"
 summary: "Approve the expression on the drawing, the seams and hanging point on the 3D model, and the size, feel and fit on a sewn sample. For a Dubai trade show, try handing the packed mascot to a visitor using the same bag and inserts you plan to use at the stand."
@@ -43,7 +44,17 @@ Use the same piece for all five checks. Record the sample number on each photo.
 4. **Fabric and stitching.** Stroke the pile both ways. Check the embroidery, seams and logo against the agreed fabric swatch under the stand lighting.
 5. **Handover.** Pack the mascot with the badge, brochure and card. Close the bag or box, reopen it and check whether the ears fold or the clip presses into the face.
 
-## 4. Record what needs another sample
+## 4. Which of three samples is ready to approve?
+
+Put the design code and drawing revision in the photo beside the sample. Give each design its own decision. Here is an example review sheet for three samples arriving together.
+
+| Sample | Check | Photo needed |
+| --- | --- | --- |
+| A · 02 | Eye spacing | Front, with ruler |
+| B · 03 | Ear under insert | Open box after packing |
+| C · 01 | Clip position | Side, hanging freely |
+
+If the photo for B shows revision 02, hold B and request the same view of 03. Record the decision, date and reviewer on each row. Keep earlier photos marked as superseded. Approval of A never releases B or C.
 
 **Example review note** — Sample B, drawing 03. The right ear folds under the insert. Keep the face and fabric unchanged. Adjust the insert and repeat the packing check with the same mascot. Packaging approval remains open.
 
