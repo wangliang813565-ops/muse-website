@@ -2,7 +2,7 @@
 title: "Designer toys in Dubai: blind box, display figure or plush keychain?"
 description: "Choose a designer toy by recipient, display space, format and daily use. Ask MUSE about the exact series, materials, box contents, care and delivery before buying."
 date: 2026-10-08T01:00:00+04:00
-lastmod: 2026-12-14T17:36:00+04:00
+lastmod: 2026-12-27T07:59:21+04:00
 layout: buying-guide
 translationKey: designer-toy-buying-guide-dubai
 summary: "Start with what the recipient will do with the piece: collect a series, display a character or carry it on a bag. Then check the exact product, size, materials and buying conditions."
@@ -34,6 +34,8 @@ A collector may want a named series or a particular character. A gift buyer need
 Start with the activity. For example, ask for one option for matching shapes and another for sorting colours. Request the exact model number, a photo of the age label and warnings, the instructions, and a list of everything in each box. A photo of a collectible does not establish that it is intended for this age group.
 
 For each option, request a separate price for one sample and delivery to your city. Leave the bulk quantity open. Compare the two samples against the brief, record the chosen model and revision, then ask for the minimum order and quantity breaks for that model. Sample availability needs confirmation.
+
+For a group activity, set up every station at once. A shared board or deck can leave two groups waiting even when there are enough pieces. Use the [12-player sample check](/blog/educational-toy-sample-group-capacity/) to count how many groups can play independently.
 
 ## Make the format clear before comparing prices
 
