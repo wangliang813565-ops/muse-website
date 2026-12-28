@@ -90,7 +90,9 @@ test('one page_view and one event per real click, only static labels and URLs in
     assert.equal(p.scripts[0].src, 'https://www.googletagmanager.com/gtag/js?id=' + id);
     assert.equal(p.scripts[0].referrerPolicy, 'no-referrer');
     const cfg = p.config();
-    assert.equal(cfg.send_page_view, false);
+    assert.equal(p.commands('config').length, 1);
+    assert.equal(p.commands('set').length, 1);
+    assert.equal(p.commands('config')[0][2].send_page_view, undefined);
     assert.equal(cfg.allow_google_signals, false);
     assert.equal(cfg.allow_ad_personalization_signals, false);
     assert.equal(cfg.page_location, 'https://toys.aimuse.ae' + path);
@@ -99,12 +101,12 @@ test('one page_view and one event per real click, only static labels and URLs in
     assert.equal(p.commands('consent')[1][2].analytics_storage, 'granted');
     for (const option of [{defaultPrevented: true}, {button: 2}, {isTrusted: false},
       {type: 'auxclick', button: 2}, {href: 'https://wa.me.evil.test/123456789'}, {href: 'https://wa.me/456'}]) p.click(option);
-    assert.deepEqual(p.events(), ['page_view']);
+    assert.deepEqual(p.events(), []);
     p.click({selector: '[data-chat], [data-basic]'});
     p.click({selector: '[data-ask]'});
     p.click({selector: 'footer', type: 'auxclick', button: 1});
-    assert.deepEqual(p.events(), ['page_view', 'whatsapp_click', 'whatsapp_click', 'whatsapp_click']);
-    assert.deepEqual(p.commands('event').slice(1).map(cmd => cmd[2].cta_placement), ['custom', 'wishlist', 'footer']);
+    assert.deepEqual(p.events(), ['whatsapp_click', 'whatsapp_click', 'whatsapp_click']);
+    assert.deepEqual(p.commands('event').map(cmd => cmd[2].cta_placement), ['custom', 'wishlist', 'footer']);
     assert.doesNotMatch(JSON.stringify(p.window.dataLayer), /secret|private|123456789|wa\.me|utm_source|text=/);
   }
 });
@@ -126,7 +128,7 @@ test('withdrawal, cross-tab changes and bfcache restore stop clicks without losi
   p.localStorage.removeItem(key);
   p.window.fire('pageshow', {persisted: true});
   p.click();
-  assert.deepEqual(p.events(), ['page_view', 'whatsapp_click']);
+  assert.deepEqual(p.events(), ['whatsapp_click']);
   assert.equal(p.scripts.length, 1);
 });
 
@@ -150,6 +152,6 @@ test('only the exact QA query sets the fixed campaign and debug fields', () => {
     for (const [k, v] of Object.entries(expected)) {
       assert.equal(p.config()[k], search === '?muse_qa=access-check' ? v : undefined);
     }
-    assert.deepEqual(p.events(), ['page_view']);
+    assert.deepEqual(p.events(), []);
   }
 });

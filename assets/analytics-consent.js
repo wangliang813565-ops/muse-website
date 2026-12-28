@@ -49,7 +49,6 @@
       analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied'
     });
     window.gtag('consent', 'update', {analytics_storage: 'granted'});
-    window.gtag('js', new Date());
 
     // Hugo writes the canonical URL. Never use the incoming query, fragment or form data.
     const page = document.querySelector('link[rel="canonical"]').href;
@@ -61,7 +60,6 @@
     const config = {
       page_location: page,
       page_referrer: referrer,
-      send_page_view: false,
       allow_google_signals: false,
       allow_ad_personalization_signals: false,
       cookie_domain: 'toys.aimuse.ae',
@@ -74,8 +72,10 @@
         campaign_medium: 'qa', campaign_name: 'access_check', page_title: 'MUSE QA | Toys'
       });
     }
+    // Supply sanitized defaults before initialization. Only config owns the page view.
+    window.gtag('set', {...config});
+    window.gtag('js', new Date());
     window.gtag('config', id, config);
-    window.gtag('event', 'page_view', {send_to: id});
     const script = document.createElement('script');
     script.async = true;
     script.referrerPolicy = 'no-referrer';
