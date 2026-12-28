@@ -1,16 +1,18 @@
 ---
-title: "Dumia and Cloud Elf blind boxes: display packs and cartons"
-description: "Compare Dumia, Aria and LULUYA codes by photo, size, display pack and carton. Plan whole displays for a Dubai or GCC shop and request a quote by code."
+title: "How many displays are in a carton of Dumia or Cloud Elf blind boxes?"
+description: "A 36-piece Dumia carton holds six HX50300 displays or nine HX41200 displays. Compare pack sizes by code and request a delivered quote for your UAE or GCC shops."
 date: 2026-12-12T19:27:00+04:00
-lastmod: 2026-12-28T08:00:00+04:00
+lastmod: 2026-12-29T02:50:00+04:00
 layout: buying-guide
 translationKey: blind-box-display-packs
 pack_catalogue: true
 series_codes: ["HX50800","TE50700","XK50500","XK50700","YW41200","HX50300","HX41200","HX40900","XK40800","XK40900","ZX50700","NY50700","NY50800","HX50920","MR50900","TE50830","HX41100","SL40900","MT41200","MT40800","HX31200","HX40200","MT30300","MT30600","TE41000","TE50100","TE50300","AI51000"]
-summary: "For 25 pieces of Dumia Fairyland Grove, five displays of six give you 30 pieces. For 25 Miracle Park pieces, seven displays of four give you 28. Both list 36 pieces per carton. Use the photos and codes to compare the options for your shop."
-cta_label: "Ask MUSE about packing"
-cta_message: "Hello MUSE, please confirm the display and carton options for code __. Target pieces __, city __, date __."
+summary: "A carton of Dumia Fairyland Grove (HX50300) holds six displays of six pieces. Miracle Park (HX41200) has nine displays of four. Both cartons hold 36 pieces. For eight shops needing one display each, a single Miracle Park carton leaves one display to spare. The Cloud Elf catalogue lists 18 displays per carton for keychains (XK40800) and six for bags (XK40900)."
+cta_label: "Request a quote by display or carton"
+cta_message: "Hello MUSE, please quote code __ for __ shops, with __ unopened displays per shop. Can we order by display? If full cartons are required, please confirm the total pieces. Delivery city __, arrival date __. Please confirm minimums, availability and delivered cost."
 faq:
+  - q: "How many whole displays do I need for at least 25 Dumia blind boxes?"
+    a: "For Fairyland Grove (HX50300), five displays of six give you 30 boxes, five extra. For Miracle Park (HX41200), seven displays of four give you 28 boxes, three extra. Ask whether you can order these quantities by display."
   - q: "Does a full display guarantee every character?"
     a: "A display count tells you how many pieces it holds. Sealed blind boxes may contain repeats. For a particular character, ask whether it can be supplied as an identified piece."
   - q: "Can I mix different series in a carton?"
@@ -20,6 +22,15 @@ faq:
   - q: "Which size should I use to plan shelf space?"
     a: "Use the dimensions of the packed product for individual boxes. For an open display or a hanging item, request its assembled width, depth and clearance. The item size alone cannot tell you how much shelf space it needs."
 ---
+
+## Can one carton supply eight shops?
+
+Suppose each shop needs one unopened display of the same series. Divide the catalogue carton count by the pieces per display to see how many shops one carton covers.
+
+- **[Fairyland Grove HX50300](#HX50300)** gives 36 ÷ 6 = 6 displays. Eight shops need **48 pieces**. If you must buy full cartons, two cartons give you 72 pieces, leaving four spare displays (24 pieces).
+- **[Miracle Park HX41200](#HX41200)** gives 36 ÷ 4 = 9 displays. Eight shops need **32 pieces**. One full carton leaves one spare display (4 pieces).
+
+[Compare the two Dumia packs](#compare=HX50300,HX41200). Enter **48** for HX50300 or **32** for HX41200 under “Target pieces” to request eight displays of your chosen series. The calculator rounds up to whole displays. Ask MUSE to confirm whether the carton can be split and what delivery to your shops would cost.
 
 ## Read the order before you send it
 
