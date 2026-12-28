@@ -41,6 +41,10 @@
   {{ end }}
   {{ partial "social-meta.html" . }}
   {{ partial "schema-org.html" . }}
+  {{ if and hugo.IsProduction .Site.Params.analyticsID }}
+    {{ $style := resources.Get "analytics-consent.css" | fingerprint }}
+    <link rel="stylesheet" href="{{ $style.RelPermalink }}">
+  {{ end }}
   <style>
     {{ if eq .Section "locations" }}
     .gcc-order { overflow-wrap:anywhere; line-height:1.72; }
@@ -617,7 +621,11 @@
       <a href="{{ "privacy/" | relLangURL }}">{{ if eq .Lang "ar" }}سياسة الخصوصية{{ else }}Privacy{{ end }}</a> &middot;
       <a href="{{ "terms/" | relLangURL }}">{{ if eq .Lang "ar" }}شروط الخدمة{{ else }}Terms{{ end }}</a> &middot;
       <a href="{{ "refund-policy/" | relLangURL }}">{{ if eq .Lang "ar" }}الاسترجاع{{ else }}Refund Policy{{ end }}</a>
+      {{ if and hugo.IsProduction .Site.Params.analyticsID }}
+        <button type="button" id="analytics-settings" aria-controls="analytics-notice" hidden>{{ if eq .Lang "ar" }}إعدادات ملفات الارتباط{{ else }}Cookie settings{{ end }}</button>
+      {{ end }}
     </p>
   </footer>
+  {{ if and hugo.IsProduction .Site.Params.analyticsID }}{{ partial "analytics-consent.html" . }}{{ end }}
 </body>
 </html>

@@ -1,0 +1,14 @@
+{{ $ar := eq .Lang "ar" }}
+<section id="analytics-notice" aria-labelledby="analytics-title" hidden
+         data-measurement-id="{{ .Site.Params.analyticsID }}" data-whatsapp="{{ .Site.Params.whatsapp }}">
+  <h2 id="analytics-title">{{ if $ar }}إحصاءات الزيارات الاختيارية{{ else }}Optional analytics{{ end }}</h2>
+  <p>{{ if $ar }}هل تسمح باستخدام ملفات تعريف الارتباط من Google Analytics لإحصاء زيارات الصفحات والنقرات على واتساب؟ يمكنك الرفض أو تغيير اختيارك أسفل الصفحة.{{ else }}May we use Google Analytics cookies to count page views and WhatsApp clicks? You can decline or change your choice in the footer.{{ end }}
+    <a href="{{ "privacy/" | relLangURL }}">{{ if $ar }}سياسة الخصوصية{{ else }}Privacy policy{{ end }}</a>
+  </p>
+  <div>
+    <button type="button" data-analytics-choice="denied">{{ if $ar }}رفض{{ else }}Decline{{ end }}</button>
+    <button type="button" data-analytics-choice="granted">{{ if $ar }}السماح{{ else }}Allow{{ end }}</button>
+  </div>
+</section>
+{{ $script := resources.Get "analytics-consent.js" | fingerprint }}
+<script src="{{ $script.RelPermalink }}" defer></script>

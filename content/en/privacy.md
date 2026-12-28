@@ -2,10 +2,10 @@
 title: "Privacy Policy"
 description: "How MUSE Trendy Toy collects, uses, and protects your personal data under UAE Federal Decree-Law No. 45 of 2021 (PDPL)."
 date: 2026-05-27
-lastmod: 2026-05-27
+lastmod: 2026-12-29
 ---
 
-**Last updated:** 2026-05-27
+**Last updated:** 2026-12-29
 **Effective:** 2026-05-27
 
 ## 1. Who We Are
@@ -34,7 +34,7 @@ We collect the minimum data needed to fulfill orders and operate the business. S
 - **Business data:** company name, trade licence number (if you are a registered retailer or corporate gift buyer), VAT registration number, payment terms agreed
 - **Order data:** product selection, quantities, customisation specs, delivery instructions
 - **Communication data:** WhatsApp messages, email threads, meeting notes, design briefs
-- **Site analytics (minimal):** standard HTTP request logs (IP address, user-agent, referrer) collected by GitHub Pages / Cloudflare infrastructure. We do not run third-party tracking or advertising cookies on this Site.
+- **Site operations and optional analytics:** our hosting infrastructure keeps standard HTTP request logs. If you allow analytics, we also count page views and WhatsApp button clicks as described in section 11.
 
 We do not knowingly collect special-category data (health, religion, ethnicity, biometric, financial credentials). Please do not send such information to us.
 
@@ -47,12 +47,13 @@ We process Personal Data only for the following purposes:
 3. **Legitimate business interests** — supplier coordination, logistics planning, fraud prevention
 4. **Direct marketing with consent** — only if you explicitly opt-in to receive product announcements (you may opt out at any time via reply-STOP on WhatsApp or unsubscribe link in email)
 5. **Legal compliance** — VAT records, customs declarations, UAE tax authority reporting
+6. **Optional analytics** — understanding which pages visitors use and where they choose to open WhatsApp
 
 ## 5. Legal Basis for Processing (UAE PDPL Art. 4–5)
 
 - **Performance of a contract** (you ordered from us)
 - **Legitimate interests** that do not override your rights (running our distribution business)
-- **Consent** (only for marketing communications, separately and clearly obtained)
+- **Consent** (separate choices for marketing communications and optional site analytics)
 - **Legal obligation** (UAE Commercial Companies Law, tax law, customs)
 
 ## 6. Who We Share Data With
@@ -64,6 +65,7 @@ We share Personal Data only when necessary:
 - **Manufacturers and suppliers** — only the minimum needed to fulfil your custom or co-branded order
 - **Professional advisors** — auditors, legal counsel, bound by confidentiality
 - **Authorities** — when legally required (court order, tax audit, customs inspection)
+- **Google Analytics** — only if you allow site analytics, as explained in section 11
 
 **We never sell your data to third parties for advertising.**
 
@@ -98,7 +100,7 @@ You have the right to:
 - **Restrict** processing in certain circumstances
 - **Portability** — receive your data in a machine-readable format
 - **Object** to processing based on legitimate interests
-- **Withdraw consent** for any marketing communications
+- **Withdraw consent** for marketing communications or optional site analytics
 
 ## 10. How to Exercise Your Rights
 
@@ -112,7 +114,11 @@ We respond within **30 days** as required by UAE PDPL.
 
 ## 11. Cookies & Tracking
 
-This Site is a Hugo static site hosted on GitHub Pages. **We do not set advertising cookies, behavioural-tracking cookies, or third-party marketing pixels.** Standard HTTP server logs (kept by GitHub Pages / Cloudflare infrastructure) include IP and user-agent; these are operational logs only.
+GitHub Pages and Cloudflare may log request details such as IP address, browser and referrer to operate the Site. We do not use advertising cookies or marketing pixels here.
+
+**Google Analytics is optional.** We load it only after you select **Allow** on toys.aimuse.ae. Google receives the public page address, referring site, browser and device information, approximate location and analytics cookie identifiers. We count page views and the positions of WhatsApp buttons clicked. These events exclude phone numbers, message drafts, selections, quantities, URL parameters and fragments. A click tells us only that someone chose a link. Google may process data outside your country. See [Google’s privacy policy](https://policies.google.com/privacy).
+
+Choose **Decline** to keep using the site without analytics. We remember your decision in this browser for up to 180 days. Analytics cookies expire after up to 180 days without automatic renewal. To withdraw consent, open **Cookie settings** in the footer and select **Decline**. This stops further measurement and clears this site's analytics cookies. You can still browse and make enquiries.
 
 ## 12. Children
 

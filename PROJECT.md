@@ -43,6 +43,12 @@ MUSE 在迪拜的对外官网 `toys.aimuse.ae`，承接潮玩（Designer Toys）
 | 部署 | `.github/workflows/deploy.yml` | GitHub Actions 构建 + 发布 |
 | 合同档 | `contracts/MUSE-PO-2026-001-采购合同-草稿.docx` | 采购合同（未提交，需评估去向） |
 
+## 2026-12-29 · 可选访问统计
+
+- 在 `hugo.toml` 的 `[params].analyticsID` 配置 Toys 独立 GA4 网站数据流，留空时省略脚本和界面。上线前关闭该数据流的增强型衡量和自动收集用户提供的数据，避免自动出站点击、历史记录和表单事件带出链接或重复计数。保持广告功能关闭。
+- 仅生产构建的 `https://toys.aimuse.ae` 英阿 Hugo 页面提供选择。访客允许后加载 Google 标签，每页一次 `page_view`，真实点击本站 WhatsApp 入口时记录 `whatsapp_click` 与固定位置 `cta_placement`。点击数只表示打开链接的意向。客户独立静态工作室不加载此脚本。
+- 页脚 Cookie settings 可撤回。浏览器选择最多保留 180 天。执行 `node --test tests/analytics-consent.test.cjs` 离线验收。授权线上检查使用精确查询串 `?muse_qa=access-check`，手动允许后核实 `MUSE QA | Toys` 页面与真实点击，避免发送询盘。核验采集请求不带页面参数、片段、WhatsApp 链接、电话和草稿。
+
 ## 下一步 todo
 
 - [ ] 决定 `contracts/` 目录是否纳入 git（当前为草稿合同，可能属敏感文档应保留本地）

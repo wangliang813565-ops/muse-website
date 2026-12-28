@@ -6,6 +6,8 @@ enableRobotsTXT = true
 enableEmoji = false
 
 [params]
+  # Dedicated Toys GA4 web stream. Leave empty to omit analytics and its consent UI.
+  analyticsID = 'G-FG6NWZ0WDY'
   description = 'Premium designer toys, collectibles, and corporate gifts in Dubai. Serving UAE, GCC, and MENA businesses.'
   brand = 'MUSE'
   company = 'MUSE Information Services L.L.C-FZ'
