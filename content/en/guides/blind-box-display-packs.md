@@ -2,7 +2,7 @@
 title: "Dumia and Cloud Elf blind boxes: display packs and cartons"
 description: "Compare Dumia, Aria and LULUYA codes by photo, size, display pack and carton. Plan whole displays for a Dubai or GCC shop and request a quote by code."
 date: 2026-12-12T19:27:00+04:00
-lastmod: 2026-12-20T03:18:00+04:00
+lastmod: 2026-12-28T08:00:00+04:00
 layout: buying-guide
 translationKey: blind-box-display-packs
 pack_catalogue: true
@@ -22,6 +22,8 @@ faq:
 ---
 
 ## Read the order before you send it
+
+If the delivery count differs from the packing list, [separate missing units from damaged boxes](/blog/blind-box-carton-damage-count/). The worked example shows why 103 intact boxes may supply only 25 unopened displays.
 
 [See why a six-and-six trial can arrive as 14 boxes and how to cap the order at 12](/blog/blind-box-trial-order-12-slots-uae/).
 

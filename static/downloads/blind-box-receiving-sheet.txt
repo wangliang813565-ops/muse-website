@@ -1,0 +1,49 @@
+MUSE   /   Blind box receiving sheet   /   One form per carton and item code
+https://toys.aimuse.ae/blog/blind-box-carton-damage-count/
+
+Date and branch __________________   Item code _____________
+Carton reference _________________   Label photo ___________
+Expected retail boxes (packing list) ____   Actually received ____
+Shortage ____   Unexpected extras ____   Shipping carton condition ____
+Record excess separately. Never offset one item code against another.
+
+One record for each affected retail box. Use a separate line for a missing position.
+Display  | Position | Missing / received | All defects on this box | Photo | Decision
+________ | ________ | __________________ | _______________________ | _____ | ________
+________ | ________ | __________________ | _______________________ | _____ | ________
+________ | ________ | __________________ | _______________________ | _____ | ________
+
+Distinct received boxes on hold ____   Received minus boxes held ____
+Unopened displays accepted ____ x confirmed boxes per display ____ = ____
+Intact sealed singles outside these displays ____
+Check: boxes in accepted displays + intact singles + boxes on hold = received.
+Count each physical box once. Do not open retail boxes to identify characters.
+
+Supplier notification date ______   Evidence requested __________________
+Reference and next step ________________________________________________
+Date and quantity released after review _______   Remaining hold _________
+
+ميوز   /   نموذج استلام علب المفاجآت   /   نموذج لكل كرتون ورمز صنف
+https://toys.aimuse.ae/ar/blog/blind-box-carton-damage-count/
+
+التاريخ والفرع __________________   رمز الصنف _____________
+مرجع الكرتون ___________________   صورة الملصق ____________
+عدد العلب الفردية في قائمة التعبئة ____   المستلم فعلياً ____
+النقص ____   الزيادة ____   حالة كرتون الشحن ___________________
+سجّل الزيادة على حدة. لا تخصم زيادة صنف من نقص صنف آخر.
+
+سطر لكل علبة متضرّرة وسطر مستقلّ لكل موضع فارغ.
+رقم عبوة العرض | الموضع | مفقودة أو مستلمة | كل عيوب العلبة | الصورة | القرار
+______________ | ______ | _______________ | ______________ | ______ | ______
+______________ | ______ | _______________ | ______________ | ______ | ______
+______________ | ______ | _______________ | ______________ | ______ | ______
+
+عدد العلب المستلمة المعزولة للفحص دون تكرار ____   المستلم بعد حسم المعزول ____
+عبوات العرض المغلقة المقبولة ____ × عدد العلب في كل عبوة ____ = ____
+العلب الفردية السليمة المغلقة خارج تلك العبوات ____
+للمراجعة، مجموع العلب في العبوات المقبولة والعلب السليمة المنفردة والمعزولة يساوي المستلم.
+احسب كل علبة مرة واحدة ولا تفتحها لمعرفة الشخصية.
+
+تاريخ إبلاغ المورّد ______   الأدلّة المطلوبة ____________________
+المرجع والخطوة التالية _______________________________________
+تاريخ وعدد العلب المقبولة بعد المراجعة ______   ما تبقّى للفحص ______
