@@ -2,7 +2,7 @@
 title: "How many displays are in a carton of Dumia or Cloud Elf blind boxes?"
 description: "A 36-piece Dumia carton holds six HX50300 displays or nine HX41200 displays. Compare pack sizes by code and request a delivered quote for your UAE or GCC shops."
 date: 2026-12-12T19:27:00+04:00
-lastmod: 2026-12-29T02:50:00+04:00
+lastmod: 2026-12-30T07:59:00+04:00
 layout: buying-guide
 translationKey: blind-box-display-packs
 pack_catalogue: true
@@ -33,6 +33,8 @@ Suppose each shop needs one unopened display of the same series. Divide the cata
 [Compare the two Dumia packs](#compare=HX50300,HX41200). Enter **48** for HX50300 or **32** for HX41200 under “Target pieces” to request eight displays of your chosen series. The calculator rounds up to whole displays. Ask MUSE to confirm whether the carton can be split and what delivery to your shops would cost.
 
 ## Read the order before you send it
+
+Has the packaging changed? [Compare the old and new labels before reordering](/blog/blind-box-reorder-packaging-revision/). Cloud Elf keyrings XK50500 and XK40800 have identical box dimensions and packing counts but different item sizes.
 
 If the delivery count differs from the packing list, [separate missing units from damaged boxes](/blog/blind-box-carton-damage-count/). The worked example shows why 103 intact boxes may supply only 25 unopened displays.
 

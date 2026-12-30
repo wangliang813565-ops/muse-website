@@ -1,0 +1,72 @@
+MUSE Trendy Toy  |  Blind box reorder
+https://toys.aimuse.ae/blog/blind-box-reorder-packaging-revision/
+
+Keep the leading zeros in each barcode. Mark unreadable fields as unknown.
+Compare retail boxes with retail boxes and displays with displays.
+
+A   Last accepted delivery
+    Order reference and date __________________________________
+    Series, edition and item code _______________________________
+    Retail box barcode digits __________________________________
+    Item size and box dimensions ________________________________
+    Character lineup and front photo ____________________________
+    Display code and barcode digits _____________________________
+    Pieces per display / pieces per shipping carton _____________
+    Batch reference / carton label photo ________________________
+    Retail label photo / display label photo ____________________
+
+B   Proposed delivery
+    Offer reference and date ___________________________________
+    Series, edition and item code _______________________________
+    Retail box barcode digits __________________________________
+    Item size and box dimensions ________________________________
+    Character lineup and front photo ____________________________
+    Display code and barcode digits _____________________________
+    Pieces per display / pieces per shipping carton _____________
+    Batch reference / carton label photo ________________________
+    Retail label photo / display label photo ____________________
+
+C   Buyer decision
+    What changed and supplier confirmation ______________________
+    Item returned by the checkout scanner _______________________
+    Approved photo reference / version __________________________
+    Displays ____ × pieces each ____ = pieces ordered ___________
+    Mixed versions allowed? ____  Conditions ____________________
+    Hold / approve / requote ___________  Buyer and date ________
+
+
+ميوز  |  إعادة طلب علب المفاجآت
+https://toys.aimuse.ae/ar/blog/blind-box-reorder-packaging-revision/
+
+احتفظ بالأصفار في بداية الباركود. دوّن «غير معلوم» إذا تعذّرت القراءة.
+قارن العلبة الفردية بنظيرتها وعلبة العرض بنظيرتها.
+
+أ   آخر شحنة معتمدة
+    مرجع الطلب وتاريخه _______________________________________
+    المجموعة والإصدار ورمز الصنف _______________________________
+    أرقام باركود العلبة الفردية ________________________________
+    مقاس القطعة وأبعاد العلبة __________________________________
+    تشكيلة الشخصيات وصورة الواجهة ______________________________
+    رمز علبة العرض وأرقام الباركود الخاص بها ____________________
+    عدد القطع في علبة العرض وفي كرتون الشحن ____________________
+    رقم الدفعة وصورة ملصق الكرتون ______________________________
+    صورتا ملصقَي العلبة الفردية وعلبة العرض _____________________
+
+ب   الشحنة المقترحة
+    مرجع العرض وتاريخه _______________________________________
+    المجموعة والإصدار ورمز الصنف _______________________________
+    أرقام باركود العلبة الفردية ________________________________
+    مقاس القطعة وأبعاد العلبة __________________________________
+    تشكيلة الشخصيات وصورة الواجهة ______________________________
+    رمز علبة العرض وأرقام الباركود الخاص بها ____________________
+    عدد القطع في علبة العرض وفي كرتون الشحن ____________________
+    رقم الدفعة وصورة ملصق الكرتون ______________________________
+    صورتا ملصقَي العلبة الفردية وعلبة العرض _____________________
+
+ج   قرار المشتري
+    التغييرات وتأكيد المورّد ___________________________________
+    الصنف الظاهر عند مسح الباركود في نقطة البيع ________________
+    مرجع الصورة المعتمدة والإصدار ______________________________
+    عدد علب العرض ____ × عدد القطع في كلّ علبة ____ = الإجمالي ____
+    هل يُسمح بخلط النسختين؟ ____ الشروط _________________________
+    تأجيل أو اعتماد أو طلب تسعير جديد ____ اسم المشتري والتاريخ ____
