@@ -4,7 +4,7 @@ description: "Check a plush mascot or bag charm before a Dubai event. Compare th
 translationKey: custom-plush-mascot-sample-dubai
 layout: buying-guide
 date: 2026-12-14T09:00:00+04:00
-lastmod: 2026-12-26T08:03:14+04:00
+lastmod: 2026-12-31T07:59:00+04:00
 image: /images/plush-parts/calf.jpg
 image_alt: "3D model of a seated calf bag charm with a green shirt and an oval clip"
 summary: "Approve the expression on the drawing, the seams and hanging point on the 3D model, and the size, feel and fit on a sewn sample. For a Dubai trade show, try handing the packed mascot to a visitor using the same bag and inserts you plan to use at the stand."
@@ -43,6 +43,8 @@ Use the same piece for all five checks. Record the sample number on each photo.
 3. **Position.** Stand a seated mascot on the counter without support. For a charm, clip it to the actual visitor bag and let go. Check where the face and logo point.
 4. **Fabric and stitching.** Stroke the pile both ways. Check the embroidery, seams and logo against the agreed fabric swatch under the stand lighting.
 5. **Handover.** Pack the mascot with the badge, brochure and card. Close the bag or box, reopen it and check whether the ears fold or the clip presses into the face.
+
+If the mascot stays in its box, [try a full-size paper model in the event bag](/blog/boxed-mascot-event-bag-fit/). Measure the opening, base and space below the handles before you test the loaded bag.
 
 ## 4. Which of three samples is ready to approve?
 

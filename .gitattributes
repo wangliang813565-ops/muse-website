@@ -1,0 +1,2 @@
+# Keep byte offsets in downloadable PDF patterns intact across checkouts.
+static/downloads/*.pdf binary
