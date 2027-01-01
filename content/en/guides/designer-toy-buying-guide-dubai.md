@@ -2,7 +2,7 @@
 title: "Designer toys in Dubai: blind box, display figure or plush keychain?"
 description: "Choose a designer toy by recipient, display space, format and daily use. Ask MUSE about the exact series, materials, box contents, care and delivery before buying."
 date: 2026-10-08T01:00:00+04:00
-lastmod: 2026-12-27T07:59:21+04:00
+lastmod: 2027-01-01T08:07:00+04:00
 layout: buying-guide
 translationKey: designer-toy-buying-guide-dubai
 summary: "Start with what the recipient will do with the piece: collect a series, display a character or carry it on a bag. Then check the exact product, size, materials and buying conditions."
@@ -44,6 +44,8 @@ For a group activity, set up every station at once. A shared board or deck can l
 **Display figure:** check the actual dimensions, condition, included accessories and the place where it will stand. Product photographs help identify the character; dimensions help decide whether it fits.
 
 **Plush keychain or hanging accessory:** check the attachment and size for the intended bag or display. Ask for material and care information, including any rigid details or detachable components.
+
+For a shop display, [check how three packed charms fit on one row of hooks](/blog/retail-plush-peg-display-spacing/). An off-centre hanging hole can make packs of equal width touch.
 
 Compare the [Bamboo Panda figure](/products/dxd-acp-panda/) (DXD-ACP-PANDA, about 8–10 cm) with the [Bamboo Panda keychain](/products/dxd-acp-kc-panda/) (DXD-ACP-KC-PANDA, about 5–6 cm). The same character appears in both formats. Ask for the SKU and whether the box is random before ordering.
 
