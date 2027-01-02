@@ -4,7 +4,7 @@ description: "Check a plush mascot or bag charm before a Dubai event. Compare th
 translationKey: custom-plush-mascot-sample-dubai
 layout: buying-guide
 date: 2026-12-14T09:00:00+04:00
-lastmod: 2026-12-31T07:59:00+04:00
+lastmod: 2027-01-02T07:58:00+04:00
 image: /images/plush-parts/calf.jpg
 image_alt: "3D model of a seated calf bag charm with a green shirt and an oval clip"
 summary: "Approve the expression on the drawing, the seams and hanging point on the 3D model, and the size, feel and fit on a sewn sample. For a Dubai trade show, try handing the packed mascot to a visitor using the same bag and inserts you plan to use at the stand."
@@ -61,5 +61,7 @@ If the photo for B shows revision 02, hold B and request the same view of 03. Re
 **Example review note** — Sample B, drawing 03. The right ear folds under the insert. Keep the face and fabric unchanged. Adjust the insert and repeat the packing check with the same mascot. Packaging approval remains open.
 
 Keep one accepted sample with dated photos, dimensions, agreed tolerances and the approver’s name. Confirm the latest time the venue will accept cartons before the stand opens. Include the hall, stand number and receiving contact in the delivery plan.
+
+When the maker revises one design, [compare the corrected details with the ones already approved](/blog/plush-resample-unchanged-details/). The calf example shows how all three changes can pass while the eye spacing shifts.
 
 [Request a custom plush quote](/custom/#brief) with the artwork you can use, quantity per design, packaging and venue receiving date. Ask for separate costs for a first sample, revisions, the production run and freight. [Compare delivered costs per gift](/guides/corporate-gift-sourcing-dubai/#compare-quotes).
